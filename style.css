@@ -52,3 +52,6 @@ li.qt,li.tn,li.ht,li.sg{border-left-color:var(--mau)}
 footer{border-top:1px solid var(--vien);padding:20px 16px 40px;text-align:center;color:var(--chu-phu);font-size:.9rem}
 footer p{margin:.3em 0}.nho{font-size:.8rem}
 @media (min-width:700px){.hero{flex-direction:row;align-items:center;gap:24px}.loi-vao{grid-template-columns:repeat(4,1fr)}}
+
+.info{margin:12px 0 20px}.info img{width:100%;height:auto;border:1px solid var(--vien);border-radius:12px;display:block}
+.info figcaption{font-size:.9rem;color:var(--chu-phu);margin-top:6px;text-align:center}

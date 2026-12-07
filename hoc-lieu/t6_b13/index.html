@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập tương tác – Toán 6 – Bài 13</title>
+<style>
+:root{
+  --bg:#fff8ec; --card:#ffffff; --ink:#1f2a44; --muted:#5b6785; --line:#ffd9a0;
+  --brand:#ff7a1a; --brand-ink:#ffffff; --brand-soft:#ffe9d3;
+  --teal:#00a6a6; --teal-soft:#d9f5f3;
+  --good:#12a150; --good-soft:#d8f6e4; --bad:#e5384f; --bad-soft:#ffe1e5;
+  --hint:#7a3df0; --hint-soft:#ece3ff; --pink:#e83e8c;
+  --shadow:0 4px 14px rgba(255,122,26,.18);
+}
+:root[data-theme="dark"]{
+  --bg:#14182b; --card:#1f2540; --ink:#f1f3ff; --muted:#a9b2d6; --line:#3a4370;
+  --brand:#ff9640; --brand-ink:#1a1204; --brand-soft:#3b2d1d;
+  --teal:#35d0cf; --teal-soft:#1a3a45;
+  --good:#3ddc84; --good-soft:#173a2a; --bad:#ff6b7f; --bad-soft:#4a1f2a;
+  --hint:#b79bff; --hint-soft:#2c2450; --pink:#ff7ab8;
+  --shadow:0 4px 14px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;min-height:100vh;min-height:100dvh}
+#app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#ff7a1a,#ff4f81);color:#fff;padding:10px 14px 10px;border-radius:0 0 22px 22px;box-shadow:var(--shadow)}
+:root[data-theme="dark"] header{background:linear-gradient(135deg,#7a3df0,#e83e8c)}
+.hrow{display:flex;align-items:center;gap:10px}
+.htitle{flex:1;font-weight:800;font-size:17px;line-height:1.25}
+.htitle small{display:block;font-weight:600;opacity:.9;font-size:13px}
+.ibtn{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:12px;min-width:44px;height:44px;font-size:20px;cursor:pointer}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dots i{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.35)}
+.dots i.cur{background:#fff}
+.dots i.ok{background:#8cf5b4}
+.dots i.part{background:#ffe08a}
+main{flex:1;padding:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{font-size:14px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.badge.t{background:var(--teal-soft);color:var(--teal)}
+.de{font-size:19px;margin:0 0 10px;overflow-wrap:anywhere}
+.de p{margin:0 0 6px}
+.fig{display:flex;justify-content:center;margin:6px 0 12px}
+.fig svg{width:100%;max-width:360px;height:auto}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:8px 14px;margin:0 0 10px;cursor:pointer}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft);opacity:.8}
+.opt.good{border-color:var(--good);background:var(--good-soft)}
+.opt:disabled{cursor:default}
+.ds{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px;border:2px solid var(--line);border-radius:14px}
+.ds .t{flex:1;font-size:17px}
+.ds button{min-width:64px;min-height:48px;border-radius:12px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.ds button.sel{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.ds.good{border-color:var(--good);background:var(--good-soft)}
+.ds.bad{border-color:var(--bad);background:var(--bad-soft)}
+.inrow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.inrow input{flex:1;min-width:0;height:56px;font:inherit;font-size:22px;font-weight:700;text-align:center;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:0 10px}
+.inrow input:focus{outline:none;border-color:var(--brand)}
+.inrow input.good{border-color:var(--good);background:var(--good-soft)}
+.inrow input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.inrow .u{font-weight:700;color:var(--muted)}
+.btn{display:block;width:100%;min-height:56px;font:inherit;font-weight:800;border:0;border-radius:16px;background:var(--brand);color:var(--brand-ink);cursor:pointer;box-shadow:var(--shadow)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn.alt{background:var(--teal-soft);color:var(--teal);box-shadow:none}
+.fb{border-radius:16px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.fb.hint{background:var(--hint-soft);color:var(--ink);border-left:6px solid var(--hint)}
+.fb.good{background:var(--good-soft);border-left:6px solid var(--good)}
+.fb.bad{background:var(--bad-soft);border-left:6px solid var(--bad)}
+.fb b.h{display:block}
+.step{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;margin:0 0 12px}
+.step.cur{border:2.5px solid var(--brand);background:var(--brand-soft)}
+.step.done{border-style:solid;opacity:.92}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--bg);border-top:2px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+.nav div{max-width:430px;margin:0 auto;display:flex;gap:10px}
+.nav .btn{min-height:52px}
+.nav .btn.alt{flex:0 0 38%}
+.ph{border:3px dashed var(--teal);border-radius:16px;background:var(--teal-soft);padding:14px;text-align:center;margin:10px 0}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.rub{padding-left:18px;margin:4px 0}
+.rub li{margin-bottom:6px}
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.sum span{display:grid;place-items:center;height:48px;border-radius:12px;font-weight:800;background:var(--line);color:var(--ink);cursor:pointer}
+.sum span.full{background:var(--good-soft);color:var(--good)}
+.sum span.half{background:#fff1c9;color:#8a5a00}
+:root[data-theme="dark"] .sum span.half{background:#4a3b12;color:#ffd36b}
+.sum span.zero{background:var(--bad-soft);color:var(--bad)}
+.sum span.tl{background:var(--teal-soft);color:var(--teal)}
+.big{font-size:44px;font-weight:900;text-align:center;color:var(--brand);margin:6px 0}
+.rad{white-space:nowrap}
+.rad .rb{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac>span{padding:0 3px}
+sup,sub{font-size:.7em;line-height:0}
+i{font-style:italic;font-family:"Times New Roman",serif;font-size:1.05em}
+.f-axis{stroke:var(--muted);stroke-width:1.2;fill:none}
+.f-tick{fill:var(--muted);font:11px sans-serif}
+.f-circ{stroke:var(--teal);stroke-width:2.6;fill:var(--teal-soft);fill-opacity:.55}
+.f-seg{stroke:var(--ink);stroke-width:2;fill:none}
+.f-poly{stroke:var(--brand);stroke-width:2.6;fill:var(--brand-soft);fill-opacity:.55;stroke-linejoin:round}
+.f-pt{fill:var(--pink)}
+.f-lab{fill:var(--ink);font:italic 700 17px "Times New Roman",serif}
+.f-txt{fill:var(--muted);font:600 14px sans-serif;text-anchor:middle}
+.f-ra{stroke:var(--ink);stroke-width:1.6;fill:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hrow">
+      <div class="htitle" id="htitle"></div>
+      <button class="ibtn" id="btnTheme" aria-label="Đổi sáng/tối">🌙</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </header>
+  <main id="main"></main>
+  <div class="nav"><div id="nav"></div></div>
+</div>
+<script id="du-lieu" type="application/json">{
+ "ma": "toan6_bai13",
+ "tieu_de": "Bài 13. Tập hợp các số nguyên",
+ "lop": "Toán 6 · Chương III",
+ "thoi_gian": "khoảng 25 phút",
+ "phien_ban": "v01",
+ "cu_phap": "Trong chữ: *x* = chữ nghiêng; ^{2} = số mũ; _{1} = chỉ số dưới; √{..} = căn; [a/b] = phân số; **..** = đậm.",
+ "cau_hoi": [
+  {
+   "id": "c01",
+   "loai": "tn",
+   "muc": "Nhận biết",
+   "nguon": "PBT_Bai13 Câu 1",
+   "de": "Số nào sau đây là số nguyên âm?",
+   "lua_chon": [
+    "0",
+    "−12",
+    "+12",
+    "12"
+   ],
+   "dap_an": 1,
+   "goi_y": "Các số −1; −2; −3; … gọi là số nguyên âm.",
+   "loi_giai": "−12 là số nguyên âm; 0 không âm cũng không dương; +12 và 12 là số nguyên dương."
+  },
+  {
+   "id": "c02",
+   "loai": "tn",
+   "muc": "Nhận biết",
+   "nguon": "PBT_Bai13 Câu 2",
+   "de": "Phát biểu nào sau đây **đúng**?",
+   "lua_chon": [
+    "Số 0 là số nguyên dương.",
+    "Số 0 là số nguyên âm.",
+    "Mọi số tự nhiên đều là số nguyên dương.",
+    "Số 0 không là số nguyên dương, cũng không là số nguyên âm."
+   ],
+   "dap_an": 3,
+   "goi_y": "Số 0 đứng giữa số nguyên âm và số nguyên dương.",
+   "loi_giai": "Số 0 không là số nguyên dương, cũng không là số nguyên âm. Số tự nhiên 0 không là số nguyên dương nên phát biểu C sai."
+  },
+  {
+   "id": "c03",
+   "loai": "tn",
+   "muc": "Thông hiểu",
+   "nguon": "PBT_Bai13 Câu 4",
+   "de": "Nợ 30 triệu đồng được biểu thị bằng số −30 (triệu đồng). Khi đó số tiền đang có 25 triệu đồng được biểu thị bằng:",
+   "lua_chon": [
+    "−25",
+    "−30",
+    "+25",
+    "0"
+   ],
+   "dap_an": 2,
+   "goi_y": "Nợ và có là hai đại lượng đối lập: nợ dùng số âm thì có dùng số dương.",
+   "loi_giai": "Số tiền đang có là số dương: +25 (triệu đồng)."
+  },
+  {
+   "id": "c04",
+   "loai": "tn",
+   "muc": "Thông hiểu",
+   "nguon": "PBT_Bai13 Câu 7",
+   "de": "Sắp xếp các số −2; 5; −7; 0 theo thứ tự **tăng dần** ta được:",
+   "lua_chon": [
+    "−7; −2; 0; 5",
+    "−2; −7; 0; 5",
+    "5; 0; −2; −7",
+    "0; −2; −7; 5"
+   ],
+   "dap_an": 0,
+   "goi_y": "Số âm nhỏ hơn 0; hai số âm thì số có phần số tự nhiên lớn hơn sẽ nhỏ hơn.",
+   "loi_giai": "−7 < −2 < 0 < 5."
+  },
+  {
+   "id": "c05",
+   "loai": "ds",
+   "muc": "Thông hiểu",
+   "nguon": "PBT_Bai13 Câu 6",
+   "de": "Chọn **Đúng** hoặc **Sai** cho mỗi phát biểu:",
+   "y": [
+    {
+     "nd": "a) −5 < −3.",
+     "dung": true
+    },
+    {
+     "nd": "b) −8 > 0.",
+     "dung": false
+    },
+    {
+     "nd": "c) −10 < −2.",
+     "dung": true
+    },
+    {
+     "nd": "d) −46 > −64.",
+     "dung": true
+    }
+   ],
+   "goi_y": "Số âm nhỏ hơn 0 và nhỏ hơn mọi số dương. Hai số âm: số có phần số tự nhiên lớn hơn thì nhỏ hơn.",
+   "loi_giai": "a) đúng vì 5 > 3 nên −5 < −3. b) sai vì số âm nhỏ hơn 0. c) đúng vì 10 > 2 nên −10 < −2. d) đúng vì 46 < 64 nên −46 > −64."
+  },
+  {
+   "id": "c06",
+   "loai": "so",
+   "muc": "Vận dụng",
+   "nguon": "PBT_Bai13 Câu 9",
+   "de": "Tập hợp {*x* ∈ ℤ | −3 < *x* ≤ 2} có bao nhiêu phần tử?",
+   "dap_an": [
+    5
+   ],
+   "goi_y": "Liệt kê các số nguyên lớn hơn −3 và nhỏ hơn hoặc bằng 2.",
+   "loi_giai": "*x* ∈ {−2; −1; 0; 1; 2} nên có 5 phần tử."
+  },
+  {
+   "id": "c07",
+   "loai": "so",
+   "muc": "Vận dụng",
+   "nguon": "PBT_Bai13 Bài 10a",
+   "de": "Có bao nhiêu số nguyên *x* thoả mãn −20 < *x* ≤ 15?",
+   "dap_an": [
+    35
+   ],
+   "goi_y": "Đếm riêng số nguyên âm, số 0 và số nguyên dương trong khoảng đó.",
+   "loi_giai": "Số nguyên âm: −19; …; −1 có 19 số; số 0 có 1 số; số nguyên dương: 1; …; 15 có 15 số. Tổng: 19 + 1 + 15 = 35 số."
+  },
+  {
+   "id": "c08",
+   "loai": "so",
+   "muc": "Thông hiểu",
+   "nguon": "PBT_Bai13 Bài 2b",
+   "de": "Trên trục số dưới đây, điểm *A* biểu diễn số −4 và điểm *B* biểu diễn số 3. Hai điểm *A* và *B* cách nhau bao nhiêu đơn vị?",
+   "hinh": {
+    "vb": [
+     -6.5,
+     -2,
+     6.5,
+     2
+    ],
+    "items": [
+     {
+      "t": "seg",
+      "a": [
+       -6,
+       0
+      ],
+      "b": [
+       6,
+       0
+      ]
+     },
+     {
+      "t": "pt",
+      "p": [
+       -5,
+       0
+      ],
+      "n": "−5",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       -4,
+       0
+      ],
+      "n": "−4",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       -3,
+       0
+      ],
+      "n": "−3",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       -2,
+       0
+      ],
+      "n": "−2",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       -1,
+       0
+      ],
+      "n": "−1",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       0
+      ],
+      "n": "0",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       1,
+       0
+      ],
+      "n": "1",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       2,
+       0
+      ],
+      "n": "2",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       3,
+       0
+      ],
+      "n": "3",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       4,
+       0
+      ],
+      "n": "4",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       5,
+       0
+      ],
+      "n": "5",
+      "d": "s"
+     },
+     {
+      "t": "pt",
+      "p": [
+       -4,
+       0
+      ],
+      "n": "A",
+      "d": "n"
+     },
+     {
+      "t": "pt",
+      "p": [
+       3,
+       0
+      ],
+      "n": "B",
+      "d": "n"
+     }
+    ]
+   },
+   "dap_an": [
+    7
+   ],
+   "goi_y": "Đếm số đơn vị từ −4 đến gốc 0, rồi từ 0 đến 3.",
+   "loi_giai": "Từ −4 đến 0 có 4 đơn vị, từ 0 đến 3 có 3 đơn vị. Vậy *AB* = 4 + 3 = 7 đơn vị."
+  },
+  {
+   "id": "c09",
+   "loai": "buoc",
+   "muc": "Vận dụng",
+   "nguon": "PBT_Bai13 Câu 10",
+   "de": "Nhiệt độ lúc 6 giờ sáng một ngày ở bốn thành phố (số liệu minh hoạ): Tô-ky-ô 2 °C; Bắc Kinh −3 °C; Xơ-un −6 °C; Mát-xcơ-va −9 °C.\n**Câu hỏi:** Thành phố nào lạnh nhất, và các thành phố xếp theo nhiệt độ giảm dần như thế nào?\nĐể trả lời, ta làm từng bước:",
+   "buoc": [
+    {
+     "loai": "so",
+     "de": "**Bước 1.** Có bao nhiêu thành phố có nhiệt độ dưới 0 °C?",
+     "dap_an": [
+      3
+     ],
+     "goi_y": "Nhiệt độ dưới 0 °C được biểu thị bằng số âm.",
+     "loi_giai": "Bắc Kinh, Xơ-un, Mát-xcơ-va có nhiệt độ âm, tức 3 thành phố."
+    },
+    {
+     "loai": "tn",
+     "de": "**Bước 2.** Trong ba số −3; −6; −9, số nào nhỏ nhất?",
+     "lua_chon": [
+      "−3",
+      "−6",
+      "−9"
+     ],
+     "dap_an": 2,
+     "goi_y": "Hai số âm: số có phần số tự nhiên lớn hơn thì nhỏ hơn.",
+     "loi_giai": "9 > 6 > 3 nên −9 < −6 < −3. Số nhỏ nhất là −9."
+    },
+    {
+     "loai": "tn",
+     "de": "**Bước 3.** Thành phố lạnh nhất là:",
+     "lua_chon": [
+      "Tô-ky-ô",
+      "Bắc Kinh",
+      "Xơ-un",
+      "Mát-xcơ-va"
+     ],
+     "dap_an": 3,
+     "goi_y": "Nơi lạnh nhất có nhiệt độ nhỏ nhất.",
+     "loi_giai": "Nhiệt độ nhỏ nhất là −9 °C, của Mát-xcơ-va."
+    },
+    {
+     "loai": "tn",
+     "de": "**Bước 4.** Sắp xếp các thành phố theo nhiệt độ **giảm dần**:",
+     "lua_chon": [
+      "Tô-ky-ô; Bắc Kinh; Xơ-un; Mát-xcơ-va",
+      "Mát-xcơ-va; Xơ-un; Bắc Kinh; Tô-ky-ô",
+      "Tô-ky-ô; Xơ-un; Bắc Kinh; Mát-xcơ-va"
+     ],
+     "dap_an": 0,
+     "goi_y": "Giảm dần: từ số lớn nhất đến số nhỏ nhất: 2 > −3 > −6 > −9.",
+     "loi_giai": "2 > −3 > −6 > −9 nên thứ tự là Tô-ky-ô; Bắc Kinh; Xơ-un; Mát-xcơ-va."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "loai": "buoc",
+   "muc": "Vận dụng",
+   "nguon": "PBT_Bai13 Bài 6",
+   "de": "Cho hai tập hợp: *A* gồm các số nguyên {*x* ∈ ℤ | −3 ≤ *x* < 2}, và *B* gồm các số nguyên {*x* ∈ ℤ | −1 ≤ *x* ≤ 3}.\n**Câu hỏi:** Có bao nhiêu số nguyên vừa thuộc *A* vừa thuộc *B*?\nĐể trả lời, ta làm từng bước:",
+   "buoc": [
+    {
+     "loai": "so",
+     "de": "**Bước 1.** Tập hợp *A* có bao nhiêu phần tử?",
+     "dap_an": [
+      5
+     ],
+     "goi_y": "Liệt kê *A* = {−3; −2; …}, nhớ −3 thuộc *A* nhưng 2 thì không.",
+     "loi_giai": "*A* = {−3; −2; −1; 0; 1} có 5 phần tử."
+    },
+    {
+     "loai": "so",
+     "de": "**Bước 2.** Tập hợp *B* có bao nhiêu phần tử?",
+     "dap_an": [
+      5
+     ],
+     "goi_y": "Cả hai đầu −1 và 3 đều thuộc *B*.",
+     "loi_giai": "*B* = {−1; 0; 1; 2; 3} có 5 phần tử."
+    },
+    {
+     "loai": "tn",
+     "de": "**Bước 3.** Số nào sau đây là phần tử nhỏ nhất của *B*?",
+     "lua_chon": [
+      "−3",
+      "−1",
+      "0",
+      "1"
+     ],
+     "dap_an": 1,
+     "goi_y": "Đọc kí hiệu −1 ≤ *x*: *x* nhỏ nhất bằng −1.",
+     "loi_giai": "*B* = {−1; 0; 1; 2; 3} nên phần tử nhỏ nhất là −1."
+    },
+    {
+     "loai": "so",
+     "de": "**Bước 4.** Có bao nhiêu số nguyên vừa thuộc *A* vừa thuộc *B*?",
+     "dap_an": [
+      3
+     ],
+     "goi_y": "Tìm các phần tử có mặt trong cả hai tập hợp đã liệt kê.",
+     "loi_giai": "Các số chung là −1; 0; 1, tức 3 số."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "loai": "tl",
+   "muc": "Cơ bản",
+   "nguon": "PBT_Bai13 Bài 3",
+   "de": "Cho các số: 12; −9; 0; −15; +6; −1; 20; −20.\na) Sắp xếp các số trên theo thứ tự **tăng dần**.\nb) Có bao nhiêu số nguyên âm trong các số đã cho?",
+   "rubric": [
+    {
+     "y": "a) Xếp đúng các số âm: −20 < −15 < −9 < −1 (số có phần số tự nhiên lớn hơn thì nhỏ hơn)",
+     "diem": 0.5,
+     "nhan": "Ý a) thứ tự các số âm"
+    },
+    {
+     "y": "a) Đặt số 0 sau các số âm và xếp đúng các số dương: 0 < 6 < 12 < 20",
+     "diem": 0.25,
+     "nhan": "Ý a) số 0 và các số dương"
+    },
+    {
+     "y": "a) Viết đủ dãy: −20; −15; −9; −1; 0; 6; 12; 20",
+     "diem": 0.25,
+     "nhan": "Ý a) viết đủ dãy tăng dần"
+    },
+    {
+     "y": "b) Có 4 số nguyên âm (−9; −15; −1; −20)",
+     "diem": 0.5,
+     "nhan": "Ý b) số lượng số nguyên âm"
+    }
+   ],
+   "tong": 1.5
+  },
+  {
+   "id": "c12",
+   "loai": "tl",
+   "muc": "Nâng cao",
+   "nguon": "PBT_Bai13 Bài 10",
+   "de": "a) Có bao nhiêu số nguyên *x* thoả mãn −12 < *x* ≤ 9? Giải thích cách đếm.\nb) Trên trục số, điểm *M* cách gốc *O* bốn đơn vị. Điểm *M* biểu diễn số nguyên nào? (Nêu mọi khả năng.)\nc) Liệt kê tất cả các số nguyên mà điểm biểu diễn trên trục số cách gốc *O* **không quá** 3 đơn vị.",
+   "rubric": [
+    {
+     "y": "a) Đếm số nguyên âm: −11; …; −1 có 11 số",
+     "diem": 0.25,
+     "nhan": "Ý a) số nguyên âm"
+    },
+    {
+     "y": "a) Có số 0 và 9 số nguyên dương (1; …; 9), tổng 11 + 1 + 9 = 21 số",
+     "diem": 0.25,
+     "nhan": "Ý a) số 0, số dương và tổng"
+    },
+    {
+     "y": "b) *M* biểu diễn 4 (bên phải gốc *O*)",
+     "diem": 0.25,
+     "nhan": "Ý b) khả năng thứ nhất"
+    },
+    {
+     "y": "b) *M* biểu diễn −4 (bên trái gốc *O*)",
+     "diem": 0.25,
+     "nhan": "Ý b) khả năng thứ hai"
+    },
+    {
+     "y": "c) Có đủ các số âm và dương từ 1 đến 3 ở cả hai phía: −3; −2; −1; 1; 2; 3",
+     "diem": 0.25,
+     "nhan": "Ý c) các số khác 0"
+    },
+    {
+     "y": "c) Có số 0, đủ 7 số: −3; −2; −1; 0; 1; 2; 3",
+     "diem": 0.25,
+     "nhan": "Ý c) số 0 và đủ 7 số"
+    }
+   ],
+   "tong": 1.5
+  }
+ ]
+}</script>
+<script>
+"use strict";
+var DATA = JSON.parse(document.getElementById("du-lieu").textContent);
+var QS = DATA.cau_hoi;
+var KEY = "btt_" + DATA.ma + "_" + DATA.phien_ban;
+var S = { i: -1, q: {} };           // i=-1: trang đầu; i=QS.length: tổng kết
+var themeKey = "btt_theme";
+
+/* ---------- lưu trạng thái (an toàn khi bị chặn) ---------- */
+function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s && typeof s.i==="number" && s.q) S = s; }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function getTheme(){ try{ var t = localStorage.getItem(themeKey); if(t) return t; }catch(e){} return (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; }
+function setTheme(t){ document.documentElement.setAttribute("data-theme", t); document.getElementById("btnTheme").textContent = t==="dark" ? "☀️" : "🌙"; try{ localStorage.setItem(themeKey,t); }catch(e){} }
+
+/* ---------- ký hiệu toán: văn bản nhỏ -> HTML ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function M(s){
+  s = esc(s).replace(/; (?=[−\-\d*])/g,"; ");
+  s = s.replace(/\^\{([^{}]*)\}/g,"<sup>$1</sup>").replace(/_\{([^{}]*)\}/g,"<sub>$1</sub>");
+  s = s.replace(/√\{([^{}]*)\}/g,'<span class="rad">√<span class="rb">$1</span></span>');
+  s = s.replace(/\[([^\[\]\/]+)\/([^\[\]]+)\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+  s = s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*]+)\*/g,"<i>$1</i>");
+  return s;
+}
+function P(s){ return String(s).split("\n").map(function(l){ return "<p>"+M(l)+"</p>"; }).join(""); }
+function fmt(n){ return (Math.round(n*100)/100).toString().replace(".",","); }
+
+/* ---------- chấm đáp số ---------- */
+function parseNum(t){
+  t = String(t).replace(/\s+/g,"").replace(/[−–—]/g,"-").replace(/,/g,".");
+  t = t.replace(/[^\d.\-\/+]+$/,"");
+  if(!t) return NaN;
+  var m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m){ var d = parseFloat(m[2]); return d===0 ? NaN : parseFloat(m[1])/d; }
+  if(!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+  return parseFloat(t);
+}
+function matchNum(it, val){
+  var x = parseNum(val); if(isNaN(x)) return false;
+  var tol = it.dung_sai || 1e-6;
+  return it.dap_an.some(function(a){ return Math.abs(a - x) <= tol; });
+}
+
+/* ---------- hình SVG vẽ bằng mã ---------- */
+function fig(spec){
+  var b = spec.vb, w = b[2]-b[0], h = b[3]-b[1];
+  var sc = Math.min(330/w, 250/h), W = w*sc, H = h*sc, pad = 14;
+  var X = function(x){ return (x-b[0])*sc; }, Y = function(y){ return (b[3]-y)*sc; };
+  var o = '<svg viewBox="'+(-pad)+' '+(-pad)+' '+(W+2*pad)+' '+(H+2*pad)+'" role="img" aria-label="Hình minh hoạ">';
+  var dirs = {n:[0,-1],ne:[1,-1],e:[1,0],se:[1,1],s:[0,1],sw:[-1,1],w:[-1,0],nw:[-1,-1]};
+  var pts = "";
+  spec.items.forEach(function(it){
+    if(it.t==="axes"){
+      o += '<line class="f-axis" x1="'+X(b[0])+'" y1="'+Y(0)+'" x2="'+X(b[2])+'" y2="'+Y(0)+'"/><line class="f-axis" x1="'+X(0)+'" y1="'+Y(b[3])+'" x2="'+X(0)+'" y2="'+Y(b[1])+'"/>';
+      for(var k=Math.ceil(b[0]); k<=Math.floor(b[2]); k+=it.step||1){ if(k===0) continue; o += '<line class="f-axis" x1="'+X(k)+'" y1="'+(Y(0)-3)+'" x2="'+X(k)+'" y2="'+(Y(0)+3)+'"/><text class="f-tick" x="'+(X(k)-4)+'" y="'+(Y(0)+16)+'">'+k+'</text>'; }
+      for(var j=Math.ceil(b[1]); j<=Math.floor(b[3]); j+=it.step||1){ if(j===0) continue; o += '<line class="f-axis" x1="'+(X(0)-3)+'" y1="'+Y(j)+'" x2="'+(X(0)+3)+'" y2="'+Y(j)+'"/><text class="f-tick" x="'+(X(0)+6)+'" y="'+(Y(j)+4)+'">'+j+'</text>'; }
+      o += '<text class="f-lab" x="'+(X(b[2])-12)+'" y="'+(Y(0)-8)+'">x</text><text class="f-lab" x="'+(X(0)+8)+'" y="'+(Y(b[3])+14)+'">y</text>';
+    } else if(it.t==="circle"){
+      o += '<circle class="f-circ" cx="'+X(it.c[0])+'" cy="'+Y(it.c[1])+'" r="'+(it.r*sc)+'"/>';
+    } else if(it.t==="poly"){
+      o += '<polygon class="f-poly" points="'+it.pts.map(function(p){ return X(p[0])+","+Y(p[1]); }).join(" ")+'"/>';
+    } else if(it.t==="seg"){
+      o += '<line class="f-seg" x1="'+X(it.a[0])+'" y1="'+Y(it.a[1])+'" x2="'+X(it.b[0])+'" y2="'+Y(it.b[1])+'"'+(it.dash?' stroke-dasharray="6 5"':'')+'/>';
+    } else if(it.t==="ra"){
+      var s = 11/sc, p = it.p, a = it.a, c = it.b;
+      var q1=[p[0]+a[0]*s,p[1]+a[1]*s], q2=[p[0]+(a[0]+c[0])*s,p[1]+(a[1]+c[1])*s], q3=[p[0]+c[0]*s,p[1]+c[1]*s];
+      o += '<polyline class="f-ra" points="'+[q1,q2,q3].map(function(q){ return X(q[0])+","+Y(q[1]); }).join(" ")+'"/>';
+    } else if(it.t==="txt"){
+      o += '<text class="f-txt" x="'+X(it.p[0])+'" y="'+Y(it.p[1])+'">'+esc(it.s)+'</text>';
+    } else if(it.t==="pt"){
+      var d = dirs[it.d||"ne"], px = X(it.p[0]), py = Y(it.p[1]);
+      pts += '<circle class="f-pt" cx="'+px+'" cy="'+py+'" r="4.5"/><text class="f-lab" x="'+(px+d[0]*13-5)+'" y="'+(py+d[1]*13+6)+'">'+esc(it.n)+'</text>';
+    }
+  });
+  return o + pts + '</svg>';
+}
+
+/* ---------- trạng thái một mục cần chấm ---------- */
+function newSt(){ return { sel:null, val:"", ans:[], tries:0, done:false, ok:false, score:0, wrong:[], fb:"" }; }
+function qst(id){ if(!S.q[id]) S.q[id] = { it:newSt(), k:0, st:[], seen:false }; return S.q[id]; }
+
+function frac(it, st){
+  if(it.loai==="tn") return st.sel===it.dap_an ? 1 : 0;
+  if(it.loai==="so") return matchNum(it, st.val) ? 1 : 0;
+  var n = 0; it.y.forEach(function(y,i){ if(st.ans[i]===y.dung) n++; }); return n/it.y.length;
+}
+function ready(it, st){
+  if(it.loai==="tn") return st.sel!==null;
+  if(it.loai==="so") return String(st.val).trim()!=="";
+  return it.y.every(function(_,i){ return st.ans[i]===true || st.ans[i]===false; });
+}
+function check(it, st){
+  var f = frac(it, st); st.tries++;
+  if(f===1){ st.done = true; st.ok = true; st.score = st.tries===1 ? 1 : 0.5; return; }
+  if(it.loai==="tn") st.wrong.push(st.sel);
+  if(st.tries>=2){ st.done = true; st.ok = false; st.score = it.loai==="ds" ? f*0.5 : 0; }
+  else if(it.loai==="ds"){ st.nWrong = it.y.length - Math.round(f*it.y.length); }
+}
+
+/* ---------- vẽ một mục (câu thường hoặc một bước) ---------- */
+function itemHTML(it, st, id){
+  var h = "";
+  if(it.loai==="tn"){
+    h += it.lua_chon.map(function(t,i){
+      var c = "opt", dis = "";
+      if(st.done){ dis=" disabled"; if(i===it.dap_an) c += " good"; else if(i===st.sel) c += " bad"; }
+      else if(st.wrong.indexOf(i)>=0){ c += " bad"; dis=" disabled"; }
+      else if(st.sel===i) c += " sel";
+      return '<button class="'+c+'"'+dis+' data-act="sel" data-i="'+i+'"><span class="k">'+"ABCD".charAt(i)+'</span><span>'+M(t)+'</span></button>';
+    }).join("");
+  } else if(it.loai==="so"){
+    var c2 = st.done ? (st.ok ? " good" : " bad") : "";
+    h += '<div class="inrow"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Đáp số" placeholder="Nhập đáp số" value="'+esc(st.val)+'" class="'+c2.trim()+'"'+(st.done?" disabled":"")+' data-act="val">'+(it.don_vi?'<span class="u">'+M(it.don_vi)+'</span>':"")+'</div>';
+  } else {
+    h += it.y.map(function(y,i){
+      var c = "ds";
+      if(st.done) c += (st.ans[i]===y.dung ? " good" : " bad");
+      var dis = st.done ? " disabled" : "";
+      return '<div class="'+c+'"><div class="t">'+M(y.nd)+'</div><button'+dis+' class="'+(st.ans[i]===true?"sel":"")+'" data-act="ds" data-i="'+i+'" data-v="1">Đúng</button><button'+dis+' class="'+(st.ans[i]===false?"sel":"")+'" data-act="ds" data-i="'+i+'" data-v="0">Sai</button></div>';
+    }).join("");
+  }
+  if(!st.done){
+    h += '<button class="btn" data-act="check"'+(ready(it,st)?"":" disabled")+'>Kiểm tra</button>';
+    if(st.tries===1){
+      var extra = it.loai==="ds" ? ('Còn '+st.nWrong+' ý chưa đúng. ') : "Chưa đúng rồi, thử lại nhé! ";
+      h += '<div class="fb hint"><b class="h">💡 Gợi ý</b>'+extra+M(it.goi_y)+'</div>';
+    }
+  } else if(st.ok){
+    h += '<div class="fb good"><b class="h">🎉 Đúng rồi! '+(st.score===1?"+1 điểm":"+0,5 điểm (đúng ở lần 2)")+'</b>'+M(it.loi_giai)+'</div>';
+  } else {
+    h += '<div class="fb bad"><b class="h">Đáp án và lời giải'+(it.loai==="ds"?" ("+fmt(st.score)+" điểm)":"")+'</b>'+(it.loai==="so"?"Đáp số: <b>"+fmt(it.dap_an[0])+(it.don_vi?" "+M(it.don_vi):"")+"</b>. ":"")+M(it.loi_giai)+'</div>';
+  }
+  return h;
+}
+
+function qScore(q, s){
+  if(q.loai==="buoc"){ var sum=0; q.buoc.forEach(function(_,i){ sum += s.st[i] ? s.st[i].score : 0; }); return sum/q.buoc.length; }
+  if(q.loai==="tl") return null;
+  return s.it.score;
+}
+function qDone(q, s){
+  if(q.loai==="tl") return true;
+  if(q.loai==="buoc") return q.buoc.every(function(_,i){ return s.st[i] && s.st[i].done; });
+  return s.it.done;
+}
+
+/* ---------- vẽ màn hình ---------- */
+function render(){
+  document.getElementById("htitle").innerHTML = esc(DATA.lop)+'<small>'+esc(DATA.tieu_de)+'</small>';
+  var dots = QS.map(function(q,i){
+    var s = S.q[q.id], c = "";
+    if(i===S.i) c = "cur"; else if(s && qDone(q,s) && q.loai!=="tl") c = (qScore(q,s)>=0.99?"ok":"part"); else if(s && s.seen && q.loai==="tl") c = "ok";
+    return '<i class="'+c+'"></i>';
+  }).join("");
+  document.getElementById("dots").innerHTML = dots;
+  var m = document.getElementById("main"), nav = document.getElementById("nav");
+  if(S.i<0){ intro(m, nav); }
+  else if(S.i>=QS.length){ summary(m, nav); }
+  else { question(m, nav); }
+  save();
+}
+
+function intro(m, nav){
+  m.innerHTML = '<div class="card"><div class="badges"><span class="badge">Bài tập về nhà</span><span class="badge t">'+esc(DATA.thoi_gian)+'</span></div>'+
+    '<h1 style="font-size:24px;margin:0 0 8px">'+esc(DATA.tieu_de)+'</h1>'+
+    '<p style="margin:0 0 8px">Có <b>'+QS.length+' câu</b>: 10 câu tự chấm ngay trên máy và 2 câu tự luận làm ra giấy.</p>'+
+    '<div class="fb hint"><b class="h">Cách chơi</b>• Sai lần 1: có gợi ý.<br>• Sai lần 2: hiện đáp án và lời giải.<br>• Đúng ngay lần 1 được 1 điểm, đúng ở lần 2 được 0,5 điểm.<br>• Tải lại trang, bài làm vẫn còn.</div></div>'+
+    '<div class="card"><b>Điểm tự chấm chỉ để em tự ôn.</b> Điểm chính thức do Thầy chấm.</div>';
+  nav.innerHTML = '<button class="btn" data-nav="go">Bắt đầu làm bài</button>';
+}
+
+function question(m, nav){
+  var q = QS[S.i], s = qst(q.id);
+  var badges = '<div class="badges"><span class="badge">Câu '+(S.i+1)+'/'+QS.length+'</span><span class="badge t">'+esc(q.muc)+'</span></div>';
+  var h = '<div class="card" data-q="'+q.id+'">'+badges+'<div class="de">'+P(q.de)+'</div>'+(q.hinh?'<div class="fig">'+fig(q.hinh)+'</div>':"");
+  if(q.loai==="buoc"){
+    q.buoc.forEach(function(b,i){
+      var st = s.st[i] = s.st[i] || newSt();
+      if(i>s.k) return;
+      var cls = st.done ? "step done" : "step cur";
+      h += '<div class="'+cls+'" data-step="'+i+'"><div class="de" style="font-size:18px">'+P(b.de)+'</div>'+itemHTML(b, st, q.id)+'</div>';
+    });
+  } else if(q.loai==="tl"){
+    s.seen = true;
+    h += '<div class="ph"><div style="font-size:30px">📷</div><b>Chỗ nộp ảnh bài làm</b><br>Phần gửi ảnh sẽ mở ở giai đoạn sau. Bây giờ em làm ra giấy và nộp cho Thầy.</div>';
+    h += '<details><summary>Xem tiêu chí chấm ('+fmt(q.tong).replace(/^/,"")+' điểm)</summary><ul class="rub">'+q.rubric.map(function(r){ return '<li>'+M(r.y)+' <b>('+fmt(r.diem)+')</b></li>'; }).join("")+'</ul></details>';
+  } else {
+    h += itemHTML(q, s.it, q.id);
+  }
+  m.innerHTML = h + '</div>';
+  var done = qDone(q, s);
+  nav.innerHTML = '<button class="btn alt" data-nav="prev"'+(S.i===0?" disabled":"")+'>← Trước</button><button class="btn" data-nav="next"'+(done?"":" disabled")+'>'+(S.i===QS.length-1?"Xem kết quả":"Câu tiếp →")+'</button>';
+  if(q.loai==="buoc" && !done){
+    var cur = s.st[s.k];
+    if(cur && cur.done && s.k<q.buoc.length-1){
+      var el = m.querySelector('[data-step="'+s.k+'"]');
+      if(el){ var nb = document.createElement("button"); nb.className="btn alt"; nb.textContent="Bước tiếp theo →"; nb.setAttribute("data-act","nextstep"); el.appendChild(nb); }
+    }
+  }
+}
+
+function summary(m, nav){
+  var total=0, n=0, cells="";
+  QS.forEach(function(q,i){
+    var s = S.q[q.id], sc = null, c = "tl", t = "✎";
+    if(q.loai!=="tl"){ sc = s ? qScore(q,s) : 0; n++; total += sc; c = sc>=0.99?"full":(sc>0?"half":"zero"); t = (i+1); }
+    else t = (i+1)+"✎";
+    cells += '<span class="'+c+'" data-goto="'+i+'">'+t+'</span>';
+  });
+  var msg = total>=9 ? "Xuất sắc! 🏆" : total>=7 ? "Làm tốt lắm! 👏" : total>=5 ? "Khá rồi, xem lại các câu màu vàng và đỏ nhé." : "Cố lên! Xem lại lời giải rồi làm lại nhé.";
+  m.innerHTML = '<div class="card"><div class="badges"><span class="badge">Kết quả tự chấm</span></div><div class="big">'+fmt(total)+' / '+n+'</div><p style="text-align:center;margin:0 0 8px">'+msg+'</p>'+
+    '<div class="sum">'+cells+'</div><p style="margin:0;font-size:16px">Xanh: đúng ngay lần 1 · Vàng: được một phần · Đỏ: chưa được · ✎: câu tự luận làm ra giấy (Thầy chấm).</p></div>'+
+    '<div class="fb hint"><b class="h">Việc còn lại</b>Làm hai câu tự luận (11, 12) ra giấy và nộp cho Thầy. Điểm tự chấm ở trên chỉ để em tự ôn.</div>';
+  nav.innerHTML = '<button class="btn alt" data-nav="reset">Làm lại</button><button class="btn" data-nav="prev">← Xem lại</button>';
+}
+
+/* ---------- xử lý bấm ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-act],[data-nav],[data-goto]"); if(!t) return;
+  var goto = t.getAttribute("data-goto");
+  if(goto!==null){ S.i = +goto; render(); window.scrollTo(0,0); return; }
+  var nv = t.getAttribute("data-nav");
+  if(nv){
+    if(nv==="go") S.i = 0;
+    else if(nv==="next") S.i++;
+    else if(nv==="prev") S.i = Math.max(0, S.i-1);
+    else if(nv==="reset"){ if(!confirm("Xoá bài đã làm và làm lại từ đầu?")) return; S = {i:-1,q:{}}; }
+    render(); window.scrollTo(0,0); return;
+  }
+  var q = QS[S.i], s = qst(q.id), act = t.getAttribute("data-act");
+  var stepEl = t.closest("[data-step]");
+  var it = q, st = s.it;
+  if(q.loai==="buoc"){ it = q.buoc[s.k]; st = s.st[s.k]; }
+  if(act==="nextstep"){ s.k++; render(); return; }
+  if(st.done) return;
+  if(act==="sel"){ st.sel = +t.getAttribute("data-i"); }
+  else if(act==="ds"){ st.ans[+t.getAttribute("data-i")] = t.getAttribute("data-v")==="1"; }
+  else if(act==="check"){ if(!ready(it,st)) return; check(it, st); }
+  render();
+});
+document.addEventListener("input", function(e){
+  if(e.target.getAttribute("data-act")!=="val") return;
+  var q = QS[S.i], s = qst(q.id), st = q.loai==="buoc" ? s.st[s.k] : s.it;
+  st.val = e.target.value;
+  var b = document.querySelector('[data-act="check"]'); if(b) b.disabled = String(st.val).trim()==="";
+  save();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key==="Enter" && e.target.getAttribute && e.target.getAttribute("data-act")==="val"){
+    var b = document.querySelector('[data-act="check"]'); if(b && !b.disabled) b.click();
+  }
+});
+document.getElementById("btnTheme").addEventListener("click", function(){
+  setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
+});
+
+load(); setTheme(getTheme());
+if(S.i>QS.length) S.i = -1;
+render();
+</script>
+</body>
+</html>

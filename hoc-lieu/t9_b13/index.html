@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài tập tương tác – Toán 9 – Bài 13</title>
+<style>
+:root{
+  --bg:#fff8ec; --card:#ffffff; --ink:#1f2a44; --muted:#5b6785; --line:#ffd9a0;
+  --brand:#ff7a1a; --brand-ink:#ffffff; --brand-soft:#ffe9d3;
+  --teal:#00a6a6; --teal-soft:#d9f5f3;
+  --good:#12a150; --good-soft:#d8f6e4; --bad:#e5384f; --bad-soft:#ffe1e5;
+  --hint:#7a3df0; --hint-soft:#ece3ff; --pink:#e83e8c;
+  --shadow:0 4px 14px rgba(255,122,26,.18);
+}
+:root[data-theme="dark"]{
+  --bg:#14182b; --card:#1f2540; --ink:#f1f3ff; --muted:#a9b2d6; --line:#3a4370;
+  --brand:#ff9640; --brand-ink:#1a1204; --brand-soft:#3b2d1d;
+  --teal:#35d0cf; --teal-soft:#1a3a45;
+  --good:#3ddc84; --good-soft:#173a2a; --bad:#ff6b7f; --bad-soft:#4a1f2a;
+  --hint:#b79bff; --hint-soft:#2c2450; --pink:#ff7ab8;
+  --shadow:0 4px 14px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;min-height:100vh;min-height:100dvh}
+#app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#ff7a1a,#ff4f81);color:#fff;padding:10px 14px 10px;border-radius:0 0 22px 22px;box-shadow:var(--shadow)}
+:root[data-theme="dark"] header{background:linear-gradient(135deg,#7a3df0,#e83e8c)}
+.hrow{display:flex;align-items:center;gap:10px}
+.htitle{flex:1;font-weight:800;font-size:17px;line-height:1.25}
+.htitle small{display:block;font-weight:600;opacity:.9;font-size:13px}
+.ibtn{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:12px;min-width:44px;height:44px;font-size:20px;cursor:pointer}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dots i{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.35)}
+.dots i.cur{background:#fff}
+.dots i.ok{background:#8cf5b4}
+.dots i.part{background:#ffe08a}
+main{flex:1;padding:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.badge{font-size:14px;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.badge.t{background:var(--teal-soft);color:var(--teal)}
+.de{font-size:19px;margin:0 0 10px;overflow-wrap:anywhere}
+.de p{margin:0 0 6px}
+.fig{display:flex;justify-content:center;margin:6px 0 12px}
+.fig svg{width:100%;max-width:360px;height:auto}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:8px 14px;margin:0 0 10px;cursor:pointer}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft);opacity:.8}
+.opt.good{border-color:var(--good);background:var(--good-soft)}
+.opt:disabled{cursor:default}
+.ds{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px;border:2px solid var(--line);border-radius:14px}
+.ds .t{flex:1;font-size:17px}
+.ds button{min-width:64px;min-height:48px;border-radius:12px;border:2.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.ds button.sel{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.ds.good{border-color:var(--good);background:var(--good-soft)}
+.ds.bad{border-color:var(--bad);background:var(--bad-soft)}
+.inrow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.inrow input{flex:1;min-width:0;height:56px;font:inherit;font-size:22px;font-weight:700;text-align:center;color:var(--ink);background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:0 10px}
+.inrow input:focus{outline:none;border-color:var(--brand)}
+.inrow input.good{border-color:var(--good);background:var(--good-soft)}
+.inrow input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.inrow .u{font-weight:700;color:var(--muted)}
+.btn{display:block;width:100%;min-height:56px;font:inherit;font-weight:800;border:0;border-radius:16px;background:var(--brand);color:var(--brand-ink);cursor:pointer;box-shadow:var(--shadow)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn.alt{background:var(--teal-soft);color:var(--teal);box-shadow:none}
+.fb{border-radius:16px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.fb.hint{background:var(--hint-soft);color:var(--ink);border-left:6px solid var(--hint)}
+.fb.good{background:var(--good-soft);border-left:6px solid var(--good)}
+.fb.bad{background:var(--bad-soft);border-left:6px solid var(--bad)}
+.fb b.h{display:block}
+.step{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;margin:0 0 12px}
+.step.cur{border:2.5px solid var(--brand);background:var(--brand-soft)}
+.step.done{border-style:solid;opacity:.92}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--bg);border-top:2px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+.nav div{max-width:430px;margin:0 auto;display:flex;gap:10px}
+.nav .btn{min-height:52px}
+.nav .btn.alt{flex:0 0 38%}
+.ph{border:3px dashed var(--teal);border-radius:16px;background:var(--teal-soft);padding:14px;text-align:center;margin:10px 0}
+details{margin:8px 0}
+summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.rub{padding-left:18px;margin:4px 0}
+.rub li{margin-bottom:6px}
+.sum{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.sum span{display:grid;place-items:center;height:48px;border-radius:12px;font-weight:800;background:var(--line);color:var(--ink);cursor:pointer}
+.sum span.full{background:var(--good-soft);color:var(--good)}
+.sum span.half{background:#fff1c9;color:#8a5a00}
+:root[data-theme="dark"] .sum span.half{background:#4a3b12;color:#ffd36b}
+.sum span.zero{background:var(--bad-soft);color:var(--bad)}
+.sum span.tl{background:var(--teal-soft);color:var(--teal)}
+.big{font-size:44px;font-weight:900;text-align:center;color:var(--brand);margin:6px 0}
+.rad{white-space:nowrap}
+.rad .rb{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac>span{padding:0 3px}
+sup,sub{font-size:.7em;line-height:0}
+i{font-style:italic;font-family:"Times New Roman",serif;font-size:1.05em}
+.f-axis{stroke:var(--muted);stroke-width:1.2;fill:none}
+.f-tick{fill:var(--muted);font:11px sans-serif}
+.f-circ{stroke:var(--teal);stroke-width:2.6;fill:var(--teal-soft);fill-opacity:.55}
+.f-seg{stroke:var(--ink);stroke-width:2;fill:none}
+.f-poly{stroke:var(--brand);stroke-width:2.6;fill:var(--brand-soft);fill-opacity:.55;stroke-linejoin:round}
+.f-pt{fill:var(--pink)}
+.f-lab{fill:var(--ink);font:italic 700 17px "Times New Roman",serif}
+.f-txt{fill:var(--muted);font:600 14px sans-serif;text-anchor:middle}
+.f-ra{stroke:var(--ink);stroke-width:1.6;fill:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hrow">
+      <div class="htitle" id="htitle"></div>
+      <button class="ibtn" id="btnTheme" aria-label="Đổi sáng/tối">🌙</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </header>
+  <main id="main"></main>
+  <div class="nav"><div id="nav"></div></div>
+</div>
+<script id="du-lieu" type="application/json">{
+ "ma": "toan9_bai13",
+ "tieu_de": "Bài 13. Mở đầu về đường tròn",
+ "lop": "Toán 9 · Chương V",
+ "thoi_gian": "khoảng 25 phút",
+ "phien_ban": "v01",
+ "cu_phap": "Trong chữ: *x* = chữ nghiêng; ^{2} = số mũ; _{1} = chỉ số dưới; √{..} = căn; [a/b] = phân số; **..** = đậm.",
+ "cau_hoi": [
+  {
+   "id": "c01",
+   "loai": "tn",
+   "muc": "Thông hiểu",
+   "nguon": "PBT_Bai13 Câu 5",
+   "de": "Trong mặt phẳng toạ độ *Oxy*, điểm nào sau đây nằm **trong** đường tròn (*O*; 5)?",
+   "lua_chon": [
+    "(3; −4)",
+    "(0; 5)",
+    "(−2; 4)",
+    "(4; 4)"
+   ],
+   "dap_an": 2,
+   "goi_y": "Với điểm (*x*; *y*) ta có *OM* = √{*x*^{2} + *y*^{2}}. Điểm nằm trong khi *OM* < 5.",
+   "loi_giai": "(3; −4) và (0; 5) có *OM* = 5 (nằm trên); (−2; 4) có *OM* = √{20} < 5 (nằm trong); (4; 4) có *OM* = √{32} > 5 (nằm ngoài)."
+  },
+  {
+   "id": "c02",
+   "loai": "tn",
+   "muc": "Thông hiểu",
+   "nguon": "PBT_Bai13 Câu 7",
+   "de": "Hình chữ nhật *ABCD* có *AB* = 5 cm, *AD* = 12 cm. Bán kính của đường tròn đi qua bốn đỉnh *A*, *B*, *C*, *D* bằng:",
+   "hinh": {
+    "vb": [
+     -2,
+     -1.5,
+     7,
+     13.5
+    ],
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        12
+       ],
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       0
+      ],
+      "n": "A",
+      "d": "sw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       5,
+       0
+      ],
+      "n": "B",
+      "d": "se"
+     },
+     {
+      "t": "pt",
+      "p": [
+       5,
+       12
+      ],
+      "n": "C",
+      "d": "ne"
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       12
+      ],
+      "n": "D",
+      "d": "nw"
+     },
+     {
+      "t": "txt",
+      "p": [
+       2.5,
+       -0.9
+      ],
+      "s": "5 cm"
+     },
+     {
+      "t": "txt",
+      "p": [
+       -1.2,
+       6
+      ],
+      "s": "12 cm"
+     }
+    ]
+   },
+   "lua_chon": [
+    "17 cm",
+    "6,5 cm",
+    "13 cm",
+    "7 cm"
+   ],
+   "dap_an": 1,
+   "goi_y": "Hai đường chéo cắt nhau tại tâm, cách đều bốn đỉnh. Tính đường chéo *AC*, rồi lấy một nửa.",
+   "loi_giai": "*AC* = √{5^{2} + 12^{2}} = 13 cm. Tâm là giao điểm hai đường chéo nên *R* = [13/2] = 6,5 cm."
+  },
+  {
+   "id": "c03",
+   "loai": "tn",
+   "muc": "Thông hiểu",
+   "nguon": "BKT_Bai13 Câu 4",
+   "de": "Trong mặt phẳng toạ độ *Oxy*, điểm nào sau đây nằm **trên** đường tròn (*O*; √{26})?",
+   "lua_chon": [
+    "(4; 3)",
+    "(3; 4)",
+    "(2; 5)",
+    "(−1; 5)"
+   ],
+   "dap_an": 3,
+   "goi_y": "Điểm (*x*; *y*) nằm trên đường tròn khi *x*^{2} + *y*^{2} = 26.",
+   "loi_giai": "4^{2} + 3^{2} = 25; 3^{2} + 4^{2} = 25; 2^{2} + 5^{2} = 29; (−1)^{2} + 5^{2} = 26. Vậy chọn (−1; 5)."
+  },
+  {
+   "id": "c04",
+   "loai": "ds",
+   "muc": "Nhận biết",
+   "nguon": "BKT_Bai13 Câu 7",
+   "de": "Trong mặt phẳng toạ độ *Oxy*, cho đường tròn (*O*; √{13}) và các điểm *A*(2; −3), *B*(−3; 1), *C*(1; −2), *D*(3; 3). Chọn **Đúng** hoặc **Sai** cho mỗi phát biểu:",
+   "hinh": {
+    "vb": [
+     -5,
+     -5,
+     5,
+     5
+    ],
+    "items": [
+     {
+      "t": "axes",
+      "step": 1
+     },
+     {
+      "t": "circle",
+      "c": [
+       0,
+       0
+      ],
+      "r": 3.6056
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       0
+      ],
+      "n": "O",
+      "d": "sw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       2,
+       -3
+      ],
+      "n": "A",
+      "d": "se"
+     },
+     {
+      "t": "pt",
+      "p": [
+       -3,
+       1
+      ],
+      "n": "B",
+      "d": "nw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       1,
+       -2
+      ],
+      "n": "C",
+      "d": "se"
+     },
+     {
+      "t": "pt",
+      "p": [
+       3,
+       3
+      ],
+      "n": "D",
+      "d": "ne"
+     }
+    ]
+   },
+   "y": [
+    {
+     "nd": "a) Điểm *A* nằm trên đường tròn.",
+     "dung": true
+    },
+    {
+     "nd": "b) Điểm *C* nằm ngoài đường tròn.",
+     "dung": false
+    },
+    {
+     "nd": "c) Điểm *B* nằm trong đường tròn.",
+     "dung": true
+    },
+    {
+     "nd": "d) Điểm *D* thuộc hình tròn (*O*; √{13}).",
+     "dung": false
+    }
+   ],
+   "goi_y": "Tính *OA*^{2}, *OB*^{2}, *OC*^{2}, *OD*^{2} rồi so sánh với 13. Hình tròn gồm các điểm nằm trên **và** nằm trong đường tròn.",
+   "loi_giai": "*OA*^{2} = 13 nên *A* nằm trên. *OB*^{2} = 10 < 13 nên *B* nằm trong. *OC*^{2} = 5 < 13 nên *C* nằm **trong** (b sai). *OD*^{2} = 18 > 13 nên *D* nằm ngoài, không thuộc hình tròn (d sai)."
+  },
+  {
+   "id": "c05",
+   "loai": "so",
+   "muc": "Thông hiểu",
+   "nguon": "BKT_Bai13 Câu 8",
+   "de": "Hình chữ nhật *ABCD* có *AB* = 9 cm, *AD* = 12 cm. Đường tròn đi qua bốn đỉnh *A*, *B*, *C*, *D* có bán kính bằng bao nhiêu xentimét?",
+   "dap_an": [
+    7.5
+   ],
+   "don_vi": "cm",
+   "goi_y": "Tính đường chéo *AC* bằng định lí Pythagore; bán kính bằng một nửa đường chéo.",
+   "loi_giai": "*AC* = √{81 + 144} = 15 cm nên *R* = [15/2] = 7,5 cm."
+  },
+  {
+   "id": "c06",
+   "loai": "so",
+   "muc": "Vận dụng",
+   "nguon": "BKT_Bai13 Câu 9",
+   "de": "Trong mặt phẳng toạ độ *Oxy*, có bao nhiêu điểm có toạ độ là các số nguyên nằm **trên** đường tròn (*O*; √{5})?",
+   "dap_an": [
+    8
+   ],
+   "don_vi": "điểm",
+   "goi_y": "Điểm (*x*; *y*) nằm trên khi *x*^{2} + *y*^{2} = 5. Tìm các cặp số nguyên có tổng bình phương bằng 5.",
+   "loi_giai": "Đó là các điểm (±1; ±2) và (±2; ±1): 4 + 4 = 8 điểm."
+  },
+  {
+   "id": "c07",
+   "loai": "so",
+   "muc": "Vận dụng",
+   "nguon": "PBT_Bai13 Câu 10",
+   "de": "Trong mặt phẳng toạ độ *Oxy*, có bao nhiêu điểm có toạ độ là các số nguyên nằm **trên** đường tròn (*O*; 5)?",
+   "dap_an": [
+    12
+   ],
+   "don_vi": "điểm",
+   "goi_y": "Thử *x* = 0; 1; 2; 3; 4; 5 và xem 25 − *x*^{2} có là bình phương của một số nguyên không (nhớ cả dấu âm).",
+   "loi_giai": "Các điểm (±5; 0), (0; ±5), (±3; ±4), (±4; ±3): 4 + 4 + 4 = 12 điểm."
+  },
+  {
+   "id": "c08",
+   "loai": "so",
+   "muc": "Vận dụng cao",
+   "nguon": "BTVN_Bai13 Bài 5",
+   "de": "Trong mặt phẳng toạ độ *Oxy*, có bao nhiêu điểm có toạ độ là các số nguyên nằm **trong hoặc nằm trên** hình tròn (*O*; 2)?",
+   "dap_an": [
+    13
+   ],
+   "don_vi": "điểm",
+   "goi_y": "Cần *x*^{2} + *y*^{2} ≤ 4. Chia trường hợp theo *y* = 0, *y* = ±1, *y* = ±2.",
+   "loi_giai": "*y* = 0: *x* ∈ {−2; −1; 0; 1; 2} (5 điểm). *y* = ±1: *x* ∈ {−1; 0; 1} (6 điểm). *y* = ±2: *x* = 0 (2 điểm). Tổng: 5 + 6 + 2 = 13 điểm."
+  },
+  {
+   "id": "c09",
+   "loai": "buoc",
+   "muc": "Vận dụng",
+   "nguon": "PBT_Bai13 Bài 6",
+   "de": "Một trạm phát sóng đặt tại gốc toạ độ *O* trên bản đồ (mỗi đơn vị dài 1 km), phủ sóng cho mọi nơi cách trạm **không quá 5 km**. Ba bản làng có toạ độ *A*(3; 4), *B*(−2; −4), *C*(4; −4).\n**Câu hỏi:** Trạm có phủ sóng được cả ba bản làng không? Nếu chưa, phải tăng bán kính phủ sóng lên ít nhất bao nhiêu km để phủ sóng cả ba bản?\nĐể trả lời, ta làm từng bước:",
+   "hinh": {
+    "vb": [
+     -6,
+     -6,
+     6,
+     6
+    ],
+    "items": [
+     {
+      "t": "axes",
+      "step": 1
+     },
+     {
+      "t": "circle",
+      "c": [
+       0,
+       0
+      ],
+      "r": 5
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       0
+      ],
+      "n": "O",
+      "d": "sw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       3,
+       4
+      ],
+      "n": "A",
+      "d": "ne"
+     },
+     {
+      "t": "pt",
+      "p": [
+       -2,
+       -4
+      ],
+      "n": "B",
+      "d": "sw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       4,
+       -4
+      ],
+      "n": "C",
+      "d": "se"
+     }
+    ]
+   },
+   "buoc": [
+    {
+     "loai": "so",
+     "de": "**Bước 1.** Tính khoảng cách *OA* (km).",
+     "dap_an": [
+      5
+     ],
+     "don_vi": "km",
+     "goi_y": "*OA* = √{3^{2} + 4^{2}}.",
+     "loi_giai": "*OA* = √{9 + 16} = 5 km, đúng bằng bán kính phủ sóng: bản *A* nằm trên đường biên vùng phủ sóng, vẫn nhận được sóng."
+    },
+    {
+     "loai": "tn",
+     "de": "**Bước 2.** Tính *OB*^{2} = (−2)^{2} + (−4)^{2} rồi so với 5^{2} = 25. Bản *B* so với vùng phủ sóng:",
+     "lua_chon": [
+      "Nằm trong vùng phủ sóng",
+      "Nằm trên đường biên",
+      "Nằm ngoài vùng phủ sóng"
+     ],
+     "dap_an": 0,
+     "goi_y": "*OB*^{2} = 4 + 16 = 20. So sánh 20 với 25.",
+     "loi_giai": "*OB* = √{20} < 5 nên bản *B* nằm trong vùng phủ sóng, nhận được sóng."
+    },
+    {
+     "loai": "so",
+     "de": "**Bước 3.** Tính *OC*^{2} (km^{2}).",
+     "dap_an": [
+      32
+     ],
+     "don_vi": "km²",
+     "goi_y": "*OC*^{2} = 4^{2} + (−4)^{2}.",
+     "loi_giai": "*OC*^{2} = 16 + 16 = 32 > 25 nên *C* nằm ngoài vùng phủ sóng, chưa nhận được sóng."
+    },
+    {
+     "loai": "so",
+     "de": "**Bước 4.** Muốn phủ sóng cả bản *C*, bán kính phủ sóng tối thiểu là bao nhiêu km? (làm tròn đến hàng phần trăm)",
+     "dap_an": [
+      5.66
+     ],
+     "dung_sai": 0.006,
+     "don_vi": "km",
+     "goi_y": "Bán kính tối thiểu bằng *OC* = √{32}. Dùng máy tính bỏ túi rồi làm tròn 2 chữ số thập phân.",
+     "loi_giai": "*OC* = √{32} = 4√{2} ≈ 5,66 km."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "loai": "buoc",
+   "muc": "Vận dụng",
+   "nguon": "BTVN_Bai13 Bài 4",
+   "de": "Một đài phun nước đặt tại *O* làm ướt mọi điểm cách *O* **không quá 6 m**. Bác bảo vệ đứng ở *M* cách *O* là 4 m. Bạn An đứng ở *N* đối xứng với *M* qua *O*. Bạn Bình đứng ở *B* nằm trên tia *MO* sao cho *MB* = 11 m.\n**Câu hỏi:** Bạn An và bạn Bình có bị ướt không? Bình phải bước về phía *O* đến chỗ cách *M* bao nhiêu mét thì bắt đầu bị ướt?\nĐể trả lời, ta làm từng bước:",
+   "hinh": {
+    "vb": [
+     -8,
+     -7,
+     9,
+     7
+    ],
+    "items": [
+     {
+      "t": "circle",
+      "c": [
+       0,
+       0
+      ],
+      "r": 6
+     },
+     {
+      "t": "seg",
+      "a": [
+       -8,
+       0
+      ],
+      "b": [
+       9,
+       0
+      ]
+     },
+     {
+      "t": "pt",
+      "p": [
+       -4,
+       0
+      ],
+      "n": "M",
+      "d": "nw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       0
+      ],
+      "n": "O",
+      "d": "nw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       4,
+       0
+      ],
+      "n": "N",
+      "d": "nw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       7,
+       0
+      ],
+      "n": "B",
+      "d": "nw"
+     }
+    ]
+   },
+   "buoc": [
+    {
+     "loai": "so",
+     "de": "**Bước 1.** Tính độ dài *ON* (m).",
+     "dap_an": [
+      4
+     ],
+     "don_vi": "m",
+     "goi_y": "*N* đối xứng với *M* qua *O* nghĩa là *O* là trung điểm của *MN*.",
+     "loi_giai": "*O* là trung điểm của *MN* nên *ON* = *OM* = 4 m."
+    },
+    {
+     "loai": "tn",
+     "de": "**Bước 2.** Bạn An có bị ướt không?",
+     "lua_chon": [
+      "Có, vì *ON* = 4 m < 6 m",
+      "Không, vì *ON* > 6 m"
+     ],
+     "dap_an": 0,
+     "goi_y": "Điểm bị ướt khi cách *O* không quá 6 m. So sánh *ON* với 6 m.",
+     "loi_giai": "*ON* = 4 m < 6 m: bạn An nằm trong vùng ướt nên bị ướt."
+    },
+    {
+     "loai": "so",
+     "de": "**Bước 3.** Tính *OB* (m).",
+     "dap_an": [
+      7
+     ],
+     "don_vi": "m",
+     "goi_y": "*B* nằm trên tia *MO* và *MB* = 11 > *MO* = 4 nên *O* nằm giữa *M* và *B*: *OB* = *MB* − *MO*.",
+     "loi_giai": "*OB* = 11 − 4 = 7 m > 6 m nên bạn Bình chưa bị ướt."
+    },
+    {
+     "loai": "so",
+     "de": "**Bước 4.** Bình bước dần về phía *O*. Bình bắt đầu bị ướt khi cách *M* bao nhiêu mét?",
+     "dap_an": [
+      10
+     ],
+     "don_vi": "m",
+     "goi_y": "Bình bắt đầu ướt khi vị trí mới *B*′ có *OB*′ = 6 m. Khi đó *MB*′ = *MO* + *OB*′.",
+     "loi_giai": "*MB*′ = *MO* + *OB*′ = 4 + 6 = 10 m."
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "loai": "tl",
+   "muc": "Cơ bản",
+   "nguon": "BTVN_Bai13 Bài 3",
+   "de": "Cho tam giác *ABC* vuông tại *A* có *AB* = 8 cm, *AC* = 15 cm; *M* là trung điểm của *BC*.\na) Chứng minh *A*, *B*, *C* cùng thuộc đường tròn tâm *M*. Tính bán kính đường tròn đó.\nb) Gọi *D* là điểm đối xứng với *A* qua *M*. Chứng minh *D* cũng thuộc đường tròn đó và tính độ dài *AD*.",
+   "hinh": {
+    "vb": [
+     -5,
+     -2,
+     13,
+     16.5
+    ],
+    "items": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        0,
+        15
+       ]
+      ]
+     },
+     {
+      "t": "ra",
+      "p": [
+       0,
+       0
+      ],
+      "a": [
+       1,
+       0
+      ],
+      "b": [
+       0,
+       1
+      ]
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       0
+      ],
+      "n": "A",
+      "d": "sw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       8,
+       0
+      ],
+      "n": "B",
+      "d": "se"
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       15
+      ],
+      "n": "C",
+      "d": "nw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       4,
+       7.5
+      ],
+      "n": "M",
+      "d": "ne"
+     }
+    ]
+   },
+   "rubric": [
+    {
+     "y": "Tính *BC* = √{8^{2} + 15^{2}} = 17 cm",
+     "diem": 0.25
+    },
+    {
+     "y": "Tam giác vuông nên *A* thuộc đường tròn đường kính *BC* (Luyện tập 1, SGK tr. 84), suy ra *MA* = *MB* = *MC*",
+     "diem": 0.5
+    },
+    {
+     "y": "Kết luận *A*, *B*, *C* thuộc (*M*; 8,5 cm), bán kính *R* = 8,5 cm",
+     "diem": 0.25
+    },
+    {
+     "y": "b) *M* là trung điểm *AD* nên *MD* = *MA* = 8,5 cm, do đó *D* thuộc đường tròn",
+     "diem": 0.25
+    },
+    {
+     "y": "*AD* = 2*MA* = 17 cm",
+     "diem": 0.25
+    }
+   ],
+   "tong": 1.5
+  },
+  {
+   "id": "c12",
+   "loai": "tl",
+   "muc": "Nâng cao",
+   "nguon": "PBT_Bai13 Bài 8",
+   "de": "Cho hình chữ nhật *ABCD* có *AB* = 6 cm, *AD* = 8 cm, *O* là giao điểm của hai đường chéo.\na) Chứng minh bốn điểm *A*, *B*, *C*, *D* thuộc đường tròn tâm *O*. Tính bán kính *R*.\nb) Điểm *M* nằm trên cạnh *AB* (*M* ≠ *A*, *M* ≠ *B*). Chứng minh *M* nằm trong đường tròn (*O*).\nc) Khi *M* chạy trên cạnh *AB*, độ dài *OM* nhỏ nhất bằng bao nhiêu?",
+   "hinh": {
+    "vb": [
+     -2.5,
+     -1.5,
+     8.5,
+     9.5
+    ],
+    "items": [
+     {
+      "t": "circle",
+      "c": [
+       3,
+       4
+      ],
+      "r": 5
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        0,
+        8
+       ]
+      ]
+     },
+     {
+      "t": "seg",
+      "a": [
+       0,
+       0
+      ],
+      "b": [
+       6,
+       8
+      ],
+      "dash": true
+     },
+     {
+      "t": "seg",
+      "a": [
+       6,
+       0
+      ],
+      "b": [
+       0,
+       8
+      ],
+      "dash": true
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       0
+      ],
+      "n": "A",
+      "d": "sw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       6,
+       0
+      ],
+      "n": "B",
+      "d": "se"
+     },
+     {
+      "t": "pt",
+      "p": [
+       6,
+       8
+      ],
+      "n": "C",
+      "d": "ne"
+     },
+     {
+      "t": "pt",
+      "p": [
+       0,
+       8
+      ],
+      "n": "D",
+      "d": "nw"
+     },
+     {
+      "t": "pt",
+      "p": [
+       3,
+       4
+      ],
+      "n": "O",
+      "d": "ne"
+     },
+     {
+      "t": "pt",
+      "p": [
+       2,
+       0
+      ],
+      "n": "M",
+      "d": "s"
+     }
+    ]
+   },
+   "rubric": [
+    {
+     "y": "a) *OA* = *OB* = *OC* = *OD* vì hai đường chéo của hình chữ nhật bằng nhau và cắt nhau tại trung điểm",
+     "diem": 0.25
+    },
+    {
+     "y": "a) *AC* = √{6^{2} + 8^{2}} = 10 cm nên *R* = 5 cm",
+     "diem": 0.25
+    },
+    {
+     "y": "b) Gọi *H* là trung điểm *AB*: *OH* ⊥ *AB*, *OH* = 4 cm, *HM* < 3 cm",
+     "diem": 0.5
+    },
+    {
+     "y": "b) *OM*^{2} = *OH*^{2} + *HM*^{2} < 16 + 9 = 25 nên *OM* < 5 = *R*, vậy *M* nằm trong (*O*)",
+     "diem": 0.5
+    },
+    {
+     "y": "c) *OM*^{2} = 16 + *HM*^{2} ≥ 16; *OM* nhỏ nhất bằng 4 cm khi *M* là trung điểm của *AB*",
+     "diem": 0.5
+    }
+   ],
+   "tong": 2.0
+  }
+ ]
+}</script>
+<script>
+"use strict";
+var DATA = JSON.parse(document.getElementById("du-lieu").textContent);
+var QS = DATA.cau_hoi;
+var KEY = "btt_" + DATA.ma + "_" + DATA.phien_ban;
+var S = { i: -1, q: {} };           // i=-1: trang đầu; i=QS.length: tổng kết
+var themeKey = "btt_theme";
+
+/* ---------- lưu trạng thái (an toàn khi bị chặn) ---------- */
+function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s && typeof s.i==="number" && s.q) S = s; }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function getTheme(){ try{ var t = localStorage.getItem(themeKey); if(t) return t; }catch(e){} return (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; }
+function setTheme(t){ document.documentElement.setAttribute("data-theme", t); document.getElementById("btnTheme").textContent = t==="dark" ? "☀️" : "🌙"; try{ localStorage.setItem(themeKey,t); }catch(e){} }
+
+/* ---------- ký hiệu toán: văn bản nhỏ -> HTML ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function M(s){
+  s = esc(s).replace(/; (?=[−\-\d*])/g,"; ");
+  s = s.replace(/\^\{([^{}]*)\}/g,"<sup>$1</sup>").replace(/_\{([^{}]*)\}/g,"<sub>$1</sub>");
+  s = s.replace(/√\{([^{}]*)\}/g,'<span class="rad">√<span class="rb">$1</span></span>');
+  s = s.replace(/\[([^\[\]\/]+)\/([^\[\]]+)\]/g,'<span class="frac"><span>$1</span><span>$2</span></span>');
+  s = s.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*]+)\*/g,"<i>$1</i>");
+  return s;
+}
+function P(s){ return String(s).split("\n").map(function(l){ return "<p>"+M(l)+"</p>"; }).join(""); }
+function fmt(n){ return (Math.round(n*100)/100).toString().replace(".",","); }
+
+/* ---------- chấm đáp số ---------- */
+function parseNum(t){
+  t = String(t).replace(/\s+/g,"").replace(/[−–—]/g,"-").replace(/,/g,".");
+  t = t.replace(/[^\d.\-\/+]+$/,"");
+  if(!t) return NaN;
+  var m = t.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  if(m){ var d = parseFloat(m[2]); return d===0 ? NaN : parseFloat(m[1])/d; }
+  if(!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+  return parseFloat(t);
+}
+function matchNum(it, val){
+  var x = parseNum(val); if(isNaN(x)) return false;
+  var tol = it.dung_sai || 1e-6;
+  return it.dap_an.some(function(a){ return Math.abs(a - x) <= tol; });
+}
+
+/* ---------- hình SVG vẽ bằng mã ---------- */
+function fig(spec){
+  var b = spec.vb, w = b[2]-b[0], h = b[3]-b[1];
+  var sc = Math.min(330/w, 250/h), W = w*sc, H = h*sc, pad = 14;
+  var X = function(x){ return (x-b[0])*sc; }, Y = function(y){ return (b[3]-y)*sc; };
+  var o = '<svg viewBox="'+(-pad)+' '+(-pad)+' '+(W+2*pad)+' '+(H+2*pad)+'" role="img" aria-label="Hình minh hoạ">';
+  var dirs = {n:[0,-1],ne:[1,-1],e:[1,0],se:[1,1],s:[0,1],sw:[-1,1],w:[-1,0],nw:[-1,-1]};
+  var pts = "";
+  spec.items.forEach(function(it){
+    if(it.t==="axes"){
+      o += '<line class="f-axis" x1="'+X(b[0])+'" y1="'+Y(0)+'" x2="'+X(b[2])+'" y2="'+Y(0)+'"/><line class="f-axis" x1="'+X(0)+'" y1="'+Y(b[3])+'" x2="'+X(0)+'" y2="'+Y(b[1])+'"/>';
+      for(var k=Math.ceil(b[0]); k<=Math.floor(b[2]); k+=it.step||1){ if(k===0) continue; o += '<line class="f-axis" x1="'+X(k)+'" y1="'+(Y(0)-3)+'" x2="'+X(k)+'" y2="'+(Y(0)+3)+'"/><text class="f-tick" x="'+(X(k)-4)+'" y="'+(Y(0)+16)+'">'+k+'</text>'; }
+      for(var j=Math.ceil(b[1]); j<=Math.floor(b[3]); j+=it.step||1){ if(j===0) continue; o += '<line class="f-axis" x1="'+(X(0)-3)+'" y1="'+Y(j)+'" x2="'+(X(0)+3)+'" y2="'+Y(j)+'"/><text class="f-tick" x="'+(X(0)+6)+'" y="'+(Y(j)+4)+'">'+j+'</text>'; }
+      o += '<text class="f-lab" x="'+(X(b[2])-12)+'" y="'+(Y(0)-8)+'">x</text><text class="f-lab" x="'+(X(0)+8)+'" y="'+(Y(b[3])+14)+'">y</text>';
+    } else if(it.t==="circle"){
+      o += '<circle class="f-circ" cx="'+X(it.c[0])+'" cy="'+Y(it.c[1])+'" r="'+(it.r*sc)+'"/>';
+    } else if(it.t==="poly"){
+      o += '<polygon class="f-poly" points="'+it.pts.map(function(p){ return X(p[0])+","+Y(p[1]); }).join(" ")+'"/>';
+    } else if(it.t==="seg"){
+      o += '<line class="f-seg" x1="'+X(it.a[0])+'" y1="'+Y(it.a[1])+'" x2="'+X(it.b[0])+'" y2="'+Y(it.b[1])+'"'+(it.dash?' stroke-dasharray="6 5"':'')+'/>';
+    } else if(it.t==="ra"){
+      var s = 11/sc, p = it.p, a = it.a, c = it.b;
+      var q1=[p[0]+a[0]*s,p[1]+a[1]*s], q2=[p[0]+(a[0]+c[0])*s,p[1]+(a[1]+c[1])*s], q3=[p[0]+c[0]*s,p[1]+c[1]*s];
+      o += '<polyline class="f-ra" points="'+[q1,q2,q3].map(function(q){ return X(q[0])+","+Y(q[1]); }).join(" ")+'"/>';
+    } else if(it.t==="txt"){
+      o += '<text class="f-txt" x="'+X(it.p[0])+'" y="'+Y(it.p[1])+'">'+esc(it.s)+'</text>';
+    } else if(it.t==="pt"){
+      var d = dirs[it.d||"ne"], px = X(it.p[0]), py = Y(it.p[1]);
+      pts += '<circle class="f-pt" cx="'+px+'" cy="'+py+'" r="4.5"/><text class="f-lab" x="'+(px+d[0]*13-5)+'" y="'+(py+d[1]*13+6)+'">'+esc(it.n)+'</text>';
+    }
+  });
+  return o + pts + '</svg>';
+}
+
+/* ---------- trạng thái một mục cần chấm ---------- */
+function newSt(){ return { sel:null, val:"", ans:[], tries:0, done:false, ok:false, score:0, wrong:[], fb:"" }; }
+function qst(id){ if(!S.q[id]) S.q[id] = { it:newSt(), k:0, st:[], seen:false }; return S.q[id]; }
+
+function frac(it, st){
+  if(it.loai==="tn") return st.sel===it.dap_an ? 1 : 0;
+  if(it.loai==="so") return matchNum(it, st.val) ? 1 : 0;
+  var n = 0; it.y.forEach(function(y,i){ if(st.ans[i]===y.dung) n++; }); return n/it.y.length;
+}
+function ready(it, st){
+  if(it.loai==="tn") return st.sel!==null;
+  if(it.loai==="so") return String(st.val).trim()!=="";
+  return it.y.every(function(_,i){ return st.ans[i]===true || st.ans[i]===false; });
+}
+function check(it, st){
+  var f = frac(it, st); st.tries++;
+  if(f===1){ st.done = true; st.ok = true; st.score = st.tries===1 ? 1 : 0.5; return; }
+  if(it.loai==="tn") st.wrong.push(st.sel);
+  if(st.tries>=2){ st.done = true; st.ok = false; st.score = it.loai==="ds" ? f*0.5 : 0; }
+  else if(it.loai==="ds"){ st.nWrong = it.y.length - Math.round(f*it.y.length); }
+}
+
+/* ---------- vẽ một mục (câu thường hoặc một bước) ---------- */
+function itemHTML(it, st, id){
+  var h = "";
+  if(it.loai==="tn"){
+    h += it.lua_chon.map(function(t,i){
+      var c = "opt", dis = "";
+      if(st.done){ dis=" disabled"; if(i===it.dap_an) c += " good"; else if(i===st.sel) c += " bad"; }
+      else if(st.wrong.indexOf(i)>=0){ c += " bad"; dis=" disabled"; }
+      else if(st.sel===i) c += " sel";
+      return '<button class="'+c+'"'+dis+' data-act="sel" data-i="'+i+'"><span class="k">'+"ABCD".charAt(i)+'</span><span>'+M(t)+'</span></button>';
+    }).join("");
+  } else if(it.loai==="so"){
+    var c2 = st.done ? (st.ok ? " good" : " bad") : "";
+    h += '<div class="inrow"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Đáp số" placeholder="Nhập đáp số" value="'+esc(st.val)+'" class="'+c2.trim()+'"'+(st.done?" disabled":"")+' data-act="val">'+(it.don_vi?'<span class="u">'+M(it.don_vi)+'</span>':"")+'</div>';
+  } else {
+    h += it.y.map(function(y,i){
+      var c = "ds";
+      if(st.done) c += (st.ans[i]===y.dung ? " good" : " bad");
+      var dis = st.done ? " disabled" : "";
+      return '<div class="'+c+'"><div class="t">'+M(y.nd)+'</div><button'+dis+' class="'+(st.ans[i]===true?"sel":"")+'" data-act="ds" data-i="'+i+'" data-v="1">Đúng</button><button'+dis+' class="'+(st.ans[i]===false?"sel":"")+'" data-act="ds" data-i="'+i+'" data-v="0">Sai</button></div>';
+    }).join("");
+  }
+  if(!st.done){
+    h += '<button class="btn" data-act="check"'+(ready(it,st)?"":" disabled")+'>Kiểm tra</button>';
+    if(st.tries===1){
+      var extra = it.loai==="ds" ? ('Còn '+st.nWrong+' ý chưa đúng. ') : "Chưa đúng rồi, thử lại nhé! ";
+      h += '<div class="fb hint"><b class="h">💡 Gợi ý</b>'+extra+M(it.goi_y)+'</div>';
+    }
+  } else if(st.ok){
+    h += '<div class="fb good"><b class="h">🎉 Đúng rồi! '+(st.score===1?"+1 điểm":"+0,5 điểm (đúng ở lần 2)")+'</b>'+M(it.loi_giai)+'</div>';
+  } else {
+    h += '<div class="fb bad"><b class="h">Đáp án và lời giải'+(it.loai==="ds"?" ("+fmt(st.score)+" điểm)":"")+'</b>'+(it.loai==="so"?"Đáp số: <b>"+fmt(it.dap_an[0])+(it.don_vi?" "+M(it.don_vi):"")+"</b>. ":"")+M(it.loi_giai)+'</div>';
+  }
+  return h;
+}
+
+function qScore(q, s){
+  if(q.loai==="buoc"){ var sum=0; q.buoc.forEach(function(_,i){ sum += s.st[i] ? s.st[i].score : 0; }); return sum/q.buoc.length; }
+  if(q.loai==="tl") return null;
+  return s.it.score;
+}
+function qDone(q, s){
+  if(q.loai==="tl") return true;
+  if(q.loai==="buoc") return q.buoc.every(function(_,i){ return s.st[i] && s.st[i].done; });
+  return s.it.done;
+}
+
+/* ---------- vẽ màn hình ---------- */
+function render(){
+  document.getElementById("htitle").innerHTML = esc(DATA.lop)+'<small>'+esc(DATA.tieu_de)+'</small>';
+  var dots = QS.map(function(q,i){
+    var s = S.q[q.id], c = "";
+    if(i===S.i) c = "cur"; else if(s && qDone(q,s) && q.loai!=="tl") c = (qScore(q,s)>=0.99?"ok":"part"); else if(s && s.seen && q.loai==="tl") c = "ok";
+    return '<i class="'+c+'"></i>';
+  }).join("");
+  document.getElementById("dots").innerHTML = dots;
+  var m = document.getElementById("main"), nav = document.getElementById("nav");
+  if(S.i<0){ intro(m, nav); }
+  else if(S.i>=QS.length){ summary(m, nav); }
+  else { question(m, nav); }
+  save();
+}
+
+function intro(m, nav){
+  m.innerHTML = '<div class="card"><div class="badges"><span class="badge">Bài tập về nhà</span><span class="badge t">'+esc(DATA.thoi_gian)+'</span></div>'+
+    '<h1 style="font-size:24px;margin:0 0 8px">'+esc(DATA.tieu_de)+'</h1>'+
+    '<p style="margin:0 0 8px">Có <b>'+QS.length+' câu</b>: 10 câu tự chấm ngay trên máy và 2 câu tự luận làm ra giấy.</p>'+
+    '<div class="fb hint"><b class="h">Cách chơi</b>• Sai lần 1: có gợi ý.<br>• Sai lần 2: hiện đáp án và lời giải.<br>• Đúng ngay lần 1 được 1 điểm, đúng ở lần 2 được 0,5 điểm.<br>• Tải lại trang, bài làm vẫn còn.</div></div>'+
+    '<div class="card"><b>Điểm tự chấm chỉ để em tự ôn.</b> Điểm chính thức do Thầy chấm.</div>';
+  nav.innerHTML = '<button class="btn" data-nav="go">Bắt đầu làm bài</button>';
+}
+
+function question(m, nav){
+  var q = QS[S.i], s = qst(q.id);
+  var badges = '<div class="badges"><span class="badge">Câu '+(S.i+1)+'/'+QS.length+'</span><span class="badge t">'+esc(q.muc)+'</span></div>';
+  var h = '<div class="card" data-q="'+q.id+'">'+badges+'<div class="de">'+P(q.de)+'</div>'+(q.hinh?'<div class="fig">'+fig(q.hinh)+'</div>':"");
+  if(q.loai==="buoc"){
+    q.buoc.forEach(function(b,i){
+      var st = s.st[i] = s.st[i] || newSt();
+      if(i>s.k) return;
+      var cls = st.done ? "step done" : "step cur";
+      h += '<div class="'+cls+'" data-step="'+i+'"><div class="de" style="font-size:18px">'+P(b.de)+'</div>'+itemHTML(b, st, q.id)+'</div>';
+    });
+  } else if(q.loai==="tl"){
+    s.seen = true;
+    h += '<div class="ph"><div style="font-size:30px">📷</div><b>Chỗ nộp ảnh bài làm</b><br>Phần gửi ảnh sẽ mở ở giai đoạn sau. Bây giờ em làm ra giấy và nộp cho Thầy.</div>';
+    h += '<details><summary>Xem tiêu chí chấm ('+fmt(q.tong).replace(/^/,"")+' điểm)</summary><ul class="rub">'+q.rubric.map(function(r){ return '<li>'+M(r.y)+' <b>('+fmt(r.diem)+')</b></li>'; }).join("")+'</ul></details>';
+  } else {
+    h += itemHTML(q, s.it, q.id);
+  }
+  m.innerHTML = h + '</div>';
+  var done = qDone(q, s);
+  nav.innerHTML = '<button class="btn alt" data-nav="prev"'+(S.i===0?" disabled":"")+'>← Trước</button><button class="btn" data-nav="next"'+(done?"":" disabled")+'>'+(S.i===QS.length-1?"Xem kết quả":"Câu tiếp →")+'</button>';
+  if(q.loai==="buoc" && !done){
+    var cur = s.st[s.k];
+    if(cur && cur.done && s.k<q.buoc.length-1){
+      var el = m.querySelector('[data-step="'+s.k+'"]');
+      if(el){ var nb = document.createElement("button"); nb.className="btn alt"; nb.textContent="Bước tiếp theo →"; nb.setAttribute("data-act","nextstep"); el.appendChild(nb); }
+    }
+  }
+}
+
+function summary(m, nav){
+  var total=0, n=0, cells="";
+  QS.forEach(function(q,i){
+    var s = S.q[q.id], sc = null, c = "tl", t = "✎";
+    if(q.loai!=="tl"){ sc = s ? qScore(q,s) : 0; n++; total += sc; c = sc>=0.99?"full":(sc>0?"half":"zero"); t = (i+1); }
+    else t = (i+1)+"✎";
+    cells += '<span class="'+c+'" data-goto="'+i+'">'+t+'</span>';
+  });
+  var msg = total>=9 ? "Xuất sắc! 🏆" : total>=7 ? "Làm tốt lắm! 👏" : total>=5 ? "Khá rồi, xem lại các câu màu vàng và đỏ nhé." : "Cố lên! Xem lại lời giải rồi làm lại nhé.";
+  m.innerHTML = '<div class="card"><div class="badges"><span class="badge">Kết quả tự chấm</span></div><div class="big">'+fmt(total)+' / '+n+'</div><p style="text-align:center;margin:0 0 8px">'+msg+'</p>'+
+    '<div class="sum">'+cells+'</div><p style="margin:0;font-size:16px">Xanh: đúng ngay lần 1 · Vàng: được một phần · Đỏ: chưa được · ✎: câu tự luận làm ra giấy (Thầy chấm).</p></div>'+
+    '<div class="fb hint"><b class="h">Việc còn lại</b>Làm hai câu tự luận (11, 12) ra giấy và nộp cho Thầy. Điểm tự chấm ở trên chỉ để em tự ôn.</div>';
+  nav.innerHTML = '<button class="btn alt" data-nav="reset">Làm lại</button><button class="btn" data-nav="prev">← Xem lại</button>';
+}
+
+/* ---------- xử lý bấm ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-act],[data-nav],[data-goto]"); if(!t) return;
+  var goto = t.getAttribute("data-goto");
+  if(goto!==null){ S.i = +goto; render(); window.scrollTo(0,0); return; }
+  var nv = t.getAttribute("data-nav");
+  if(nv){
+    if(nv==="go") S.i = 0;
+    else if(nv==="next") S.i++;
+    else if(nv==="prev") S.i = Math.max(0, S.i-1);
+    else if(nv==="reset"){ if(!confirm("Xoá bài đã làm và làm lại từ đầu?")) return; S = {i:-1,q:{}}; }
+    render(); window.scrollTo(0,0); return;
+  }
+  var q = QS[S.i], s = qst(q.id), act = t.getAttribute("data-act");
+  var stepEl = t.closest("[data-step]");
+  var it = q, st = s.it;
+  if(q.loai==="buoc"){ it = q.buoc[s.k]; st = s.st[s.k]; }
+  if(act==="nextstep"){ s.k++; render(); return; }
+  if(st.done) return;
+  if(act==="sel"){ st.sel = +t.getAttribute("data-i"); }
+  else if(act==="ds"){ st.ans[+t.getAttribute("data-i")] = t.getAttribute("data-v")==="1"; }
+  else if(act==="check"){ if(!ready(it,st)) return; check(it, st); }
+  render();
+});
+document.addEventListener("input", function(e){
+  if(e.target.getAttribute("data-act")!=="val") return;
+  var q = QS[S.i], s = qst(q.id), st = q.loai==="buoc" ? s.st[s.k] : s.it;
+  st.val = e.target.value;
+  var b = document.querySelector('[data-act="check"]'); if(b) b.disabled = String(st.val).trim()==="";
+  save();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key==="Enter" && e.target.getAttribute && e.target.getAttribute("data-act")==="val"){
+    var b = document.querySelector('[data-act="check"]'); if(b && !b.disabled) b.click();
+  }
+});
+document.getElementById("btnTheme").addEventListener("click", function(){
+  setTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
+});
+
+load(); setTheme(getTheme());
+if(S.i>QS.length) S.i = -1;
+render();
+</script>
+</body>
+</html>
