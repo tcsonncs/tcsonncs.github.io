@@ -8,7 +8,7 @@
   :root{ --nen:#061323; --the:#0e2139; --chu:#efe7d4; --chu-phu:#9eabbc; --vien:#1e3350;
     --nhan:#35be8e; --nhan-dam:#5ed3a7; --nhan-nhat:#0b1c31; --nut:#35be8e; --nut-chu:#061323; --bong:none; }
 }
-h1,h2,h3{font-family:Fraunces,"Iowan Old Style",Georgia,serif}
+h1,h2,h3{font-family:"Noto Serif",Cambria,"Times New Roman",serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
