@@ -10,18 +10,119 @@
 <meta property="og:title" content="Giáo trình và sách · TS. Trịnh Công Sơn">
 <meta property="og:description" content="Giáo trình, sách tham khảo của TS. Trịnh Công Sơn.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="anh/logo-tcs.svg?v=8db1f88a">
+<link rel="stylesheet" href="style.css?v=a9596678">
 
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('tcs-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var fx = localStorage.getItem('tcs-fx');
+    if (fx === 'off' || fx === 'on') document.documentElement.setAttribute('data-fx', fx);
+  } catch (e) {}
+})();
+</script>
 </head>
-<body>
+<body class="">
+<div class="top-stripe" aria-hidden="true"></div>
 <header class="dau">
-  <a class="ten" href="index.html">TS. Trịnh Công Sơn</a>
-  <nav aria-label="Menu chính">
-    <a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="cong-bo.html">Công bố</a><a href="de-tai.html">Đề tài</a><a href="giao-trinh.html" aria-current="page">Giáo trình</a><a href="hoc-lieu.html">Học liệu</a><a href="hoc-phan.html">Học phần</a>
-  </nav>
+  <div class="dau-inner">
+    <a class="brand" href="index.html" aria-label="Trang chủ TS. Trịnh Công Sơn">
+      <img class="brand-logo" src="anh/logo-tcs.svg?v=8db1f88a" alt="Logo TCS" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">TS. Trịnh Công Sơn</span>
+        <span class="brand-sub">Toán học · ĐH Nghệ An (NAU)</span>
+      </span>
+    </a>
+
+    <div class="dau-actions">
+      <nav id="main-nav" aria-label="Menu chính">
+        
+          
+          <a href="index.html">Trang chủ</a>
+          
+        
+          
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          
+        
+          
+          <div class="nav-group">
+            <a class="nav-parent" href="cong-bo.html">
+              Nghiên cứu
+              <svg class="nav-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-drop" role="menu">
+              
+              <a role="menuitem" href="cong-bo.html">
+                <strong>Công bố khoa học</strong>
+                <span>Bài báo quốc tế, trong nước, hội thảo & sách</span>
+              </a>
+              
+              <a role="menuitem" href="de-tai.html">
+                <strong>Đề tài nghiên cứu</strong>
+                <span>Đề tài cấp Trường, Tỉnh & hướng dẫn SV NCKH</span>
+              </a>
+              
+            </div>
+          </div>
+          
+        
+          
+          <div class="nav-group is-current">
+            <a class="nav-parent" href="hoc-lieu.html" aria-current="page">
+              Giảng dạy
+              <svg class="nav-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-drop" role="menu">
+              
+              <a role="menuitem" href="hoc-lieu.html">
+                <strong>Học liệu Toán 6, 7, 9</strong>
+                <span>Infographic, phiếu PDF & bài tập tương tác</span>
+              </a>
+              
+              <a role="menuitem" href="giao-trinh.html" aria-current="page">
+                <strong>Giáo trình đại học</strong>
+                <span>Toán học 1, Toán học 2 & PPDH Toán tiểu học</span>
+              </a>
+              
+              <a role="menuitem" href="hoc-phan.html">
+                <strong>5 Học phần GDTH</strong>
+                <span>Đề cương & tài liệu học tập sinh viên NAU</span>
+              </a>
+              
+            </div>
+          </div>
+          
+        
+          
+          <a href="bai-viet.html">Bài viết</a>
+          
+        
+      </nav>
+      <button type="button" class="nav-search-btn" id="open-search" aria-label="Tìm nhanh toàn trang (Ctrl K)" title="Tìm nhanh (Ctrl K)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="nav-search-labels" aria-hidden="true">
+          <span class="lbl-default">Tìm nhanh</span>
+          <span class="lbl-kbd">Ctrl K</span>
+        </span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển chế độ Sáng hoặc Tối" title="Chuyển chế độ Sáng / Tối">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu điều hướng">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
-<main>
-<h1>Giáo trình và sách</h1><h2>Đã xuất bản</h2>
+
+
+
+<main class="noi-dung-chinh">
+<div class="page-head"><div class="breadcrumb"><a href="index.html">Trang chủ</a> &rsaquo; <span>Giáo trình và sách</span></div><h1>Giáo trình và sách</h1><p class="page-lead">Giáo trình, sách tham khảo của TS. Trịnh Công Sơn.</p></div><div class="the noi-dung-van-ban"><h2>Đã xuất bản</h2>
 <ul>
 <li><b>Giáo trình Phương pháp dạy học toán ở tiểu học</b> (Nguyễn Thị Châu Giang, Nguyễn Thị Nhung, Trịnh Công Sơn). Nghệ An: NXB Đại học Vinh, 2018. ISBN 978-604-923-397-5.</li>
 <li><b>Thiết kế và sử dụng tình huống dạy học tích hợp trong môn Toán ở tiểu học</b> (Trịnh Công Sơn, Nguyễn Thị Châu Giang). Hà Nội: NXB Đại học Quốc gia Hà Nội, 2022. ISBN 978-604-369-840-4.</li>
@@ -32,10 +133,81 @@
 <li>Toán học 2, Phương pháp dạy học Toán ở tiểu học: kế hoạch về sau.</li>
 </ul>
 <h2>Mục lục, lời nói đầu và chương mẫu</h2>
-<p>Trang này sẽ đăng <b>mục lục, lời nói đầu và một chương mẫu</b> của giáo trình Toán học 1 sau khi giáo trình được thẩm định và nhóm tác giả đồng ý. Toàn văn được phát cho sinh viên qua hệ thống học tập của Trường.</p>
+<p>Trang này sẽ đăng <b>mục lục, lời nói đầu và một chương mẫu</b> của giáo trình Toán học 1 sau khi giáo trình được thẩm định và nhóm tác giả đồng ý. Toàn văn được phát cho sinh viên qua hệ thống học tập của Trường.</p></div>
 </main>
-<footer>
-  <p>Trang cá nhân của TS. Trịnh Công Sơn, Khoa Tiểu học, Trường Đại học Nghệ An. Không phải trang chính thức của Trường.</p>
+
+<footer class="chan-trang">
+  <div class="chan-inner">
+    <div class="chan-brand">
+      <div class="chan-head">
+        <img src="anh/logo-tcs.svg?v=8db1f88a" alt="" width="34" height="34" aria-hidden="true">
+        <div>
+          <strong>TS. Trịnh Công Sơn</strong>
+          <span>Khoa Tiểu học · Trường Đại học Nghệ An (NAU)</span>
+        </div>
+      </div>
+      <p class="chan-note">Trang cá nhân học thuật &amp; học liệu Toán học. Không phải trang thông tin chính thức của Trường Đại học Nghệ An.</p>
+      <div class="chan-tools">
+        <button type="button" class="fx-toggle" id="fx-toggle" aria-pressed="true" title="Tắt hoặc bật hiệu ứng nền và chuyển động">
+          <span class="fx-dot" aria-hidden="true"></span>
+          <span class="fx-label">Tắt hiệu ứng</span>
+        </button>
+      </div>
+    </div>
+    <div class="chan-links">
+      <strong>Định danh &amp; Liên hệ</strong>
+      <ul>
+        <li><a href="https://scholar.google.com/citations?hl=vi&user=Rt4XHlIAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0003-2498-764X" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://nau.edu.vn/dv-32/khoa-phongban/Default.aspx" target="_blank" rel="noopener">Trường Đại học Nghệ An – Khoa, Phòng, Ban</a></li>
+        <li><a href="mailto:tcsonncs@gmail.com">tcsonncs@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>
+
+<button type="button" class="btt-btn" id="btt-btn" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-title-sr" hidden>
+  <div class="cmd-box">
+    <h2 id="cmd-title-sr" class="sr-only">Tìm nhanh toàn trang</h2>
+    <div class="cmd-head">
+      <svg class="cmd-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="cmd-input" class="cmd-input" placeholder="Tìm công bố, đề tài, học liệu Toán 6–7–9, học phần..." autocomplete="off" spellcheck="false">
+      <button type="button" class="cmd-esc" id="cmd-close" aria-label="Đóng hộp tìm kiếm">ESC</button>
+    </div>
+    <div class="cmd-meta">
+      <span id="cmd-count">Gợi ý nhanh</span>
+      <span class="cmd-hints" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>↵</kbd> mở · <kbd>Esc</kbd> đóng</span>
+    </div>
+    <ul class="cmd-list" id="cmd-results" role="listbox" aria-label="Kết quả tìm kiếm"></ul>
+  </div>
+</div>
+
+<script src="search-index.js?v=01a45485"></script>
+<script src="effects.js?v=e72ac35a"></script>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var root = document.documentElement;
+      var cur = root.getAttribute('data-theme');
+      var darkSys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (darkSys ? 'light' : 'dark');
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('tcs-theme', next); } catch (e) {}
+    });
+  }
+  var mbtn = document.getElementById('menu-toggle');
+  var nav = document.getElementById('main-nav');
+  if (mbtn && nav) {
+    mbtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+})();
+</script>
 </body>
 </html>

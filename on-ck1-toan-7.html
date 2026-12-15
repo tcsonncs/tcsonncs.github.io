@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn cuối kì 1 Toán 7 · TS. Trịnh Công Sơn</title>
+<meta name="description" content="Ôn tập cuối học kì 1 Toán 7: tóm tắt, tự kiểm tra, bài tự luận có lời giải.">
+<meta name="author" content="Trịnh Công Sơn">
+<link rel="canonical" href="https://tcsonncs.github.io/on-ck1-toan-7.html">
+<meta property="og:title" content="Ôn cuối kì 1 Toán 7 · TS. Trịnh Công Sơn">
+<meta property="og:description" content="Ôn tập cuối học kì 1 Toán 7: tóm tắt, tự kiểm tra, bài tự luận có lời giải.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="anh/logo-tcs.svg?v=8db1f88a">
+<link rel="stylesheet" href="style.css?v=a9596678">
+
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('tcs-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var fx = localStorage.getItem('tcs-fx');
+    if (fx === 'off' || fx === 'on') document.documentElement.setAttribute('data-fx', fx);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="">
+<div class="top-stripe" aria-hidden="true"></div>
+<header class="dau">
+  <div class="dau-inner">
+    <a class="brand" href="index.html" aria-label="Trang chủ TS. Trịnh Công Sơn">
+      <img class="brand-logo" src="anh/logo-tcs.svg?v=8db1f88a" alt="Logo TCS" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">TS. Trịnh Công Sơn</span>
+        <span class="brand-sub">Toán học · ĐH Nghệ An (NAU)</span>
+      </span>
+    </a>
+
+    <div class="dau-actions">
+      <nav id="main-nav" aria-label="Menu chính">
+        
+          
+          <a href="index.html">Trang chủ</a>
+          
+        
+          
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          
+        
+          
+          <div class="nav-group">
+            <a class="nav-parent" href="cong-bo.html">
+              Nghiên cứu
+              <svg class="nav-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-drop" role="menu">
+              
+              <a role="menuitem" href="cong-bo.html">
+                <strong>Công bố khoa học</strong>
+                <span>Bài báo quốc tế, trong nước, hội thảo & sách</span>
+              </a>
+              
+              <a role="menuitem" href="de-tai.html">
+                <strong>Đề tài nghiên cứu</strong>
+                <span>Đề tài cấp Trường, Tỉnh & hướng dẫn SV NCKH</span>
+              </a>
+              
+            </div>
+          </div>
+          
+        
+          
+          <div class="nav-group is-current">
+            <a class="nav-parent" href="hoc-lieu.html" aria-current="page">
+              Giảng dạy
+              <svg class="nav-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-drop" role="menu">
+              
+              <a role="menuitem" href="hoc-lieu.html">
+                <strong>Học liệu Toán 6, 7, 9</strong>
+                <span>Infographic, phiếu PDF & bài tập tương tác</span>
+              </a>
+              
+              <a role="menuitem" href="giao-trinh.html">
+                <strong>Giáo trình đại học</strong>
+                <span>Toán học 1, Toán học 2 & PPDH Toán tiểu học</span>
+              </a>
+              
+              <a role="menuitem" href="hoc-phan.html">
+                <strong>5 Học phần GDTH</strong>
+                <span>Đề cương & tài liệu học tập sinh viên NAU</span>
+              </a>
+              
+            </div>
+          </div>
+          
+        
+          
+          <a href="bai-viet.html">Bài viết</a>
+          
+        
+      </nav>
+      <button type="button" class="nav-search-btn" id="open-search" aria-label="Tìm nhanh toàn trang (Ctrl K)" title="Tìm nhanh (Ctrl K)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="nav-search-labels" aria-hidden="true">
+          <span class="lbl-default">Tìm nhanh</span>
+          <span class="lbl-kbd">Ctrl K</span>
+        </span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển chế độ Sáng hoặc Tối" title="Chuyển chế độ Sáng / Tối">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu điều hướng">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+
+<main class="noi-dung-chinh">
+<div class="the noi-dung-van-ban"><style>.ps{display:inline-block;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.2;font-size:.9em}.ps span{display:block;padding:0 3px}.ps span:first-child{border-bottom:1px solid currentColor}.cau{margin:0 0 18px}.cau button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--vien);border-radius:10px;background:var(--the);color:inherit;font:inherit;cursor:pointer}.cau button.dung{border:2px solid #1b7f4b;background:#e3f5ea;color:#0f4a2c}.cau button.sai{border:2px solid #b3261e;background:#fbe9e7;color:#7a1a14}.cau .gt,#kq{display:none}details{margin:0 0 12px}summary{cursor:pointer;font-weight:600}</style>
+<h1>Ôn tập cuối học kì 1 – Toán 7</h1><p>Bám sách Kết nối tri thức. Làm theo ba bước: đọc tóm tắt, tự kiểm tra 10 câu, rồi làm bài tự luận trước khi mở lời giải.</p>
+<h2>1. Tóm tắt kiến thức</h2>
+<h3>Chương I. Số hữu tỉ</h3><ul><li>Số hữu tỉ viết được dạng <span class="ps"><span>a</span><span>b</span></span> với a, b nguyên, b ≠ 0.</li><li>x<sup>m</sup>·x<sup>n</sup> = x<sup>m+n</sup>; x<sup>m</sup> : x<sup>n</sup> = x<sup>m−n</sup> (x ≠ 0, m ≥ n); (x<sup>m</sup>)<sup>n</sup> = x<sup>m·n</sup>.</li><li>Thứ tự tính: trong ngoặc → luỹ thừa → nhân, chia → cộng, trừ. Chuyển vế thì đổi dấu.</li></ul>
+<h3>Chương II. Số thực</h3><ul><li>Số vô tỉ là số thập phân vô hạn không tuần hoàn, ví dụ √2.</li><li>√a (a ≥ 0) là số x ≥ 0 sao cho x² = a.</li><li>|x| = x nếu x ≥ 0; |x| = −x nếu x &lt; 0.</li></ul>
+<h3>Chương III. Góc và đường thẳng song song</h3><ul><li>Hai góc kề bù có tổng 180°; hai góc đối đỉnh bằng nhau.</li><li>Hai đường thẳng song song: hai góc so le trong bằng nhau, hai góc đồng vị bằng nhau.</li></ul>
+<h3>Chương IV. Tam giác bằng nhau</h3><ul><li>Tổng ba góc của tam giác bằng 180°.</li><li>Các trường hợp bằng nhau: c.c.c, c.g.c, g.c.g và các trường hợp của tam giác vuông.</li><li>Tam giác cân có hai góc ở đáy bằng nhau.</li></ul>
+<h3>Chương V. Thu thập và biểu diễn dữ liệu</h3><ul><li>Biểu đồ hình quạt tròn: cả hình tròn ứng với 100%.</li><li>Biểu đồ đoạn thẳng cho thấy số liệu thay đổi theo thời gian.</li></ul>
+<h2>2. Tự kiểm tra (10 câu, khoảng 10 phút)</h2><p>Mỗi câu chỉ chọn một lần.</p>
+<div class="cau" data-c="1" data-d="0"><p><b>Câu 1.</b> Kết quả của −<span class="ps"><span>3</span><span>4</span></span> + <span class="ps"><span>1</span><span>2</span></span> là</p><button type="button">A. −<span class="ps"><span>1</span><span>4</span></span></button><button type="button">B. <span class="ps"><span>1</span><span>4</span></span></button><button type="button">C. −<span class="ps"><span>2</span><span>6</span></span></button><button type="button">D. −<span class="ps"><span>5</span><span>4</span></span></button><p class="gt">−<span class="ps"><span>3</span><span>4</span></span> + <span class="ps"><span>2</span><span>4</span></span> = −<span class="ps"><span>1</span><span>4</span></span>.</p></div>
+<div class="cau" data-c="1" data-d="1"><p><b>Câu 2.</b> Kết quả của (2³)² : 2⁴ là</p><button type="button">A. 2</button><button type="button">B. 4</button><button type="button">C. 8</button><button type="button">D. 16</button><p class="gt">(2³)² = 2⁶; 2⁶ : 2⁴ = 2² = 4.</p></div>
+<div class="cau" data-c="2" data-d="1"><p><b>Câu 3.</b> √49 + |−3| bằng</p><button type="button">A. 4</button><button type="button">B. 10</button><button type="button">C. 52</button><button type="button">D. −4</button><p class="gt">√49 = 7; |−3| = 3; tổng bằng 10.</p></div>
+<div class="cau" data-c="2" data-d="1"><p><b>Câu 4.</b> Số nào là số vô tỉ?</p><button type="button">A. 0,25</button><button type="button">B. √2</button><button type="button">C. −<span class="ps"><span>7</span><span>3</span></span></button><button type="button">D. √9</button><p class="gt">√9 = 3 là số hữu tỉ; √2 là số vô tỉ.</p></div>
+<div class="cau" data-c="3" data-d="2"><p><b>Câu 5.</b> Một đường thẳng cắt hai đường thẳng song song. Biết một góc trong cùng phía bằng 65°, góc trong cùng phía còn lại bằng</p><button type="button">A. 65°</button><button type="button">B. 25°</button><button type="button">C. 115°</button><button type="button">D. 125°</button><p class="gt">Hai góc trong cùng phía bù nhau: 180° − 65° = 115°.</p></div>
+<div class="cau" data-c="3" data-d="0"><p><b>Câu 6.</b> Hai góc đối đỉnh, một góc bằng 40° thì góc kia bằng</p><button type="button">A. 40°</button><button type="button">B. 50°</button><button type="button">C. 140°</button><button type="button">D. 320°</button><p class="gt">Hai góc đối đỉnh bằng nhau.</p></div>
+<div class="cau" data-c="4" data-d="1"><p><b>Câu 7.</b> Tam giác có hai góc 50° và 60°. Góc còn lại bằng</p><button type="button">A. 60°</button><button type="button">B. 70°</button><button type="button">C. 80°</button><button type="button">D. 110°</button><p class="gt">180° − 50° − 60° = 70°.</p></div>
+<div class="cau" data-c="4" data-d="2"><p><b>Câu 8.</b> Cho ΔABC = ΔMNP và AB = 5 cm. Đoạn nào chắc chắn dài 5 cm?</p><button type="button">A. NP</button><button type="button">B. MP</button><button type="button">C. MN</button><button type="button">D. BC</button><p class="gt">Đỉnh A ứng với M, B ứng với N nên MN = AB.</p></div>
+<div class="cau" data-c="5" data-d="2"><p><b>Câu 9.</b> Lớp 40 học sinh, 25% thích bơi. Số học sinh thích bơi là</p><button type="button">A. 25</button><button type="button">B. 15</button><button type="button">C. 10</button><button type="button">D. 8</button><p class="gt">40 · 25% = 10.</p></div>
+<div class="cau" data-c="5" data-d="1"><p><b>Câu 10.</b> Muốn biểu diễn nhiệt độ thay đổi theo từng ngày trong tuần, nên dùng</p><button type="button">A. biểu đồ hình quạt tròn</button><button type="button">B. biểu đồ đoạn thẳng</button><button type="button">C. bảng chia tỉ lệ phần trăm</button><button type="button">D. sơ đồ Venn</button><p class="gt">Biểu đồ đoạn thẳng cho thấy sự thay đổi theo thời gian.</p></div>
+<div id="kq" class="the" role="status"></div>
+<h2>3. Bài tự luận</h2>
+<p><b>Bài 1.</b> Tính A = (<span class="ps"><span>1</span><span>2</span></span>)² + <span class="ps"><span>3</span><span>4</span></span> : (−3).</p><details><summary>Xem lời giải</summary><p>A = <span class="ps"><span>1</span><span>4</span></span> + (−<span class="ps"><span>1</span><span>4</span></span>) = 0.</p></details>
+<p><b>Bài 2.</b> Tìm x, biết <span class="ps"><span>2</span><span>3</span></span>x + <span class="ps"><span>1</span><span>2</span></span> = <span class="ps"><span>5</span><span>6</span></span>.</p><details><summary>Xem lời giải</summary><p><span class="ps"><span>2</span><span>3</span></span>x = <span class="ps"><span>5</span><span>6</span></span> − <span class="ps"><span>1</span><span>2</span></span> = <span class="ps"><span>1</span><span>3</span></span>, nên x = <span class="ps"><span>1</span><span>3</span></span> : <span class="ps"><span>2</span><span>3</span></span> = <span class="ps"><span>1</span><span>2</span></span>.</p></details>
+<p><b>Bài 3.</b> Tìm x, biết |x − 1| = 2,5.</p><details><summary>Xem lời giải</summary><p>x − 1 = 2,5 hoặc x − 1 = −2,5. Vậy x = 3,5 hoặc x = −1,5.</p></details>
+<p><b>Bài 4.</b> Tính B = √81 − √16 · <span class="ps"><span>1</span><span>2</span></span>.</p><details><summary>Xem lời giải</summary><p>B = 9 − 4 · <span class="ps"><span>1</span><span>2</span></span> = 9 − 2 = 7.</p></details>
+<p><b>Bài 5.</b> Đường thẳng c cắt hai đường thẳng song song a và b. Một góc tạo bởi a và c bằng 70°. Tính số đo các góc tạo bởi b và c.</p><details><summary>Xem lời giải</summary><p>Góc ở b đồng vị với góc 70° cũng bằng 70°. Góc đối đỉnh với nó bằng 70°. Hai góc kề bù với nó bằng 180° − 70° = 110°. Vậy có hai góc 70° và hai góc 110°.</p></details>
+<p><b>Bài 6.</b> Tam giác ABC có góc A bằng 80°, góc B lớn hơn góc C là 20°. Tính góc B và góc C.</p><details><summary>Xem lời giải</summary><p>B + C = 180° − 80° = 100° và B − C = 20°. Suy ra B = 60°, C = 40°.</p></details>
+<p><b>Bài 7.</b> Tam giác ABC có AB = AC, M là trung điểm của BC. Chứng minh ΔABM = ΔACM và AM ⊥ BC.</p><details><summary>Xem lời giải</summary><p>AB = AC, BM = CM, AM chung nên ΔABM = ΔACM (c.c.c). Suy ra góc AMB = góc AMC. Hai góc này kề bù nên mỗi góc bằng 90°. Vậy AM ⊥ BC.</p></details>
+<p><b>Bài 8.</b> Oz là tia phân giác của góc xOy. Lấy A thuộc Ox, B thuộc Oy sao cho OA = OB; M thuộc Oz, M khác O. Chứng minh MA = MB.</p><details><summary>Xem lời giải</summary><p>OA = OB, góc AOM = góc BOM (Oz là phân giác), OM chung nên ΔOAM = ΔOBM (c.g.c). Suy ra MA = MB.</p></details>
+<p><b>Bài 9.</b> Một lớp 40 học sinh chọn môn thể thao: bóng đá 40%, cầu lông 25%, bơi 20%, còn lại là cờ vua. Tính số học sinh chọn cờ vua và bóng đá.</p><details><summary>Xem lời giải</summary><p>Cờ vua: 100% − 40% − 25% − 20% = 15%, tức 40 · 15% = 6 học sinh. Bóng đá: 40 · 40% = 16 học sinh.</p></details>
+<script>(function(){var T={1:"Chương I. Số hữu tỉ",2:"Chương II. Số thực",3:"Chương III. Góc và đường thẳng song song",4:"Chương IV. Tam giác bằng nhau",5:"Chương V. Thu thập và biểu diễn dữ liệu"},q=document.querySelectorAll(".cau"),n=0,d=0,y={};q.forEach(function(c){var b=c.querySelectorAll("button");b.forEach(function(x,i){x.onclick=function(){if(c.dataset.xong)return;c.dataset.xong=1;var k=+c.dataset.d;b[k].className="dung";n++;if(i===k){d++}else{x.className="sai";y[T[c.dataset.c]]=1}c.querySelector(".gt").style.display="block";if(n===q.length){var r=document.getElementById("kq"),w=Object.keys(y);r.style.display="block";r.textContent="Em đúng "+d+"/"+n+" câu. "+(w.length?"Nên ôn lại: "+w.join("; ")+".":"Rất tốt!")}}})})})();</script></div>
+</main>
+
+<footer class="chan-trang">
+  <div class="chan-inner">
+    <div class="chan-brand">
+      <div class="chan-head">
+        <img src="anh/logo-tcs.svg?v=8db1f88a" alt="" width="34" height="34" aria-hidden="true">
+        <div>
+          <strong>TS. Trịnh Công Sơn</strong>
+          <span>Khoa Tiểu học · Trường Đại học Nghệ An (NAU)</span>
+        </div>
+      </div>
+      <p class="chan-note">Trang cá nhân học thuật &amp; học liệu Toán học. Không phải trang thông tin chính thức của Trường Đại học Nghệ An.</p>
+      <div class="chan-tools">
+        <button type="button" class="fx-toggle" id="fx-toggle" aria-pressed="true" title="Tắt hoặc bật hiệu ứng nền và chuyển động">
+          <span class="fx-dot" aria-hidden="true"></span>
+          <span class="fx-label">Tắt hiệu ứng</span>
+        </button>
+      </div>
+    </div>
+    <div class="chan-links">
+      <strong>Định danh &amp; Liên hệ</strong>
+      <ul>
+        <li><a href="https://scholar.google.com/citations?hl=vi&user=Rt4XHlIAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0003-2498-764X" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://nau.edu.vn/dv-32/khoa-phongban/Default.aspx" target="_blank" rel="noopener">Trường Đại học Nghệ An – Khoa, Phòng, Ban</a></li>
+        <li><a href="mailto:tcsonncs@gmail.com">tcsonncs@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="btt-btn" id="btt-btn" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-title-sr" hidden>
+  <div class="cmd-box">
+    <h2 id="cmd-title-sr" class="sr-only">Tìm nhanh toàn trang</h2>
+    <div class="cmd-head">
+      <svg class="cmd-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="cmd-input" class="cmd-input" placeholder="Tìm công bố, đề tài, học liệu Toán 6–7–9, học phần..." autocomplete="off" spellcheck="false">
+      <button type="button" class="cmd-esc" id="cmd-close" aria-label="Đóng hộp tìm kiếm">ESC</button>
+    </div>
+    <div class="cmd-meta">
+      <span id="cmd-count">Gợi ý nhanh</span>
+      <span class="cmd-hints" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>↵</kbd> mở · <kbd>Esc</kbd> đóng</span>
+    </div>
+    <ul class="cmd-list" id="cmd-results" role="listbox" aria-label="Kết quả tìm kiếm"></ul>
+  </div>
+</div>
+
+<script src="search-index.js?v=01a45485"></script>
+<script src="effects.js?v=e72ac35a"></script>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var root = document.documentElement;
+      var cur = root.getAttribute('data-theme');
+      var darkSys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (darkSys ? 'light' : 'dark');
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('tcs-theme', next); } catch (e) {}
+    });
+  }
+  var mbtn = document.getElementById('menu-toggle');
+  var nav = document.getElementById('main-nav');
+  if (mbtn && nav) {
+    mbtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -10,21 +10,193 @@
 <meta property="og:title" content="Công bố · TS. Trịnh Công Sơn">
 <meta property="og:description" content="Danh mục công bố khoa học của TS. Trịnh Công Sơn, chia theo năm.">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="anh/logo-tcs.svg?v=8db1f88a">
+<link rel="stylesheet" href="style.css?v=a9596678">
 
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('tcs-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var fx = localStorage.getItem('tcs-fx');
+    if (fx === 'off' || fx === 'on') document.documentElement.setAttribute('data-fx', fx);
+  } catch (e) {}
+})();
+</script>
 </head>
-<body>
+<body class="">
+<div class="top-stripe" aria-hidden="true"></div>
 <header class="dau">
-  <a class="ten" href="index.html">TS. Trịnh Công Sơn</a>
-  <nav aria-label="Menu chính">
-    <a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="cong-bo.html" aria-current="page">Công bố</a><a href="de-tai.html">Đề tài</a><a href="giao-trinh.html">Giáo trình</a><a href="hoc-lieu.html">Học liệu</a><a href="hoc-phan.html">Học phần</a>
-  </nav>
+  <div class="dau-inner">
+    <a class="brand" href="index.html" aria-label="Trang chủ TS. Trịnh Công Sơn">
+      <img class="brand-logo" src="anh/logo-tcs.svg?v=8db1f88a" alt="Logo TCS" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">TS. Trịnh Công Sơn</span>
+        <span class="brand-sub">Toán học · ĐH Nghệ An (NAU)</span>
+      </span>
+    </a>
+
+    <div class="dau-actions">
+      <nav id="main-nav" aria-label="Menu chính">
+        
+          
+          <a href="index.html">Trang chủ</a>
+          
+        
+          
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          
+        
+          
+          <div class="nav-group is-current">
+            <a class="nav-parent" href="cong-bo.html" aria-current="page">
+              Nghiên cứu
+              <svg class="nav-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-drop" role="menu">
+              
+              <a role="menuitem" href="cong-bo.html" aria-current="page">
+                <strong>Công bố khoa học</strong>
+                <span>Bài báo quốc tế, trong nước, hội thảo & sách</span>
+              </a>
+              
+              <a role="menuitem" href="de-tai.html">
+                <strong>Đề tài nghiên cứu</strong>
+                <span>Đề tài cấp Trường, Tỉnh & hướng dẫn SV NCKH</span>
+              </a>
+              
+            </div>
+          </div>
+          
+        
+          
+          <div class="nav-group">
+            <a class="nav-parent" href="hoc-lieu.html">
+              Giảng dạy
+              <svg class="nav-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-drop" role="menu">
+              
+              <a role="menuitem" href="hoc-lieu.html">
+                <strong>Học liệu Toán 6, 7, 9</strong>
+                <span>Infographic, phiếu PDF & bài tập tương tác</span>
+              </a>
+              
+              <a role="menuitem" href="giao-trinh.html">
+                <strong>Giáo trình đại học</strong>
+                <span>Toán học 1, Toán học 2 & PPDH Toán tiểu học</span>
+              </a>
+              
+              <a role="menuitem" href="hoc-phan.html">
+                <strong>5 Học phần GDTH</strong>
+                <span>Đề cương & tài liệu học tập sinh viên NAU</span>
+              </a>
+              
+            </div>
+          </div>
+          
+        
+          
+          <a href="bai-viet.html">Bài viết</a>
+          
+        
+      </nav>
+      <button type="button" class="nav-search-btn" id="open-search" aria-label="Tìm nhanh toàn trang (Ctrl K)" title="Tìm nhanh (Ctrl K)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="nav-search-labels" aria-hidden="true">
+          <span class="lbl-default">Tìm nhanh</span>
+          <span class="lbl-kbd">Ctrl K</span>
+        </span>
+      </button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Chuyển chế độ Sáng hoặc Tối" title="Chuyển chế độ Sáng / Tối">
+        <svg class="ic-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu điều hướng">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
-<main>
-<h1>Công bố khoa học</h1><p>Danh mục công bố theo hồ sơ và Google Scholar; tên tác giả viết tắt theo Scholar. PDF chỉ đăng với bài mở hoặc tạp chí cho phép.</p><p class="chuthich"><span class="tag qt">Bài báo quốc tế</span><span class="tag tn">Bài báo trong nước</span><span class="tag ht">Hội thảo, kỷ yếu</span><span class="tag sg">Sách, giáo trình</span></p><h2>2026</h2><ul class='cb'><li class="tn"><span class="tag">Bài báo trong nước</span>NH Hậu, TC Sơn. Tích hợp giáo dục năng lực số trong dạy học các học phần toán cho sinh viên ngành giáo dục tiểu học. <i>Tạp chí KH Trường ĐH Nghệ An 4(3), tr. 46–60</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 2.</span></li><li class="tn"><span class="tag">Bài báo trong nước</span>TC Sơn, NH Hậu. Thiết kế đề cương chi tiết học phần theo định hướng TPACK: Nghiên cứu trường hợp tại ngành Giáo dục Tiểu học, Trường Đại học Nghệ An. <i>Tạp chí Khoa học Giáo dục Việt Nam 22(3), tr. 95–104</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 1.</span></li><li class="qt"><span class="tag">Bài báo quốc tế</span>NH Hau, PS Nam, TC Son, DCL Anh, NT Van, PTT Tu, TT Nga, VX Mai. Integrating Generative AI and Cultural Storytelling to Enhance Geometry Learning in Vietnamese Primary Classrooms: A Quasi-Experimental Study. <i>Education Sciences 16(4), 588</i>. <span class="vt">Nhóm 8 tác giả, Thầy đứng thứ 3.</span></li></ul><h2>2025</h2><ul class='cb'><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn, PTT Hà. Xây dựng khung năng lực dạy học môn Toán trong bối cảnh chuyển đổi số cho sinh viên ngành Giáo dục Tiểu học theo mô hình TPACK. <i>HT quốc tế, Đại học Vinh, ISBN 978-604-923-974-8</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 1.</span></li><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn, TTT Hà. Phát triển năng lực thiết kế và tổ chức hoạt động dạy học tích hợp bằng học liệu số cho sinh viên ngành Giáo dục Tiểu học. <i>HT quốc tế ICCE 2025, ĐHSP Thái Nguyên</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 1.</span></li><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn, NH Hậu. Vận dụng mô hình TPACK vào thiết kế học phần nhằm phát triển năng lực dạy học toán trong bối cảnh chuyển đổi số cho sinh viên ngành Giáo dục Tiểu học. <i>HT toàn quốc, ĐHSP Hà Nội</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 1.</span></li><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn. Đề xuất cấu trúc năng lực số trong dạy học toán (M-TPACK-C) cho giáo viên tiểu học Việt Nam dựa trên nền tảng TPACK và M-TPACK. <i>HT quốc gia, Đại học Hà Nội</i>. <span class="vt">Nhóm 1 tác giả, Thầy đứng thứ 1.</span></li><li class="tn"><span class="tag">Bài báo trong nước</span>CS Trịnh, TN Nguyễn. Một số biện pháp tổ chức dạy học môn Toán theo hướng tích hợp với môn Tiếng Việt ở tiểu học. <i>VJE Tạp chí Giáo dục 25 (số đặc biệt 2), tr. 36–41</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 1.</span></li><li class="tn"><span class="tag">Bài báo trong nước</span>HH Nguyễn, CS Trịnh, TT Nguyễn. Dạy học nội dung “Phân số” (Toán 4) theo định hướng tích hợp STEM. <i>VJE Tạp chí Giáo dục 25 (số đặc biệt 7), tr. 126–131</i>. <span class="vt">Nhóm 3 tác giả, Thầy đứng thứ 2.</span></li><li class="qt"><span class="tag">Bài báo quốc tế</span>DV Hung, NM Duc, NT Van, NH Hau, TC Son, NT Thuan. Lifelong Learning for Active Aging: A Bibliometric Analysis from 2002 to 2024. <i>Educational Process: International Journal 18, e2025458</i>. <span class="vt">Nhóm 6 tác giả, Thầy đứng thứ 5.</span></li><li class="qt"><span class="tag">Bài báo quốc tế</span>NT Van, S Yaghmour, TC Son, NT Hoat. Pedagogical Design Patterns in Educational Mobile Apps: A Comparative Analysis of Learning Effectiveness across K-12, Higher Education, and Professional Training. <i>Int. J. of Interactive Mobile Technologies 19(22), tr. 4–21</i>. <span class="vt">Nhóm 4 tác giả, Thầy đứng thứ 3.</span></li><li class="qt"><span class="tag">Bài báo quốc tế</span>TNT Tran, HH Nguyen, HA Tuong, TT Tinh, TC Son. Aplicação da estratégia de scaffolding no ensino da resolução de problemas para fortalecer a motivação dos estudantes para a aprendizagem na cidade de Ho Chi Minh, Vietnã. <i>Revista on line de Política e Gestão Educacional 29(esp.3), tr. e025070</i>. <span class="vt">Nhóm 5 tác giả, Thầy đứng thứ 5.</span></li></ul><h2>2022</h2><ul class='cb'><li class="tn"><span class="tag">Bài báo trong nước</span>CS Trịnh, THD Nguyễn, THC Phạm. Một số hướng khai thác yếu tố thực tiễn trong dạy học tích hợp môn Toán ở tiểu học. <i>Tạp chí Giáo dục 22(5), tr. 20–25, ISSN 2354-0753</i>. <span class="vt">Nhóm 3 tác giả, Thầy đứng thứ 1.</span></li><li class="qt"><span class="tag">Bài báo quốc tế</span>NTC Giang, PT Huong, NTQ Anh, NN Bich, TC Son. Perspectives of primary pre-service teachers on integrated teaching. <i>Cypriot Journal of Educational Sciences 17(12), tr. 4324–4424</i>. <span class="vt">Nhóm 5 tác giả, Thầy đứng thứ 5.</span></li><li class="sg"><span class="tag">Sách, giáo trình</span>TC Sơn, NTC Giang. Thiết kế và sử dụng tình huống dạy học tích hợp trong môn Toán ở tiểu học (Sơn, Giang). <i>NXB ĐHQG Hà Nội, ISBN 978-604-369-840-4</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 1.</span></li></ul><h2>2020</h2><ul class='cb'><li class="tn"><span class="tag">Bài báo trong nước</span>TC Sơn, TKT Hương, PTH Châu. Thực trạng thiết kế và sử dụng tình huống dạy học tích hợp trong môn Toán của giáo viên ở các trường tiểu học trên địa bàn tỉnh Nghệ An. <i>Tạp chí KH Đại học Vinh, số 1A/2020, tr. 90–99</i>. <span class="vt">Nhóm 3 tác giả, Thầy đứng thứ 1.</span></li><li class="tn"><span class="tag">Bài báo trong nước</span>NTC Giang, TC Sơn. Rèn luyện kỹ năng thiết kế và sử dụng tình huống dạy học tích hợp trong môn Toán ở tiểu học cho sinh viên ngành Giáo dục tiểu học. <i>Tạp chí KH ĐHSP Hà Nội, số 65, tr. 153–166</i>. <a href="https://doi.org/10.18173/2354-1075.2020-0066" rel="noopener">doi:10.18173/2354-1075.2020-0066</a> <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 2.</span></li></ul><h2>2018</h2><ul class='cb'><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>Rèn luyện kỹ năng dạy học tích hợp cho GVTH…. <i>Thông báo khoa học, CĐSP Nghệ An</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 1.</span></li><li class="tn"><span class="tag">Bài báo trong nước</span>NTC Giang, TC Sơn. Khai thác tình huống dạy học toán ở tiểu học theo định hướng tích hợp. <i>Tạp chí KH ĐHSP Hà Nội, số 63, tr. 9–17</i>. <a href="https://doi.org/10.18173/2354-1075.2018-0057" rel="noopener">doi:10.18173/2354-1075.2018-0057</a> <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 2.</span></li><li class="tn"><span class="tag">Bài báo trong nước</span>ĐTT Hiền, TC Sơn. Phát triển một số năng lực cần thiết cho giáo viên tiểu học nhằm đáp ứng yêu cầu tích hợp trong dạy học môn Toán. <i>Tạp chí Giáo dục, 6/2018, tr. 159–162</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 2.</span></li><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>NTC Giang, TC Sơn, TA Tuấn. Designing integrated situations in teaching mathematics in primary schools. <i>Vietnam Journal of Education, số đặc biệt ICME</i>. <span class="vt">Nhóm 3 tác giả, Thầy đứng thứ 2.</span></li><li class="sg"><span class="tag">Sách, giáo trình</span>NTC Giang, NTP Nhung, TC Sơn. Giáo trình Phương pháp dạy học toán ở tiểu học (Giang, Nhung, Sơn). <i>NXB Đại học Vinh, ISBN 978-604-923-397-5</i>. <span class="vt">Nhóm 3 tác giả, Thầy đứng thứ 3.</span></li></ul><h2>2016</h2><ul class='cb'><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>Rèn luyện kỹ năng diễn đạt ngôn ngữ trong dạy học toán cho giáo sinh. <i>HT quốc gia, ĐH Thủ đô Hà Nội</i>. <span class="vt"></span></li><li class="tn"><span class="tag">Bài báo trong nước</span>HB Thịnh, TC Sơn. Bồi dưỡng năng lực kiến tạo cho sinh viên cao đẳng sư phạm tiểu học thông qua dạy học học phần các tập hợp số. <i>Tạp chí Giáo dục, kỳ 2/2016</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 2.</span></li><li class="tn"><span class="tag">Bài báo trong nước</span>NTC Giang, TC Sơn. Thiết kế các hoạt động đánh giá năng lực giải quyết vấn đề của học sinh tiểu học trong dạy học môn toán. <i>Tạp chí Giáo dục, kỳ 3/2016</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 2.</span></li></ul><h2>2015</h2><ul class='cb'><li class="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn. Một số biểu hiện và mức độ phát triển năng lực sử dụng ngôn ngữ toán học của học sinh tiểu học. <i>HT quốc gia, Đại học Vinh</i>. <span class="vt">Nhóm 1 tác giả, Thầy đứng thứ 1.</span></li></ul><h2>2013</h2><ul class='cb'><li class="tn"><span class="tag">Bài báo trong nước</span>HB Thịnh, TC Sơn. Giúp học sinh rèn luyện khả năng sáng tạo thông qua dạy học một số bài tập hình học không gian. <i>Tạp chí Giáo dục, kỳ 2/2013</i>. <span class="vt">Nhóm 2 tác giả, Thầy đứng thứ 2.</span></li></ul>
+
+
+
+<main class="noi-dung-chinh">
+<div class="page-head"><div class="breadcrumb"><a href="index.html">Trang chủ</a> &rsaquo; <span>Công bố khoa học</span></div><h1>Công bố khoa học</h1><p class="page-lead">Danh mục công bố theo hồ sơ học thuật và Google Scholar. PDF chỉ đăng với bài mở hoặc tạp chí cho phép.</p></div><div class="filter-bar">  <div class="filter-pills" role="group" aria-label="Lọc theo loại công bố">   <button type="button" class="filter-btn is-active" data-filter="all">Tất cả (27)</button>   <button type="button" class="filter-btn" data-filter="qt">Quốc tế (5)</button>   <button type="button" class="filter-btn" data-filter="tn">Trong nước (12)</button>   <button type="button" class="filter-btn" data-filter="ht">Hội thảo (8)</button>   <button type="button" class="filter-btn" data-filter="sg">Sách, giáo trình (2)</button>  </div>  <input type="search" id="cb-search" class="search-input" placeholder="Tìm theo tên bài, tạp chí, năm..." aria-label="Tìm kiếm công bố"></div><div id="cb-list"><section class="cb-year" data-year="2026"><h2>2026</h2><ul class="cb"><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>NH Hậu, TC Sơn. Tích hợp giáo dục năng lực số trong dạy học các học phần toán cho sinh viên ngành giáo dục tiểu học. <i>Tạp chí KH Trường ĐH Nghệ An 4(3), tr. 46–60</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 2.</span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>TC Sơn, NH Hậu. Thiết kế đề cương chi tiết học phần theo định hướng TPACK: Nghiên cứu trường hợp tại ngành Giáo dục Tiểu học, Trường Đại học Nghệ An. <i>Tạp chí Khoa học Giáo dục Việt Nam 22(3), tr. 95–104</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 1.</span></li><li class="qt" data-cat="qt"><span class="tag">Bài báo quốc tế</span>NH Hau, PS Nam, TC Son, DCL Anh, NT Van, PTT Tu, TT Nga, VX Mai. Integrating Generative AI and Cultural Storytelling to Enhance Geometry Learning in Vietnamese Primary Classrooms: A Quasi-Experimental Study. <i>Education Sciences 16(4), 588</i>. <span class="vt">Nhóm 8 tác giả, tác giả thứ 3.</span></li></ul></section><section class="cb-year" data-year="2025"><h2>2025</h2><ul class="cb"><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn, PTT Hà. Xây dựng khung năng lực dạy học môn Toán trong bối cảnh chuyển đổi số cho sinh viên ngành Giáo dục Tiểu học theo mô hình TPACK. <i>HT quốc tế, Đại học Vinh, ISBN 978-604-923-974-8</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 1.</span></li><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn, TTT Hà. Phát triển năng lực thiết kế và tổ chức hoạt động dạy học tích hợp bằng học liệu số cho sinh viên ngành Giáo dục Tiểu học. <i>HT quốc tế ICCE 2025, ĐHSP Thái Nguyên</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 1.</span></li><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn, NH Hậu. Vận dụng mô hình TPACK vào thiết kế học phần nhằm phát triển năng lực dạy học toán trong bối cảnh chuyển đổi số cho sinh viên ngành Giáo dục Tiểu học. <i>HT toàn quốc, ĐHSP Hà Nội</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 1.</span></li><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn. Đề xuất cấu trúc năng lực số trong dạy học toán (M-TPACK-C) cho giáo viên tiểu học Việt Nam dựa trên nền tảng TPACK và M-TPACK. <i>HT quốc gia, Đại học Hà Nội</i>. <span class="vt">Nhóm 1 tác giả, tác giả thứ 1.</span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>CS Trịnh, TN Nguyễn. Một số biện pháp tổ chức dạy học môn Toán theo hướng tích hợp với môn Tiếng Việt ở tiểu học. <i>VJE Tạp chí Giáo dục 25 (số đặc biệt 2), tr. 36–41</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 1.</span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>HH Nguyễn, CS Trịnh, TT Nguyễn. Dạy học nội dung “Phân số” (Toán 4) theo định hướng tích hợp STEM. <i>VJE Tạp chí Giáo dục 25 (số đặc biệt 7), tr. 126–131</i>. <span class="vt">Nhóm 3 tác giả, tác giả thứ 2.</span></li><li class="qt" data-cat="qt"><span class="tag">Bài báo quốc tế</span>DV Hung, NM Duc, NT Van, NH Hau, TC Son, NT Thuan. Lifelong Learning for Active Aging: A Bibliometric Analysis from 2002 to 2024. <i>Educational Process: International Journal 18, e2025458</i>. <span class="vt">Nhóm 6 tác giả, tác giả thứ 5.</span></li><li class="qt" data-cat="qt"><span class="tag">Bài báo quốc tế</span>NT Van, S Yaghmour, TC Son, NT Hoat. Pedagogical Design Patterns in Educational Mobile Apps: A Comparative Analysis of Learning Effectiveness across K-12, Higher Education, and Professional Training. <i>Int. J. of Interactive Mobile Technologies 19(22), tr. 4–21</i>. <span class="vt">Nhóm 4 tác giả, tác giả thứ 3.</span></li><li class="qt" data-cat="qt"><span class="tag">Bài báo quốc tế</span>TNT Tran, HH Nguyen, HA Tuong, TT Tinh, TC Son. Aplicação da estratégia de scaffolding no ensino da resolução de problemas para fortalecer a motivação dos estudantes para a aprendizagem na cidade de Ho Chi Minh, Vietnã. <i>Revista on line de Política e Gestão Educacional 29(esp.3), tr. e025070</i>. <span class="vt">Nhóm 5 tác giả, tác giả thứ 5.</span></li></ul></section><section class="cb-year" data-year="2022"><h2>2022</h2><ul class="cb"><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>CS Trịnh, THD Nguyễn, THC Phạm. Một số hướng khai thác yếu tố thực tiễn trong dạy học tích hợp môn Toán ở tiểu học. <i>Tạp chí Giáo dục 22(5), tr. 20–25, ISSN 2354-0753</i>. <span class="vt">Nhóm 3 tác giả, tác giả thứ 1.</span></li><li class="qt" data-cat="qt"><span class="tag">Bài báo quốc tế</span>NTC Giang, PT Huong, NTQ Anh, NN Bich, TC Son. Perspectives of primary pre-service teachers on integrated teaching. <i>Cypriot Journal of Educational Sciences 17(12), tr. 4324–4424</i>. <span class="vt">Nhóm 5 tác giả, tác giả thứ 5.</span></li><li class="sg" data-cat="sg"><span class="tag">Sách, giáo trình</span>TC Sơn, NTC Giang. Thiết kế và sử dụng tình huống dạy học tích hợp trong môn Toán ở tiểu học (Sơn, Giang). <i>NXB ĐHQG Hà Nội, ISBN 978-604-369-840-4</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 1.</span></li></ul></section><section class="cb-year" data-year="2020"><h2>2020</h2><ul class="cb"><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>TC Sơn, TKT Hương, PTH Châu. Thực trạng thiết kế và sử dụng tình huống dạy học tích hợp trong môn Toán của giáo viên ở các trường tiểu học trên địa bàn tỉnh Nghệ An. <i>Tạp chí KH Đại học Vinh, số 1A/2020, tr. 90–99</i>. <span class="vt">Nhóm 3 tác giả, tác giả thứ 1.</span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>NTC Giang, TC Sơn. Rèn luyện kỹ năng thiết kế và sử dụng tình huống dạy học tích hợp trong môn Toán ở tiểu học cho sinh viên ngành Giáo dục tiểu học. <i>Tạp chí KH ĐHSP Hà Nội, số 65, tr. 153–166</i>. <a href="https://doi.org/10.18173/2354-1075.2020-0066" target="_blank" rel="noopener">doi:10.18173/2354-1075.2020-0066</a> <span class="vt">Nhóm 2 tác giả, tác giả thứ 2.</span></li></ul></section><section class="cb-year" data-year="2018"><h2>2018</h2><ul class="cb"><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>Rèn luyện kỹ năng dạy học tích hợp cho GVTH…. <i>Thông báo khoa học, CĐSP Nghệ An</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 1.</span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>NTC Giang, TC Sơn. Khai thác tình huống dạy học toán ở tiểu học theo định hướng tích hợp. <i>Tạp chí KH ĐHSP Hà Nội, số 63, tr. 9–17</i>. <a href="https://doi.org/10.18173/2354-1075.2018-0057" target="_blank" rel="noopener">doi:10.18173/2354-1075.2018-0057</a> <span class="vt">Nhóm 2 tác giả, tác giả thứ 2.</span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>ĐTT Hiền, TC Sơn. Phát triển một số năng lực cần thiết cho giáo viên tiểu học nhằm đáp ứng yêu cầu tích hợp trong dạy học môn Toán. <i>Tạp chí Giáo dục, 6/2018, tr. 159–162</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 2.</span></li><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>NTC Giang, TC Sơn, TA Tuấn. Designing integrated situations in teaching mathematics in primary schools. <i>Vietnam Journal of Education, số đặc biệt ICME</i>. <span class="vt">Nhóm 3 tác giả, tác giả thứ 2.</span></li><li class="sg" data-cat="sg"><span class="tag">Sách, giáo trình</span>NTC Giang, NTP Nhung, TC Sơn. Giáo trình Phương pháp dạy học toán ở tiểu học (Giang, Nhung, Sơn). <i>NXB Đại học Vinh, ISBN 978-604-923-397-5</i>. <span class="vt">Nhóm 3 tác giả, tác giả thứ 3.</span></li></ul></section><section class="cb-year" data-year="2016"><h2>2016</h2><ul class="cb"><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>Rèn luyện kỹ năng diễn đạt ngôn ngữ trong dạy học toán cho giáo sinh. <i>HT quốc gia, ĐH Thủ đô Hà Nội</i>. <span class="vt"></span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>HB Thịnh, TC Sơn. Bồi dưỡng năng lực kiến tạo cho sinh viên cao đẳng sư phạm tiểu học thông qua dạy học học phần các tập hợp số. <i>Tạp chí Giáo dục, kỳ 2/2016</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 2.</span></li><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>NTC Giang, TC Sơn. Thiết kế các hoạt động đánh giá năng lực giải quyết vấn đề của học sinh tiểu học trong dạy học môn toán. <i>Tạp chí Giáo dục, kỳ 3/2016</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 2.</span></li></ul></section><section class="cb-year" data-year="2015"><h2>2015</h2><ul class="cb"><li class="ht" data-cat="ht"><span class="tag">Hội thảo, kỷ yếu</span>TC Sơn. Một số biểu hiện và mức độ phát triển năng lực sử dụng ngôn ngữ toán học của học sinh tiểu học. <i>HT quốc gia, Đại học Vinh</i>. <span class="vt">Nhóm 1 tác giả, tác giả thứ 1.</span></li></ul></section><section class="cb-year" data-year="2013"><h2>2013</h2><ul class="cb"><li class="tn" data-cat="tn"><span class="tag">Bài báo trong nước</span>HB Thịnh, TC Sơn. Giúp học sinh rèn luyện khả năng sáng tạo thông qua dạy học một số bài tập hình học không gian. <i>Tạp chí Giáo dục, kỳ 2/2013</i>. <span class="vt">Nhóm 2 tác giả, tác giả thứ 2.</span></li></ul></section></div><script>(function(){var cur='all',q='',btns=document.querySelectorAll('.filter-btn'),inp=document.getElementById('cb-search');function apply(){  document.querySelectorAll('.cb-year').forEach(function(sec){    var vis=0;    sec.querySelectorAll('li').forEach(function(li){      var okCat=(cur==='all'||li.dataset.cat===cur);      var okQ=(!q||li.textContent.toLowerCase().indexOf(q)!==-1);      li.style.display=(okCat&&okQ)?'':'none';      if(okCat&&okQ)vis++;    });    sec.style.display=vis?'':'none';  });}btns.forEach(function(b){b.addEventListener('click',function(){  btns.forEach(function(x){x.classList.remove('is-active');});  b.classList.add('is-active');cur=b.dataset.filter;apply();});});if(inp){inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase();apply();});}})();</script>
 </main>
-<footer>
-  <p>Trang cá nhân của TS. Trịnh Công Sơn, Khoa Tiểu học, Trường Đại học Nghệ An. Không phải trang chính thức của Trường.</p>
+
+<footer class="chan-trang">
+  <div class="chan-inner">
+    <div class="chan-brand">
+      <div class="chan-head">
+        <img src="anh/logo-tcs.svg?v=8db1f88a" alt="" width="34" height="34" aria-hidden="true">
+        <div>
+          <strong>TS. Trịnh Công Sơn</strong>
+          <span>Khoa Tiểu học · Trường Đại học Nghệ An (NAU)</span>
+        </div>
+      </div>
+      <p class="chan-note">Trang cá nhân học thuật &amp; học liệu Toán học. Không phải trang thông tin chính thức của Trường Đại học Nghệ An.</p>
+      <div class="chan-tools">
+        <button type="button" class="fx-toggle" id="fx-toggle" aria-pressed="true" title="Tắt hoặc bật hiệu ứng nền và chuyển động">
+          <span class="fx-dot" aria-hidden="true"></span>
+          <span class="fx-label">Tắt hiệu ứng</span>
+        </button>
+      </div>
+    </div>
+    <div class="chan-links">
+      <strong>Định danh &amp; Liên hệ</strong>
+      <ul>
+        <li><a href="https://scholar.google.com/citations?hl=vi&user=Rt4XHlIAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0003-2498-764X" target="_blank" rel="noopener">ORCID</a></li><li><a href="https://nau.edu.vn/dv-32/khoa-phongban/Default.aspx" target="_blank" rel="noopener">Trường Đại học Nghệ An – Khoa, Phòng, Ban</a></li>
+        <li><a href="mailto:tcsonncs@gmail.com">tcsonncs@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>
+
+<button type="button" class="btt-btn" id="btt-btn" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-title-sr" hidden>
+  <div class="cmd-box">
+    <h2 id="cmd-title-sr" class="sr-only">Tìm nhanh toàn trang</h2>
+    <div class="cmd-head">
+      <svg class="cmd-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="cmd-input" class="cmd-input" placeholder="Tìm công bố, đề tài, học liệu Toán 6–7–9, học phần..." autocomplete="off" spellcheck="false">
+      <button type="button" class="cmd-esc" id="cmd-close" aria-label="Đóng hộp tìm kiếm">ESC</button>
+    </div>
+    <div class="cmd-meta">
+      <span id="cmd-count">Gợi ý nhanh</span>
+      <span class="cmd-hints" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>↵</kbd> mở · <kbd>Esc</kbd> đóng</span>
+    </div>
+    <ul class="cmd-list" id="cmd-results" role="listbox" aria-label="Kết quả tìm kiếm"></ul>
+  </div>
+</div>
+
+<script src="search-index.js?v=01a45485"></script>
+<script src="effects.js?v=e72ac35a"></script>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var root = document.documentElement;
+      var cur = root.getAttribute('data-theme');
+      var darkSys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (darkSys ? 'light' : 'dark');
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('tcs-theme', next); } catch (e) {}
+    });
+  }
+  var mbtn = document.getElementById('menu-toggle');
+  var nav = document.getElementById('main-nav');
+  if (mbtn && nav) {
+    mbtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('is-open');
+      mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+})();
+</script>
 </body>
 </html>

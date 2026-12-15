@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo TS. Trịnh Công Sơn">
+  <defs>
+    <linearGradient id="warmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#26160f"/>
+      <stop offset="55%" stop-color="#4a2417"/>
+      <stop offset="100%" stop-color="#7a341f"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd98a"/>
+      <stop offset="100%" stop-color="#ffab45"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexagonal academic crest (warm espresso-mahogany) -->
+  <polygon points="32,3 58,17.5 58,46.5 32,61 6,46.5 6,17.5" fill="url(#warmBg)" stroke="url(#goldAccent)" stroke-opacity="0.72" stroke-width="1.8"/>
+  <!-- Inner subtle mathematical geometry ring -->
+  <polygon points="32,7.5 54,19.8 54,44.2 32,56.5 10,44.2 10,19.8" fill="none" stroke="#ffc766" stroke-opacity="0.28" stroke-width="1"/>
+  <!-- Top golden academic chevron -->
+  <path d="M22 13.5 L32 8.5 L42 13.5" fill="none" stroke="url(#goldAccent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mathematical Sigma watermark behind monogram -->
+  <path d="M43 19 H23 L33 32 L23 45 H43" fill="none" stroke="#ffc766" stroke-opacity="0.24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Monogram TCS -->
+  <text x="32" y="38.5" text-anchor="middle" fill="#fffaf0" font-family="Cambria, 'Times New Roman', serif" font-weight="700" font-size="19" letter-spacing="1.2">TCS</text>
+  <!-- Bottom golden-terracotta accent bar -->
+  <line x1="21" y1="46.5" x2="43" y2="46.5" stroke="url(#goldAccent)" stroke-width="2" stroke-linecap="round"/>
+</svg>
