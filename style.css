@@ -2011,6 +2011,29 @@ nav#main-nav a:hover {
   display: flex;
   justify-content: center;
 }
+@media (max-width: 859px) {
+  .hero-v2 {
+    padding: 26px 16px 40px;
+  }
+  .hero-v2-inner {
+    gap: 22px;
+  }
+  .hero-portrait-col {
+    order: -1;
+  }
+  .portrait-frame {
+    max-width: 230px;
+  }
+  .portrait-float {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .portrait-float strong { font-size: 0.76rem; }
+  .portrait-float span { font-size: 0.67rem; }
+}
 .portrait-frame {
   position: relative;
   width: 100%;
