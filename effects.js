@@ -101,17 +101,23 @@
     function palette() {
       if (isDarkTheme()) {
         return {
-          dot: "rgba(255, 199, 102, 0.52)",
+          dot: "rgba(255, 199, 102, 0.56)",
           line: [255, 199, 102],
+          lineMax: 0.26,
+          lineW: 0.95,
           mouseLine: [255, 140, 82],
-          sym: "rgba(255, 214, 140, 0.22)"
+          mouseMax: 0.42,
+          sym: "rgba(255, 214, 140, 0.25)"
         };
       }
       return {
-        dot: "rgba(162, 71, 43, 0.34)",
+        dot: "rgba(162, 71, 43, 0.62)",
         line: [162, 71, 43],
-        mouseLine: [154, 106, 28],
-        sym: "rgba(162, 71, 43, 0.16)"
+        lineMax: 0.34,
+        lineW: 1.15,
+        mouseLine: [130, 53, 30],
+        mouseMax: 0.54,
+        sym: "rgba(130, 53, 30, 0.34)"
       };
     }
 
@@ -136,7 +142,7 @@
       }
 
       // Nối dây mảnh giữa các nút gần nhau
-      ctx.lineWidth = 0.9;
+      ctx.lineWidth = pal.lineW;
       for (var a = 0; a < nodes.length; a++) {
         var na = nodes[a];
         for (var b = a + 1; b < nodes.length; b++) {
@@ -145,7 +151,7 @@
           var dy = na.y - nb.y;
           var d2 = dx * dx + dy * dy;
           if (d2 < maxDistSq) {
-            var alpha = (1 - Math.sqrt(d2) / maxDist) * (isDarkTheme() ? 0.24 : 0.16);
+            var alpha = (1 - Math.sqrt(d2) / maxDist) * pal.lineMax;
             ctx.strokeStyle = "rgba(" + pal.line[0] + "," + pal.line[1] + "," + pal.line[2] + "," + alpha.toFixed(3) + ")";
             ctx.beginPath();
             ctx.moveTo(na.x, na.y);
@@ -158,8 +164,8 @@
           var mdx = na.x - mouse.x;
           var mdy = na.y - mouse.y;
           var md2 = mdx * mdx + mdy * mdy;
-          if (md2 < 22500) {
-            var ma = (1 - Math.sqrt(md2) / 150) * (isDarkTheme() ? 0.38 : 0.26);
+          if (md2 < 25600) {
+            var ma = (1 - Math.sqrt(md2) / 160) * pal.mouseMax;
             ctx.strokeStyle = "rgba(" + pal.mouseLine[0] + "," + pal.mouseLine[1] + "," + pal.mouseLine[2] + "," + ma.toFixed(3) + ")";
             ctx.beginPath();
             ctx.moveTo(na.x, na.y);

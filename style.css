@@ -28,7 +28,7 @@
 
   --bong-nho: 0 1px 2px rgba(80, 55, 30, 0.06), 0 4px 14px rgba(80, 55, 30, 0.05);
   --bong: 0 4px 16px rgba(80, 55, 30, 0.08), 0 1px 3px rgba(80, 55, 30, 0.05);
-  --bong-noi: 0 12px 28px rgba(80, 55, 30, 0.13), 0 2px 6px rgba(80, 55, 30, 0.06);
+  --bong-noi: 0 0 0 1px rgba(162, 71, 43, 0.24), 0 14px 30px rgba(130, 53, 30, 0.15), 0 3px 8px rgba(80, 55, 30, 0.08);
 
   --font-serif: Cambria, "Noto Serif", "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -1401,14 +1401,14 @@ body.trang-chu .dau {
 @keyframes btt-pulse {
   0% {
     transform: scale(1);
-    opacity: 0.55;
+    opacity: 0.82;
   }
   70% {
-    transform: scale(1.48);
+    transform: scale(1.56);
     opacity: 0;
   }
   100% {
-    transform: scale(1.48);
+    transform: scale(1.56);
     opacity: 0;
   }
 }
@@ -1445,7 +1445,7 @@ body.trang-chu .dau {
   position: absolute;
   inset: -2px;
   border-radius: 50%;
-  border: 1.5px solid var(--nhan);
+  border: 2px solid var(--nhan);
   pointer-events: none;
   opacity: 0;
 }
@@ -2428,12 +2428,12 @@ nav#main-nav a:hover {
   content: "";
   position: absolute;
   top: -1px;
-  left: 24%;
-  right: 24%;
-  height: 2px;
+  left: 20%;
+  right: 20%;
+  height: 2.5px;
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--nhan), transparent);
-  opacity: 0.72;
+  opacity: 0.88;
 }
 .metric-card:hover {
   transform: translateY(-3px);
@@ -2530,9 +2530,9 @@ nav#main-nav a:hover {
   .eco-lines path {
     fill: none;
     stroke: var(--nhan);
-    stroke-width: 1.6;
+    stroke-width: 1.9;
     stroke-dasharray: 5 5;
-    stroke-opacity: 0.45;
+    stroke-opacity: 0.65;
   }
 }
 
