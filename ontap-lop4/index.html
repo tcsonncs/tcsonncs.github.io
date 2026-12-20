@@ -67,8 +67,28 @@
   /* --- START SCREEN --- */
   .hero {
     text-align: center;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
+    position: relative;
   }
+  .sound-pill-top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #F1F5F9;
+    border: 1.5px solid var(--line-strong);
+    color: #334155;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sound-pill-top:hover { background: #E2E8F0; }
+  @media (max-width: 540px) {
+    .sound-pill-top { position: static; margin-bottom: 10px; display: inline-block; }
+  }
+
   .mascot {
     width: 78px;
     height: 78px;
@@ -173,6 +193,91 @@
     color: var(--muted);
     line-height: 1.45;
     margin: 4px 0 0;
+  }
+
+  /* --- MODE SELECTOR (Practice vs Timed Exam) --- */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 580px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+  .mode-choice {
+    text-align: left;
+    background: #FFFFFF;
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font: inherit;
+    color: var(--ink);
+    transition: all .15s;
+  }
+  .mode-choice:hover {
+    border-color: var(--accent-border);
+    background: #F8FAFC;
+  }
+  .mode-choice.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px var(--accent-border);
+  }
+  .mode-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .time-picker {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #FFFBEB;
+    border: 1.5px solid #FDE68A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .time-picker-label {
+    font-weight: 800;
+    font-size: 15px;
+    color: #92400E;
+  }
+  .time-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .time-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #FCD34D;
+    background: #FFFFFF;
+    color: #92400E;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .12s;
+  }
+  .time-pill.active {
+    background: #D97706;
+    border-color: #D97706;
+    color: #FFFFFF;
   }
 
   .form-row {
@@ -282,7 +387,7 @@
   }
   .topbar-info {
     font-weight: 800;
-    font-size: 16px;
+    font-size: 15.5px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -291,7 +396,7 @@
   .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     flex-wrap: wrap;
   }
   .topbar-btn {
@@ -299,14 +404,44 @@
     color: #FFFFFF;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 10px;
-    padding: 6px 12px;
+    padding: 6px 11px;
     font-family: 'Nunito', sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
     transition: background .15s;
   }
   .topbar-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  /* --- TIMER BADGE --- */
+  .timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0F172A;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-family: 'Baloo 2', monospace;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+  .timer-badge.timer-warn {
+    background: #FEF3C7;
+    color: #B45309;
+    border: 1.5px solid #F59E0B;
+  }
+  .timer-badge.timer-urgent {
+    background: #FEE2E2;
+    color: #DC2626;
+    border: 1.5px solid #EF4444;
+    animation: pulseTimer 1s infinite;
+  }
+  @keyframes pulseTimer {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
 
   .progress-wrap {
     height: 11px;
@@ -458,7 +593,7 @@
     color: #1E293B;
   }
 
-  /* --- MCQ OPTIONS (Eye-friendly soft badges) --- */
+  /* --- MCQ OPTIONS --- */
   .opt-list {
     display: flex;
     flex-direction: column;
@@ -510,6 +645,36 @@
   .opt-btn.selected .opt-badge {
     background: var(--accent);
     color: #FFFFFF;
+  }
+
+  /* --- INSTANT CHECK FEEDBACK (Practice Mode) --- */
+  .instant-row {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .instant-fb {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 15.5px;
+    animation: popIn .2s ease;
+  }
+  .instant-fb.ok {
+    background: var(--ok-bg);
+    border: 1.5px solid var(--ok-border);
+    color: #14532D;
+  }
+  .instant-fb.bad {
+    background: var(--bad-bg);
+    border: 1.5px solid var(--bad-border);
+    color: #7F1D1D;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   /* --- MATCHING --- */
@@ -726,6 +891,16 @@
   }
 
   /* --- RESULTS SCREEN --- */
+  .timeout-banner {
+    margin-bottom: 14px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: #FEF3C7;
+    border: 1.5px solid #F59E0B;
+    color: #92400E;
+    font-weight: 800;
+    text-align: center;
+  }
   .score-card {
     text-align: center;
     padding: 26px 20px;
@@ -757,10 +932,11 @@
     padding: 6px 14px;
     border-radius: 999px;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14.5px;
   }
   .stat-ok { background: var(--ok-bg); color: var(--ok); border: 1.5px solid var(--ok-border); }
   .stat-bad { background: var(--bad-bg); color: var(--bad); border: 1.5px solid var(--bad-border); }
+  .stat-time { background: #EFF6FF; color: #1D4ED8; border: 1.5px solid #BFDBFE; }
 
   .review-item {
     background: #FFFFFF;
@@ -919,6 +1095,30 @@
   }
   .kb-item b { color: #0F172A; }
 
+  /* --- CONFETTI CELEBRATION --- */
+  #confettiWrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1200;
+  }
+  .conf-piece {
+    position: absolute;
+    top: -16px;
+    width: 10px;
+    height: 14px;
+    border-radius: 3px;
+    opacity: 0.9;
+    animation: confFall linear forwards;
+  }
+  @keyframes confFall {
+    to {
+      transform: translateY(105vh) rotate(540deg);
+      opacity: 0;
+    }
+  }
+
   footer {
     text-align: center;
     margin-top: 26px;
@@ -928,11 +1128,13 @@
 </style>
 </head>
 <body>
+<div id="confettiWrap"></div>
 <div class="wrap">
 
   <!-- ==================== SCREEN 1: START ==================== -->
   <section id="s1" class="card">
     <div class="hero">
+      <button id="btnSoundStart" class="sound-pill-top" type="button">🔊 Âm thanh: Bật</button>
       <div class="mascot" aria-hidden="true">🦉</div>
       <h1>Ôn tập cuối Học kì I – Lớp 4</h1>
       <p>Trường Tiểu học Thành Vinh 1 · Năm học 2026 – 2027</p>
@@ -941,7 +1143,24 @@
     <div class="step-label">Bước 1 · Chọn môn con muốn ôn tập</div>
     <div id="subjGrid" class="subj-grid"></div>
 
-    <div class="step-label">Bước 2 · Nhập thông tin của con</div>
+    <div class="step-label">Bước 2 · Chọn chế độ làm bài</div>
+    <div class="mode-grid">
+      <button id="modePractice" type="button" class="mode-choice active">
+        <div class="mode-title">🌿 Tự ôn tập</div>
+        <div class="mode-sub">Không giới hạn giờ · Có nút <b>Kiểm tra ngay</b> từng câu & xem <b>Ôn nhanh</b> kiến thức.</div>
+      </button>
+      <button id="modeExam" type="button" class="mode-choice">
+        <div class="mode-title">⏱️ Thi thử tính giờ</div>
+        <div class="mode-sub">Đếm ngược thời gian như thi thật · Hết giờ tự nộp bài và chấm điểm thang 10.</div>
+      </button>
+    </div>
+
+    <div id="timePicker" class="time-picker hide">
+      <div class="time-picker-label">⏰ Thời gian làm bài thi thử:</div>
+      <div id="timePills" class="time-pills"></div>
+    </div>
+
+    <div class="step-label">Bước 3 · Nhập thông tin của con</div>
     <div class="form-row">
       <div class="field">
         <label for="inpName">Họ và tên</label>
@@ -965,7 +1184,9 @@
     <div class="topbar">
       <div class="topbar-info" id="topInfo"></div>
       <div class="topbar-actions">
-        <span id="topCount" style="font-weight:800;font-size:15px;"></span>
+        <span id="timerBadge" class="timer-badge hide">⏱️ 20:00</span>
+        <span id="topCount" style="font-weight:800;font-size:14.5px;"></span>
+        <button id="btnSoundQuiz" class="topbar-btn" type="button" title="Bật/tắt âm thanh">🔊</button>
         <button id="btnReviewNotes" class="topbar-btn" type="button">📖 Ôn nhanh</button>
         <button id="btnGoHome" class="topbar-btn" type="button">🏠 Đổi môn</button>
       </div>
@@ -1009,6 +1230,7 @@
 
   <!-- ==================== SCREEN 3: RESULTS ==================== -->
   <section id="s3" class="hide">
+    <div id="timeoutBanner" class="timeout-banner hide">⏰ Hết giờ làm bài! Hệ thống đã tự động nộp bài của con.</div>
     <div id="scoreCard" class="score-card"></div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -1044,16 +1266,121 @@
 <script>
 const DATA = [{"id":"khoahoc","ten":"Khoa học","phu_de":"Phiếu ôn tập cuối HK I · Lớp 4","icon":"🔬","mau":"#0F766E","mau_dam":"#115E59","mau_nhat":"#F0FDFA","mau_vien":"#99F6E4","mo_ta":"25 câu ôn tập toàn diện: Nước, Không khí, Ánh sáng, Nhiệt, Tiếng ồn & Dinh dưỡng","on_nhanh":[{"tieu_de":"Phần I. Kiến thức trọng tâm (9 ý chính)","muc":[["1. Tính chất của nước","Không màu, không mùi, không vị, không có hình dạng nhất định; chảy từ cao xuống thấp, chảy lan ra mọi phía; thấm qua một số vật và hòa tan một số chất."],["2. Ô nhiễm nguồn nước","Xả rác, phân, nước thải sinh hoạt hoặc công nghiệp chưa xử lý xuống ao, hồ, sông, mương; dùng quá nhiều phân hóa học, thuốc trừ sâu bị rửa trôi; rò rỉ xăng dầu."],["3. Thành phần không khí","Thành phần chính gồm khí ni-tơ, khí ô-xi, khí các-bô-níc, hơi nước; ngoài ra có thể lẫn bụi, khói, vi khuẩn."],["4. Ô nhiễm không khí","Khói bụi từ xe cộ, nhà máy, công trường; đốt rác nhựa, rơm rạ bừa bãi; cháy rừng; mùi hôi từ rác thải, cống rãnh."],["5. Vật phát sáng & được chiếu sáng","Vật phát sáng tự phát ra ánh sáng (Mặt Trời, ngọn nến đang cháy, bóng đèn đang bật, đom đóm). Vật được chiếu sáng không tự phát sáng, chỉ nhìn thấy khi có ánh sáng chiếu vào (Mặt Trăng, quyển sách, bàn ghế, tấm gương)."],["6. Yếu tố duy trì sự sống","Thực vật cần ánh sáng, không khí, nước, chất khoáng và nhiệt độ thích hợp. Động vật cần thức ăn, nước uống, không khí và nhiệt độ thích hợp."],["7. Vai trò của ánh sáng","Giúp cây xanh quang hợp tạo chất dinh dưỡng và lớn lên; gián tiếp tạo thức ăn, nơi ở cho động vật; giúp người và động vật nhìn rõ, định hướng, giữ nhịp sinh học và tổng hợp vitamin D."],["8. Dinh dưỡng của thực vật","Thực vật tự tổng hợp chất dinh dưỡng nhờ quang hợp (cần ánh sáng, nước, khí các-bô-níc) và hút nước, chất khoáng từ đất qua rễ."],["9. Dinh dưỡng của động vật","Động vật không tự quang hợp được nên phải lấy chất dinh dưỡng từ thức ăn; tùy loài mà ăn thực vật, ăn động vật hoặc ăn tạp."]]},{"tieu_de":"Phần II. Ghi nhớ trả lời tự luận (4 chủ đề)","muc":[["1. Tiếng ồn","Tác hại: khó chịu, mất tập trung, rối loạn giấc ngủ, đau đầu, mệt mỏi, suy giảm thính lực. Biện pháp: nói vừa đủ nghe, giảm âm lượng ti vi/loa, hạn chế bấm còi xe, nhắc nhẹ bàn ghế, đóng cửa, dùng vật liệu cách âm, trồng nhiều cây xanh."],["2. Dẫn nhiệt tốt – kém","Kim loại, đá, gạch dẫn nhiệt tốt nên truyền nhiệt nhanh (chạm vào thấy lạnh buốt trời rét hoặc nóng rát trời nắng). Gỗ, vải, xốp, không khí dẫn nhiệt kém nên giữ nhiệt hoặc cản nóng tốt hơn (lông chim, lông thú, hang đất)."],["3. Ứng dụng & bảo vệ nước","Tính hòa tan: hòa tan muối, đường, phân bón. Chảy từ cao xuống thấp: đặt bồn nước trên cao, dẫn nước mương vào ruộng. Tính thấm: dùng vải, bông thấm nước. Tiết kiệm: khóa vòi khi đánh răng/xát xà phòng, hứng nước rửa rau tưới cây, không vứt rác xuống ao, mương."],["4. Bảo vệ không khí trong lành","Con người và động vật cần khí ô-xi sạch để thở; hít khói bụi dễ ho, cay mắt, mắc bệnh hô hấp; bụi bám lá cản trở cây phát triển. Việc làm: trồng cây xanh, bỏ rác đúng nơi, không đốt rác nhựa, đi bộ/xe đạp khi đi gần, giữ nhà thoáng sạch."]]}],"cau_hoi":[{"id":"kh1","nhom":"Tính chất của nước","loai":"mcq","de":"Tính chất nào sau đây KHÔNG đúng về nước sạch?","lua_chon":["Không màu, không mùi, không vị","Có hình dạng nhất định như khối lập phương","Chảy từ cao xuống thấp, chảy lan ra mọi phía","Thấm qua một số vật và hòa tan một số chất"],"dap_an":1,"giai_thich":"Nước không có hình dạng nhất định mà có hình dạng của vật chứa nó."},{"id":"kh2","nhom":"Tính chất của nước","loai":"mcq","de":"Việc đặt bồn chứa nước trên mái nhà cao là ứng dụng tính chất nào của nước?","lua_chon":["Nước hòa tan một số chất","Nước thấm qua một số vật","Nước chảy từ cao xuống thấp","Nước không màu, không mùi, không vị"],"dap_an":2,"giai_thich":"Đặt bồn nước trên cao giúp nước tự chảy từ cao xuống thấp đến các vòi nước trong nhà."},{"id":"kh3","nhom":"Tính chất của nước","loai":"mcq","de":"Nhóm chất nào sau đây đều hòa tan được trong nước?","lua_chon":["Muối, đường","Cát, sỏi","Dầu ăn, cát","Đá cuội, sắt"],"dap_an":0,"giai_thich":"Muối và đường tan trong nước (ứng dụng tính hòa tan của nước khi nấu ăn)."},{"id":"kh4","nhom":"Ô nhiễm nguồn nước","loai":"mcq","de":"Nguyên nhân nào sau đây gây ô nhiễm nguồn nước?","lua_chon":["Hứng nước rửa rau để tưới cây","Khóa vòi nước khi đang đánh răng","Xả rác, nước thải chưa xử lý xuống ao, hồ, sông, mương","Trồng nhiều cây xanh quanh bờ hồ"],"dap_an":2,"giai_thich":"Xả rác, phân, nước thải sinh hoạt hoặc công nghiệp chưa xử lý xuống ao, hồ, sông, mương là nguyên nhân chính gây ô nhiễm nguồn nước."},{"id":"kh5","nhom":"Ô nhiễm nguồn nước","loai":"mcq","de":"Trong sản xuất nông nghiệp, việc làm nào dễ gây ô nhiễm nguồn nước?","lua_chon":["Dẫn nước mương vào ruộng tưới lúa","Dùng quá nhiều phân hóa học, thuốc trừ sâu bị rửa trôi xuống sông, mương","Nuôi cá trong ao sạch","Xây bờ kênh mương chắc chắn"],"dap_an":1,"giai_thich":"Dùng quá nhiều phân hóa học, thuốc trừ sâu sẽ bị nước mưa rửa trôi xuống ao, hồ, sông, mương gây ô nhiễm."},{"id":"kh6","nhom":"Thành phần không khí","loai":"mcq","de":"Thành phần chính của không khí gồm những gì?","lua_chon":["Chỉ có khí ô-xi và bụi","Khí ni-tơ, khí ô-xi, khí các-bô-níc và hơi nước","Chỉ có hơi nước và khói","Chỉ có khí các-bô-níc và vi khuẩn"],"dap_an":1,"giai_thich":"Thành phần chính của không khí gồm khí ni-tơ, khí ô-xi, khí các-bô-níc, hơi nước; ngoài ra có thể lẫn bụi, khói, vi khuẩn."},{"id":"kh7","nhom":"Thành phần không khí","loai":"mcq","de":"Con người và động vật cần khí nào trong không khí để thở và duy trì sự sống?","lua_chon":["Khí ô-xi","Khói bụi","Khí các-bô-níc","Mùi rác thải"],"dap_an":0,"giai_thich":"Con người và động vật cần khí ô-xi sạch để thở; cây xanh dùng khí các-bô-níc khi quang hợp."},{"id":"kh8","nhom":"Ô nhiễm không khí","loai":"mcq","de":"Hoạt động nào sau đây gây ô nhiễm không khí?","lua_chon":["Đi bộ hoặc đi xe đạp khi đi gần","Đốt rác nhựa, rơm rạ bừa bãi ngoài đồng","Trồng và chăm sóc nhiều cây xanh","Giữ lớp học, nhà ở thông thoáng, sạch bụi"],"dap_an":1,"giai_thich":"Đốt rác nhựa, rơm rạ bừa bãi sinh ra nhiều khói bụi và khí độc gây ô nhiễm không khí."},{"id":"kh9","nhom":"Ô nhiễm không khí","loai":"mcq","de":"Vì sao không khí bị ô nhiễm có hại cho cả con người lẫn cây xanh?","lua_chon":["Giúp cây xanh lớn nhanh hơn","Người hít khói bụi dễ ho, cay mắt, mắc bệnh hô hấp; bụi bám lá cản trở cây phát triển","Làm nước bốc hơi nhanh hơn","Giúp con người dễ ngủ hơn"],"dap_an":1,"giai_thich":"Hít phải khói bụi khiến người dễ bị ho, cay mắt, bệnh đường hô hấp; còn bụi bám lên lá làm cản trở cây xanh quang hợp và phát triển."},{"id":"kh10","nhom":"Ánh sáng","loai":"mcq","de":"Nhóm vật nào sau đây đều là VẬT TỰ PHÁT SÁNG?","lua_chon":["Mặt Trăng, quyển sách, tấm gương","Mặt Trời, ngọn nến đang cháy, bóng đèn đang bật, đom đóm","Bàn ghế, Mặt Trăng, ngọn nến đang cháy","Mặt Trời, quyển sách, bàn ghế"],"dap_an":1,"giai_thich":"Mặt Trời, ngọn nến đang cháy, bóng đèn đang bật, đom đóm tự phát ra ánh sáng. Mặt Trăng chỉ phản chiếu ánh sáng Mặt Trời."},{"id":"kh11","nhom":"Ánh sáng","loai":"match","de":"Phân loại các vật sau vào đúng nhóm (Vật phát sáng hay Vật được chiếu sáng):","cac_muc":[{"trai":"Mặt Trời","dap_an":"Vật phát sáng"},{"trai":"Mặt Trăng","dap_an":"Vật được chiếu sáng"},{"trai":"Con đom đóm","dap_an":"Vật phát sáng"},{"trai":"Quyển sách trên bàn","dap_an":"Vật được chiếu sáng"},{"trai":"Tấm gương","dap_an":"Vật được chiếu sáng"}],"lua_chon_phai":["Vật phát sáng","Vật được chiếu sáng"],"giai_thich":"Mặt Trời và đom đóm tự phát sáng. Mặt Trăng, quyển sách và tấm gương không tự phát sáng mà chỉ nhìn thấy khi có ánh sáng chiếu vào."},{"id":"kh12","nhom":"Yếu tố duy trì sự sống","loai":"mcq","de":"Thực vật cần những yếu tố nào để duy trì sự sống?","lua_chon":["Ánh sáng, không khí, nước, chất khoáng và nhiệt độ thích hợp","Chỉ cần nước và cát","Thức ăn chế biến sẵn và tiếng ồn","Chỉ cần ánh sáng, không cần không khí"],"dap_an":0,"giai_thich":"Thực vật cần ánh sáng, không khí, nước, chất khoáng và nhiệt độ thích hợp để sống và phát triển."},{"id":"kh13","nhom":"Yếu tố duy trì sự sống","loai":"mcq","de":"Động vật cần những yếu tố nào để duy trì sự sống?","lua_chon":["Chỉ cần ánh sáng để tự quang hợp","Thức ăn, nước uống, không khí và nhiệt độ thích hợp","Chỉ cần đất và chất khoáng","Chỉ cần nước uống, không cần không khí"],"dap_an":1,"giai_thich":"Động vật cần thức ăn, nước uống, không khí và nhiệt độ thích hợp để sống."},{"id":"kh14","nhom":"Vai trò của ánh sáng","loai":"mcq","de":"Ánh sáng có vai trò nào sau đây đối với con người?","lua_chon":["Giúp con người tự quang hợp như cây xanh","Giúp nhìn rõ, định hướng, giữ nhịp sinh học và tổng hợp vitamin D","Chỉ dùng để làm khô quần áo","Làm tăng tiếng ồn xung quanh"],"dap_an":1,"giai_thich":"Ánh sáng giúp người và động vật nhìn rõ, định hướng, giữ nhịp sinh học và giúp cơ thể tổng hợp vitamin D."},{"id":"kh15","nhom":"Vai trò của ánh sáng","loai":"mcq","de":"Ánh sáng giúp cây xanh thực hiện quá trình nào để tạo chất dinh dưỡng và lớn lên?","lua_chon":["Quang hợp","Dẫn nhiệt","Hòa tan","Cách âm"],"dap_an":0,"giai_thich":"Cây xanh nhờ có ánh sáng mới quang hợp tạo ra chất dinh dưỡng để lớn lên, đồng thời gián tiếp tạo thức ăn, nơi ở cho động vật."},{"id":"kh16","nhom":"Dinh dưỡng của thực vật","loai":"mcq","de":"Khi quang hợp để tự tổng hợp chất dinh dưỡng, thực vật cần những gì?","lua_chon":["Ánh sáng, nước và khí các-bô-níc","Thức ăn của động vật và bóng tối","Khói bụi và tiếng ồn","Đường và muối ăn"],"dap_an":0,"giai_thich":"Thực vật tự tổng hợp chất dinh dưỡng nhờ quang hợp (cần ánh sáng, nước, khí các-bô-níc) và hút nước, chất khoáng từ đất qua rễ."},{"id":"kh17","nhom":"Dinh dưỡng của động vật","loai":"mcq","de":"Vì sao động vật phải lấy chất dinh dưỡng từ thức ăn?","lua_chon":["Vì động vật không cần nước uống","Vì động vật không tự quang hợp được","Vì động vật không hít thở không khí","Vì động vật sống ở dưới đất"],"dap_an":1,"giai_thich":"Động vật không tự quang hợp được như thực vật nên phải lấy chất dinh dưỡng từ thức ăn (ăn thực vật, ăn động vật hoặc ăn tạp)."},{"id":"kh18","nhom":"Tiếng ồn","loai":"mcq","de":"Tiếng ồn lớn kéo dài gây ra tác hại nào sau đây?","lua_chon":["Giúp học tập tập trung hơn","Khó chịu, mất tập trung, rối loạn giấc ngủ, đau đầu, mệt mỏi, suy giảm thính lực","Giúp tổng hợp vitamin D tốt hơn","Giúp bảo vệ bầu không khí trong lành"],"dap_an":1,"giai_thich":"Tiếng ồn gây khó chịu, mất tập trung, rối loạn giấc ngủ; kéo dài gây đau đầu, mệt mỏi và suy giảm thính lực."},{"id":"kh19","nhom":"Tiếng ồn","loai":"mcq","de":"Biện pháp nào sau đây giúp chống ô nhiễm tiếng ồn trong lớp học và khu dân cư?","lua_chon":["Mở ti vi, loa thật to cả ngày","Kéo lê bàn ghế thật mạnh","Nói vừa đủ nghe, hạn chế bấm còi xe, nhắc nhẹ bàn ghế, đóng cửa và trồng nhiều cây xanh","Bấm còi xe liên tục khi tắc đường"],"dap_an":2,"giai_thich":"Nói vừa đủ nghe, giảm âm lượng ti vi/loa, hạn chế bấm còi xe, nhắc nhẹ bàn ghế, dùng vật liệu cách âm và trồng nhiều cây xanh giúp giảm tiếng ồn hiệu quả."},{"id":"kh20","nhom":"Vật dẫn nhiệt","loai":"match","de":"Ghép mỗi vật liệu sau với khả năng dẫn nhiệt đúng của nó:","cac_muc":[{"trai":"Kim loại (sắt, nhôm, đồng)","dap_an":"Dẫn nhiệt tốt"},{"trai":"Gỗ, vải, xốp","dap_an":"Dẫn nhiệt kém"},{"trai":"Đá, gạch","dap_an":"Dẫn nhiệt tốt"},{"trai":"Không khí","dap_an":"Dẫn nhiệt kém"}],"lua_chon_phai":["Dẫn nhiệt tốt","Dẫn nhiệt kém"],"giai_thich":"Kim loại, đá, gạch dẫn nhiệt tốt nên truyền nhiệt nhanh. Gỗ, vải, xốp và không khí dẫn nhiệt kém nên giữ nhiệt hoặc cản nóng tốt hơn."},{"id":"kh21","nhom":"Vật dẫn nhiệt","loai":"mcq","de":"Vì sao vào mùa đông, chạm tay vào thanh sắt ta thấy lạnh buốt hơn so với chạm vào thanh gỗ?","lua_chon":["Vì sắt là vật dẫn nhiệt tốt, truyền nhiệt từ tay đi rất nhanh","Vì gỗ dẫn nhiệt tốt hơn sắt","Vì sắt tự phát ra ánh sáng","Vì gỗ thấm nước tốt hơn sắt"],"dap_an":0,"giai_thich":"Kim loại (sắt) dẫn nhiệt tốt nên lấy nhiệt từ tay rất nhanh, khiến ta cảm thấy lạnh buốt. Gỗ dẫn nhiệt kém hơn nên không thấy buốt bằng."},{"id":"kh22","nhom":"Vật dẫn nhiệt","loai":"mcq","de":"Vì sao vào mùa rét, nhiều loài chim xù lông lên để giữ ấm cơ thể?","lua_chon":["Để trông to lớn hơn","Vì lớp không khí giữ giữa các sợi lông dẫn nhiệt kém, giúp giữ ấm cho cơ thể","Vì lông chim là vật dẫn nhiệt tốt","Để dễ bay nhanh hơn"],"dap_an":1,"giai_thich":"Lớp không khí trong lông chim, lông thú hay trong hang đất dẫn nhiệt kém nên giúp sinh vật giữ ấm vào mùa rét hoặc tránh nóng vào mùa hè."},{"id":"kh23","nhom":"Ứng dụng & bảo vệ nước","loai":"mcq","de":"Việc làm nào sau đây thể hiện sử dụng nước tiết kiệm và bảo vệ nguồn nước hợp lý?","lua_chon":["Để vòi nước chảy liên tục khi đánh răng","Đổ rác và nước thải bẩn ra ao, mương cho tiện","Khóa vòi khi đánh răng hoặc xát xà phòng; hứng nước rửa rau sạch để tưới cây","Dùng thật nhiều thuốc trừ sâu trên ruộng"],"dap_an":2,"giai_thich":"Khóa vòi khi đánh răng/xát xà phòng, tận dụng nước rửa rau tưới cây và không vứt rác xuống ao, mương là cách sử dụng và bảo vệ nước hợp lý."},{"id":"kh24","nhom":"Bảo vệ không khí","loai":"mcq","de":"Việc làm nào sau đây góp phần bảo vệ bầu không khí trong lành?","lua_chon":["Đốt túi ni-lông và rác nhựa ở sân nhà","Trồng và chăm sóc cây xanh, bỏ rác đúng nơi quy định, đi bộ hoặc đi xe đạp khi đi gần","Đóng kín tất cả cửa và đốt rơm rạ gần nhà","Vứt rác bừa bãi ra cống rãnh"],"dap_an":1,"giai_thich":"Trồng cây xanh, bỏ rác đúng nơi quy định, không đốt rác nhựa, đi bộ/xe đạp khi đi gần và giữ nhà ở thông thoáng giúp bảo vệ không khí trong lành."},{"id":"kh25","nhom":"Tổng hợp Đúng / Sai","loai":"tf","de":"Đọc từng phát biểu sau và chọn Đúng (Đ) hoặc Sai (S):","cac_y":[{"noi_dung":"Mặt Trăng là vật tự phát sáng vào ban đêm.","dap_an":false},{"noi_dung":"Dùng bông hoặc vải để lau khô nước trên bàn là ứng dụng tính thấm của nước.","dap_an":true},{"noi_dung":"Lớp không khí trong lông thú dẫn nhiệt kém nên giúp thú giữ ấm tốt hơn.","dap_an":true},{"noi_dung":"Nước dùng để tưới cây, nuôi cá, làm thủy điện là vai trò của nước trong sản xuất.","dap_an":true}],"giai_thich":"Ý 1 Sai vì Mặt Trăng là vật được chiếu sáng (không tự phát sáng). Các ý 2, 3, 4 đều Đúng theo kiến thức ôn tập."}]},{"id":"congnghe","ten":"Công nghệ","phu_de":"Phiếu ôn tập cuối HK I · Lớp 4","icon":"🌱","mau":"#15803D","mau_dam":"#166534","mau_nhat":"#F0FDF4","mau_vien":"#BBF7D0","mo_ta":"25 câu ôn tập trọn bộ: Hoa & cây cảnh, chọn chậu, giá thể, gieo hạt, trồng và chăm sóc cây","on_nhanh":[{"tieu_de":"Phần 1. Hoa và cây cảnh trong đời sống (Câu 1 – 3)","muc":[["1. Vai trò","Gắn thiên nhiên với không gian sống hằng ngày, giúp nhà ở, lớp học, sân vườn sinh động và dễ chịu hơn."],["2. Lợi ích","Trang trí không gian đẹp hơn; giúp tinh thần thư giãn, vui tươi; góp phần giảm bụi, tạo cảm giác thoáng mát; dùng làm quà tặng dịp lễ, Tết."],["3. Phổ biến & chỗ đặt","Hoa: hoa hồng, hoa cúc, hoa mười giờ, dạ yến thảo, hoa giấy. Cây cảnh: trầu bà, lưỡi hổ, thiết mộc lan, xương rồng, kim tiền. Góc ít nắng → cây chịu bóng nhẹ (trầu bà, lưỡi hổ); chỗ nhiều nắng → cây ưa sáng (hoa mười giờ, hoa giấy)."]]},{"tieu_de":"Phần 2. Trồng hoa và cây cảnh trong chậu (Câu 4 – 10)","muc":[["4. Các loại chậu","Chậu nhựa: nhẹ, khó vỡ, dễ treo nhưng dễ bạc màu khi nắng gắt. Chậu gốm/sứ: đẹp, đứng vững nhưng nặng và dễ vỡ. Chậu xi măng: bền, hợp cây lớn nhưng rất nặng. Đáy chậu cần có lỗ thoát nước để tránh úng rễ."],["5. Giá thể","Đất thịt tơi xốp, xơ dừa đã xử lý, trấu hun, mùn hữu cơ (có thể phối trộn). Yêu cầu: tơi xốp, giữ ẩm vừa phải, thoát nước tốt, không lẫn rác cứng."],["6. Gieo hạt & trồng cây con","Gieo hạt: chuẩn bị chậu có lỗ thoát nước → cho giá thể dưới miệng chậu một khoảng → gieo hạt đều → phủ lớp giá thể mỏng → tưới ẩm nhẹ và đặt chỗ hợp lý. Trồng cây con: lót giá thể đáy → đặt cây thẳng giữa chậu → thêm giá thể ngang cổ rễ, ấn nhẹ → tưới ẩm nhẹ, tránh nắng gắt ngày đầu."],["7. Chăm sóc cây","Tưới nước vừa đủ ẩm; điều chỉnh ánh sáng phù hợp; nhổ cỏ dại, bắt sâu; tỉa lá vàng úa; lau bụi lá cây trong nhà bằng khăn ẩm mềm; tỉa thưa hoặc tách chậu khi cây con mọc quá dày."],["8. Dụng cụ đơn giản","Xẻng nhỏ: xúc, trộn giá thể gọn. Bình vòi sen lỗ nhỏ / bình phun sương: tưới nhẹ không trôi hạt. Găng tay: giữ sạch và tránh trầy xước. Kéo nhỏ: tỉa lá úa."],["9. Yêu cầu gieo hạt","Chọn chậu thoát nước tốt; không nén chặt giá thể; gieo đều, không vùi hạt quá sâu; tưới nhẹ giữ ẩm; đặt đúng chỗ và dọn sạch dụng cụ."],["10. Yêu cầu trồng & chăm sóc","Giữ bầu rễ không dập; đặt cây thẳng; lấp giá thể ngang cổ rễ (không vùi sâu thân non); tưới vừa ẩm; theo dõi ánh sáng, sâu bệnh và thu dọn gọn sau khi làm."]]}],"cau_hoi":[{"id":"cn1","nhom":"Vai trò & lợi ích","loai":"mcq","de":"Hoa và cây cảnh có vai trò gì trong đời sống hằng ngày?","lua_chon":["Gắn thiên nhiên với không gian sống, giúp nhà ở, lớp học, sân vườn sinh động và dễ chịu hơn","Chỉ dùng để chắn gió bão ngoài biển","Làm tăng bụi trong lớp học","Thay thế hoàn toàn ánh sáng đèn điện"],"dap_an":0,"giai_thich":"Hoa và cây cảnh giúp gắn thiên nhiên với không gian sống hằng ngày, làm nhà ở, lớp học, sân vườn sinh động và dễ chịu hơn."},{"id":"cn2","nhom":"Vai trò & lợi ích","loai":"mcq","de":"Ý nào sau đây KHÔNG phải là lợi ích của hoa và cây cảnh?","lua_chon":["Trang trí không gian đẹp hơn, giúp tinh thần thư giãn, vui tươi","Góp phần giảm bụi, tạo cảm giác thoáng mát","Dùng làm quà tặng dịp lễ, Tết","Làm tăng tiếng ồn và gây ô nhiễm không khí"],"dap_an":3,"giai_thich":"Hoa và cây cảnh giúp làm đẹp, thư giãn tinh thần, giảm bụi, thoáng mát và làm quà tặng — không gây tiếng ồn hay ô nhiễm."},{"id":"cn3","nhom":"Tên hoa, cây cảnh & chỗ đặt","loai":"mcq","de":"Nhóm nào sau đây gồm các loài HOA phổ biến thường trồng làm cảnh?","lua_chon":["Hoa hồng, hoa cúc, hoa mười giờ, dạ yến thảo, hoa giấy","Trầu bà, lưỡi hổ, thiết mộc lan, kim tiền","Cây lúa, cây ngô, cây khoai","Cây thông, cây bạch đàn, cây keo"],"dap_an":0,"giai_thich":"Hoa hồng, hoa cúc, hoa mười giờ, dạ yến thảo, hoa giấy là các loài hoa phổ biến; còn trầu bà, lưỡi hổ, thiết mộc lan, xương rồng, kim tiền là nhóm cây cảnh."},{"id":"cn4","nhom":"Tên hoa, cây cảnh & chỗ đặt","loai":"mcq","de":"Ở góc phòng ít nắng, em nên đặt loại cây cảnh nào sau đây?","lua_chon":["Hoa mười giờ","Hoa giấy","Cây trầu bà hoặc cây lưỡi hổ","Cây lúa nước"],"dap_an":2,"giai_thich":"Góc ít nắng nên chọn cây chịu bóng nhẹ như trầu bà, lưỡi hổ. Hoa mười giờ và hoa giấy là cây ưa sáng, cần chỗ nhiều nắng."},{"id":"cn5","nhom":"Tên hoa, cây cảnh & chỗ đặt","loai":"match","de":"Ghép mỗi loài cây với vị trí đặt phù hợp nhất:","cac_muc":[{"trai":"Cây trầu bà","dap_an":"Góc ít nắng (chịu bóng nhẹ)"},{"trai":"Hoa mười giờ","dap_an":"Chỗ nhiều nắng (ưa sáng)"},{"trai":"Cây lưỡi hổ","dap_an":"Góc ít nắng (chịu bóng nhẹ)"},{"trai":"Hoa giấy","dap_an":"Chỗ nhiều nắng (ưa sáng)"}],"lua_chon_phai":["Góc ít nắng (chịu bóng nhẹ)","Chỗ nhiều nắng (ưa sáng)"],"giai_thich":"Trầu bà, lưỡi hổ chịu bóng nhẹ nên đặt góc ít nắng; hoa mười giờ, hoa giấy ưa sáng nên đặt chỗ nhiều nắng."},{"id":"cn6","nhom":"Các loại chậu trồng cây","loai":"mcq","de":"Ưu điểm nổi bật của chậu nhựa khi trồng hoa, cây cảnh là gì?","lua_chon":["Rất nặng và rất dễ vỡ","Nhẹ, khó vỡ, dễ treo (nhưng dễ bạc màu khi nắng gắt)","Chỉ hợp với cây cổ thụ rất lớn","Không bao giờ bị bạc màu dưới nắng gắt"],"dap_an":1,"giai_thich":"Chậu nhựa nhẹ, khó vỡ, dễ treo nhưng có nhược điểm là dễ bạc màu khi để ngoài nắng gắt lâu ngày."},{"id":"cn7","nhom":"Các loại chậu trồng cây","loai":"match","de":"Ghép mỗi loại chậu với đặc điểm đúng của nó:","cac_muc":[{"trai":"Chậu nhựa","dap_an":"Nhẹ, khó vỡ, dễ treo nhưng dễ bạc màu khi nắng gắt"},{"trai":"Chậu gốm, sứ","dap_an":"Đẹp, đứng vững nhưng nặng và dễ vỡ"},{"trai":"Chậu xi măng","dap_an":"Bền, hợp cây lớn nhưng rất nặng"}],"lua_chon_phai":["Nhẹ, khó vỡ, dễ treo nhưng dễ bạc màu khi nắng gắt","Đẹp, đứng vững nhưng nặng và dễ vỡ","Bền, hợp cây lớn nhưng rất nặng"],"giai_thich":"Mỗi loại chậu có ưu và nhược điểm riêng để chọn cho phù hợp với từng loại cây và vị trí đặt."},{"id":"cn8","nhom":"Các loại chậu trồng cây","loai":"mcq","de":"Vì sao đáy chậu trồng hoa, cây cảnh cần có lỗ thoát nước?","lua_chon":["Để chậu nhẹ hơn khi bê","Để thoát nước thừa, tránh làm úng rễ cây","Để cỏ dại mọc từ dưới lên","Để giá thể chảy hết ra ngoài"],"dap_an":1,"giai_thich":"Lỗ thoát nước ở đáy chậu giúp nước thừa chảy ra ngoài, tránh ngập úng làm thối rễ cây."},{"id":"cn9","nhom":"Giá thể trồng trong chậu","loai":"mcq","de":"Nhóm nào sau đây đều là các loại giá thể thường dùng để trồng hoa, cây cảnh trong chậu?","lua_chon":["Đất thịt tơi xốp, xơ dừa đã xử lý, trấu hun, mùn hữu cơ","Đá tảng, mảnh thủy tinh, túi ni-lông","Sắt vụn, cát biển mặn, gỗ mục có rác nhựa","Xi măng khô và gạch vỡ lớn"],"dap_an":0,"giai_thich":"Đất thịt tơi xốp, xơ dừa đã xử lý, trấu hun, mùn hữu cơ là các giá thể tốt (có thể phối trộn với nhau)."},{"id":"cn10","nhom":"Giá thể trồng trong chậu","loai":"mcq","de":"Giá thể trồng cây trong chậu cần đạt yêu cầu nào sau đây?","lua_chon":["Nén thật chặt và giữ ngập nước","Tơi xốp, giữ ẩm vừa phải, thoát nước tốt và không lẫn rác cứng","Lẫn nhiều sỏi to và mảnh nhựa","Khô cứng, không thấm nước"],"dap_an":1,"giai_thich":"Giá thể tốt phải tơi xốp, giữ ẩm vừa phải, thoát nước tốt và sạch, không lẫn rác cứng."},{"id":"cn11","nhom":"Giá thể trồng trong chậu","loai":"mcq","de":"Khi cho giá thể vào chậu để gieo hạt, ta nên cho mức giá thể như thế nào?","lua_chon":["Đổ đầy tràn qua miệng chậu","Cho giá thể dưới miệng chậu một khoảng, không nén chặt","Nén thật chặt xuống đáy chậu như bê tông","Chỉ rải một lớp mỏng 1 cm rồi gieo hạt"],"dap_an":1,"giai_thich":"Cho giá thể cách miệng chậu một khoảng để khi tưới nước không bị tràn ra ngoài và không nén chặt giá thể."},{"id":"cn12","nhom":"Các bước gieo hạt","loai":"order","de":"Sắp xếp đúng thứ tự 5 bước GIEO HẠT trong chậu (bấm chọn lần lượt từ bước 1 đến bước 5):","cac_buoc":["Chuẩn bị chậu có lỗ thoát nước","Cho giá thể dưới miệng chậu một khoảng","Gieo hạt đều lên mặt giá thể","Phủ lớp giá thể mỏng lên hạt","Tưới ẩm nhẹ và đặt chỗ hợp lý"],"giai_thich":"Thứ tự đúng: Chuẩn bị chậu có lỗ thoát nước → Cho giá thể dưới miệng chậu một khoảng → Gieo hạt đều → Phủ lớp giá thể mỏng → Tưới ẩm nhẹ và đặt chỗ hợp lý."},{"id":"cn13","nhom":"Các bước gieo hạt","loai":"mcq","de":"Sau khi gieo hạt đều lên mặt giá thể, ta cần làm gì tiếp theo?","lua_chon":["Vùi hạt thật sâu xuống tận đáy chậu","Phủ một lớp giá thể mỏng lên trên rồi tưới ẩm nhẹ","Đổ một xô nước mạnh lên hạt","Lấy tay ấn thật chặt mặt giá thể"],"dap_an":1,"giai_thich":"Chỉ phủ lớp giá thể mỏng, không vùi hạt quá sâu để hạt dễ nảy mầm, sau đó tưới ẩm nhẹ."},{"id":"cn14","nhom":"Các bước gieo hạt","loai":"mcq","de":"Vì sao khi tưới nước cho chậu mới gieo hạt nên dùng bình vòi sen lỗ nhỏ hoặc bình phun sương?","lua_chon":["Để tưới nhẹ nhàng, giữ ẩm đều mà không làm trôi hạt","Để nước chảy thật mạnh làm xới tung đất","Để không cần kiểm tra độ ẩm","Để làm ngập úng hạt giống"],"dap_an":0,"giai_thich":"Bình vòi sen lỗ nhỏ hoặc bình phun sương tạo tia nước mịn, tưới nhẹ không làm trôi hay dồn hạt về một góc."},{"id":"cn15","nhom":"Các bước trồng cây con","loai":"order","de":"Sắp xếp đúng thứ tự 4 bước TRỒNG CÂY CON trong chậu (bấm chọn lần lượt từ bước 1 đến bước 4):","cac_buoc":["Lót một lớp giá thể ở đáy chậu","Đặt cây con thẳng đứng vào giữa chậu","Thêm giá thể ngang cổ rễ và ấn nhẹ","Tưới ẩm nhẹ và tránh nắng gắt những ngày đầu"],"giai_thich":"Thứ tự đúng: Lót giá thể đáy → Đặt cây thẳng giữa chậu → Thêm giá thể ngang cổ rễ, ấn nhẹ → Tưới ẩm nhẹ, tránh nắng gắt ngày đầu."},{"id":"cn16","nhom":"Các bước trồng cây con","loai":"mcq","de":"Khi thêm giá thể quanh gốc cây con trong chậu, độ cao giá thể hợp lý là:","lua_chon":["Lấp giá thể ngang cổ rễ, không vùi sâu thân non","Vùi ngập hết cả thân và lá non của cây","Để hở toàn bộ bầu rễ lên trên mặt đất","Chỉ đổ nước mà không cần thêm giá thể"],"dap_an":0,"giai_thich":"Cần lấp giá thể ngang cổ rễ và ấn nhẹ để giữ cây đứng thẳng, không vùi sâu phần thân non dễ làm thối thân."},{"id":"cn17","nhom":"Các bước trồng cây con","loai":"mcq","de":"Những ngày đầu sau khi vừa trồng cây con vào chậu, ta nên đặt chậu cây ở đâu?","lua_chon":["Nơi nắng gắt nhất giữa trưa","Nơi mát mẻ, tránh nắng gắt để cây hồi phục","Trong tủ kín không có không khí","Ngâm chìm cả chậu trong thau nước"],"dap_an":1,"giai_thich":"Cây con mới trồng rễ còn yếu nên cần tưới ẩm nhẹ và tránh nắng gắt trong những ngày đầu."},{"id":"cn18","nhom":"Chăm sóc cây","loai":"mcq","de":"Với cây cảnh trồng trong nhà có bụi bám trên lá, em nên làm sạch lá bằng cách nào?","lua_chon":["Dùng bàn chải sắt chà mạnh lên lá","Lau bụi trên lá bằng khăn ẩm mềm","Cắt bỏ toàn bộ lá xanh của cây","Rửa lá bằng nước xà phòng đặc"],"dap_an":1,"giai_thich":"Dùng khăn ẩm mềm lau nhẹ bụi bám trên lá giúp cây sạch đẹp và quang hợp tốt hơn mà không làm rách lá."},{"id":"cn19","nhom":"Chăm sóc cây","loai":"mcq","de":"Khi các cây con trong chậu mọc lên quá dày, ta cần làm gì?","lua_chon":["Để mặc kệ cho cây tự chen chúc nhau","Tỉa thưa hoặc tách bớt sang chậu khác","Ngừng tưới nước hoàn toàn","Phủ thêm thật nhiều đá lên trên"],"dap_an":1,"giai_thich":"Khi cây con mọc quá dày, cần tỉa thưa hoặc tách chậu để mỗi cây có đủ không gian, ánh sáng và dinh dưỡng phát triển."},{"id":"cn20","nhom":"Dụng cụ trồng cây","loai":"match","de":"Ghép mỗi dụng cụ trồng hoa, cây cảnh với công dụng đúng:","cac_muc":[{"trai":"Xẻng nhỏ","dap_an":"Xúc, trộn giá thể gọn gàng"},{"trai":"Bình vòi sen lỗ nhỏ / bình phun sương","dap_an":"Tưới nhẹ, không làm trôi hạt"},{"trai":"Găng tay làm vườn","dap_an":"Giữ sạch tay và tránh trầy xước"},{"trai":"Kéo nhỏ","dap_an":"Tỉa lá vàng úa"}],"lua_chon_phai":["Xúc, trộn giá thể gọn gàng","Tưới nhẹ, không làm trôi hạt","Giữ sạch tay và tránh trầy xước","Tỉa lá vàng úa"],"giai_thich":"Sử dụng đúng từng dụng cụ giúp việc trồng và chăm sóc cây an toàn, gọn gàng và hiệu quả."},{"id":"cn21","nhom":"Dụng cụ trồng cây","loai":"mcq","de":"Vì sao nên đeo găng tay khi xúc giá thể và trồng cây trong chậu?","lua_chon":["Để giữ sạch tay và tránh bị trầy xước","Để nén giá thể cứng hơn","Để thay thế cho chiếc xẻng nhỏ","Để không cần rửa dụng cụ sau khi làm"],"dap_an":0,"giai_thich":"Đeo găng tay giúp giữ vệ sinh tay sạch sẽ và bảo vệ da tay khỏi trầy xước khi làm vườn."},{"id":"cn22","nhom":"Yêu cầu thực hành","loai":"mcq","de":"Yêu cầu nào sau đây KHÔNG đúng khi thực hành gieo hạt trong chậu?","lua_chon":["Chọn chậu thoát nước tốt","Gieo hạt đều, không vùi hạt quá sâu","Nén thật chặt giá thể xuống đáy chậu","Tưới nhẹ giữ ẩm, đặt đúng chỗ và dọn sạch dụng cụ"],"dap_an":2,"giai_thich":"Khi gieo hạt tuyệt đối KHÔNG nén chặt giá thể vì sẽ làm đất bí, khó thoát nước và hạt khó nảy mầm."},{"id":"cn23","nhom":"Yêu cầu thực hành","loai":"mcq","de":"Khi thực hành trồng cây con, cần chú ý điều gì để bảo vệ rễ cây?","lua_chon":["Bóp nát bầu rễ trước khi đặt vào chậu","Giữ bầu rễ không bị dập và đặt cây thẳng đứng","Cắt hết rễ cây cho gọn","Đặt cây nằm nghiêng sát thành chậu"],"dap_an":1,"giai_thich":"Cần nhẹ tay giữ bầu rễ không bị dập, đặt cây thẳng đứng giữa chậu rồi mới thêm giá thể ngang cổ rễ."},{"id":"cn24","nhom":"Tự kiểm tra thực hành","loai":"mcq","de":"Sau khi hoàn thành việc gieo hạt hoặc trồng cây vào chậu, việc cuối cùng học sinh cần làm là gì?","lua_chon":["Để nguyên giá thể vương vãi trên bàn","Thu dọn sạch chỗ làm và cất gọn dụng cụ","Bỏ chậu cây vào nơi tối tăm nhất","Tưới thật nhiều nước cho tràn ra sàn"],"dap_an":1,"giai_thich":"Trong 5 tiêu chí tự kiểm tra thực hành có yêu cầu: xúc giá thể không vương vãi và thu dọn sạch chỗ làm, cất gọn dụng cụ."},{"id":"cn25","nhom":"Tổng hợp Đúng / Sai","loai":"tf","de":"Đọc từng phát biểu sau về trồng hoa, cây cảnh và chọn Đúng (Đ) hoặc Sai (S):","cac_y":[{"noi_dung":"Trước khi cho giá thể vào chậu, cần kiểm tra lỗ thoát nước ở đáy chậu.","dap_an":true},{"noi_dung":"Hoa mười giờ thích hợp đặt ở góc phòng ít nắng.","dap_an":false},{"noi_dung":"Chăm sóc cây gồm: tưới nước vừa đủ ẩm, điều chỉnh ánh sáng, nhổ cỏ dại, bắt sâu, tỉa lá vàng úa.","dap_an":true},{"noi_dung":"Khi trồng cây con, cần vùi sâu cả phần thân non xuống dưới giá thể.","dap_an":false}],"giai_thich":"Ý 1 và 3 Đúng. Ý 2 Sai vì hoa mười giờ ưa sáng (cần nhiều nắng). Ý 4 Sai vì chỉ lấp giá thể ngang cổ rễ, không vùi sâu thân non."}]},{"id":"tienganh","ten":"Tiếng Anh","phu_de":"Đề cương ôn tập cuối HK I · Lớp 4 (Unit 1–10)","icon":"🇬🇧","mau":"#1D4ED8","mau_dam":"#1E40AF","mau_nhat":"#EFF6FF","mau_vien":"#BFDBFE","mo_ta":"Trọn bộ đề cương 9 trang: 53 bài tập tự chấm (Phonics, Vocabulary, Grammar, Reading, Writing) + 3 bài viết + 8 câu luyện nói có giọng đọc mẫu","on_nhanh":[{"tieu_de":"A. Content Review (Unit 1 – Unit 10)","muc":[["Unit 1 (Countries)","Viet Nam, Japan, Britain, America, Australia, Thailand, Malaysia. → Where are you from? - I'm from Japan. / Where is he from? - He's from Britain."],["Unit 2 (Time & Routines)","get up, have breakfast/lunch/dinner, go to school, go to bed. → What time is it? - It's seven o'clock. / What time do you get up? - I get up at six."],["Unit 3 (Days of the week)","Monday – Sunday; study, help my parents, listen to music. → What day is it today? - It's Monday. / What do you do on Sundays? - I ..."],["Unit 4 (Birthday & Food/Drink)","January – December; chips, grapes, jam, juice, lemonade, milk, water. → When's your birthday? - It's in May. / What would you like to drink? - I'd like some milk, please."],["Unit 5 (Abilities)","swim, cook, sing, dance, ride a bike/horse, play the piano/guitar, roller skate. → Can you swim? - Yes, I can. / No, I can't, but I can sing."],["Unit 6 (School)","city, town, village, mountains; building, library, computer room, gym, playground, garden. → Where's your school? / Is there a gym? / How many buildings are there?"],["Unit 7 (Subjects & Timetable)","Vietnamese, Maths, English, Science, Music, Art, PE, IT. → What subjects do you have today? / When do you have Art? - On Tuesdays. / Do you have Music today?"],["Unit 8 (Favourite subject)","favourite subject; painter, singer, maths teacher, English teacher. → What's your favourite subject? / Why do you like it? - Because I want to be an English teacher."],["Unit 9 (Sports day)","sports day; months; football, badminton, basketball, volleyball. → When's your sports day? - It's in March."],["Unit 10 (Last summer)","beach, campsite, countryside, mountains, city; last summer. → Where were you last summer? - I was on the beach. / Were you in the mountains? - Yes, I was. / No, I wasn't."]]},{"tieu_de":"Mẹo nhanh Phát âm & Ngữ pháp (Phonics & Grammar)","muc":[["Chữ y cuối từ","Đọc /i/: January, February. Đọc /aɪ/: July, sky, my, try, fly."],["Đuôi s/es & ke/te & ere","villages (/ɪz/) vs mountains, buildings, gardens (/z/). write (/t/) vs like, make, bike (/k/). where vần với there (/eər/)."],["Giới từ in / on / at","in + tháng (in March, in July); on + thứ (on Mondays, on Sundays); at + giờ (at six o'clock)."],["Was / Were (quá khứ)","I / He / She / It + was (wasn't). You / We / They + were (weren't)."]]}],"cau_hoi":[{"id":"ta1","nhom":"I. Phonics","loai":"mcq","de":"Exercise 1.1: Which word has a different sound of the letter y?","lua_chon":["July","sky","February","my"],"dap_an":2,"giai_thich":"February có chữ y đọc là /i/; còn July, sky, my đọc là /aɪ/."},{"id":"ta2","nhom":"I. Phonics","loai":"mcq","de":"Exercise 1.2: Which word ends with the sound /ɪz/?","lua_chon":["mountains","buildings","villages","gardens"],"dap_an":2,"giai_thich":"villages có đuôi -es đọc là /ɪz/; còn mountains, buildings, gardens đọc là /z/."},{"id":"ta3","nhom":"I. Phonics","loai":"mcq","de":"Exercise 1.3: Which word ends with the sound /t/?","lua_chon":["like","write","make","bike"],"dap_an":1,"giai_thich":"write kết thúc bằng âm /t/; còn like, make, bike kết thúc bằng âm /k/."},{"id":"ta4","nhom":"I. Phonics","loai":"mcq","de":"Exercise 1.4: Which word rhymes with where?","lua_chon":["were","here","there","her"],"dap_an":2,"giai_thich":"where và there cùng có vần /eər/."},{"id":"ta5","nhom":"I. Phonics","loai":"mcq","de":"Exercise 1.5: Which word ends with the sound /i/?","lua_chon":["July","try","January","fly"],"dap_an":2,"giai_thich":"January có chữ y cuối đọc là /i/; còn July, try, fly đọc là /aɪ/."},{"id":"ta6","nhom":"II. Vocabulary","loai":"match","de":"Exercise 2: Read the definitions and match them with the words (a – j):","cac_muc":[{"trai":"1. a place with many books","dap_an":"f. library"},{"trai":"2. the day after Saturday","dap_an":"a. Sunday"},{"trai":"3. a drink made from lemons","dap_an":"i. lemonade"},{"trai":"4. a person who sings songs","dap_an":"d. singer"},{"trai":"5. a room with many computers","dap_an":"j. computer room"},{"trai":"6. the month after November","dap_an":"e. December"},{"trai":"7. what you do when you leave your bed in the morning","dap_an":"g. get up"},{"trai":"8. a place in the mountains where you sleep in a tent","dap_an":"c. campsite"},{"trai":"9. a subject where we draw and paint","dap_an":"b. Art"},{"trai":"10. a country where London is","dap_an":"h. Britain"}],"lua_chon_phai":["a. Sunday","b. Art","c. campsite","d. singer","e. December","f. library","g. get up","h. Britain","i. lemonade","j. computer room"],"giai_thich":"1-f (library), 2-a (Sunday), 3-i (lemonade), 4-d (singer), 5-j (computer room), 6-e (December), 7-g (get up), 8-c (campsite), 9-b (Art), 10-h (Britain)."},{"id":"ta7","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.1: I get up at six and I ........... breakfast at six thirty.","lua_chon":["have","play","go"],"dap_an":0,"giai_thich":"Cụm từ đúng là 'have breakfast' (ăn sáng)."},{"id":"ta8","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.2: My favourite ........... is PE.","lua_chon":["month","subject","country"],"dap_an":1,"giai_thich":"PE (Thể dục) là một môn học → subject."},{"id":"ta9","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.3: We have English on Mondays and ........... .","lua_chon":["Thursdays","January","grapes"],"dap_an":0,"giai_thich":"Sau 'on Mondays and ...' cần một thứ trong tuần → Thursdays."},{"id":"ta10","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.4: I'd like some ........... , please. It's a drink.","lua_chon":["chips","water","jam"],"dap_an":1,"giai_thich":"'It's a drink' (đồ uống) → water (nước). Chips và jam là đồ ăn."},{"id":"ta11","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.5: Mai can ........... a horse.","lua_chon":["ride","play","cook"],"dap_an":0,"giai_thich":"Cụm từ đúng là 'ride a horse' (cưỡi ngựa)."},{"id":"ta12","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.6: There are two ........... at my school. They are big and tall.","lua_chon":["buildings","beaches","months"],"dap_an":0,"giai_thich":"Ở trường học, to và cao ('big and tall') là các tòa nhà → buildings."},{"id":"ta13","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.7: I was in the ........... with my grandparents. We saw cows and rice fields.","lua_chon":["gym","countryside","library"],"dap_an":1,"giai_thich":"Có bò và cánh đồng lúa ('cows and rice fields') là vùng nông thôn → countryside."},{"id":"ta14","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.8: My sports day is in ........... .","lua_chon":["March","Tuesday","grapes"],"dap_an":0,"giai_thich":"Sau giới từ 'in' là tháng → March (tháng 3)."},{"id":"ta15","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.9: I want to be a ........... because I like painting.","lua_chon":["singer","painter","farmer"],"dap_an":1,"giai_thich":"Thích vẽ tranh ('painting') nên muốn làm họa sĩ → painter."},{"id":"ta16","nhom":"II. Vocabulary","loai":"mcq","de":"Exercise 3.10: Is there a ........... at your school? - Yes. We play football there.","lua_chon":["library","playground","classroom"],"dap_an":1,"giai_thich":"Nơi chơi đá bóng ở trường ('play football there') là sân chơi → playground."},{"id":"ta17","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.1: Where ........... you from?","lua_chon":["is","are","am"],"dap_an":1,"giai_thich":"Chủ ngữ 'you' đi với động từ to be 'are': Where are you from?"},{"id":"ta18","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.2: Our sports day is ........... March.","lua_chon":["on","in","at"],"dap_an":1,"giai_thich":"Trước tháng dùng giới từ 'in' → in March."},{"id":"ta19","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.3: What time ........... you go to bed?","lua_chon":["is","does","do"],"dap_an":2,"giai_thich":"Câu hỏi với động từ thường 'go' và chủ ngữ 'you' dùng trợ động từ 'do'."},{"id":"ta20","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.4: It's nine ........... .","lua_chon":["o'clock","clock","at"],"dap_an":0,"giai_thich":"Cách nói giờ chẵn: It's nine o'clock (9 giờ đúng)."},{"id":"ta21","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.5: ........... day is it today? - It's Friday.","lua_chon":["What","When","Where"],"dap_an":0,"giai_thich":"Mẫu câu hỏi thứ trong tuần: What day is it today?"},{"id":"ta22","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.6: I ........... to school on Saturdays.","lua_chon":["not go","don't go","doesn't go"],"dap_an":1,"giai_thich":"Phủ định hiện tại đơn với chủ ngữ 'I' dùng 'don't + V' → don't go."},{"id":"ta23","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.7: What do you do ........... Sundays?","lua_chon":["in","on","at"],"dap_an":1,"giai_thich":"Trước thứ trong tuần dùng giới từ 'on' → on Sundays."},{"id":"ta24","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.8: ........... your birthday? - It's in July.","lua_chon":["What's","Where's","When's"],"dap_an":2,"giai_thich":"Hỏi sinh nhật khi nào dùng 'When's your birthday?'."},{"id":"ta25","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.9: ........... would you like to drink?","lua_chon":["What","Where","Who"],"dap_an":0,"giai_thich":"Hỏi muốn uống gì dùng 'What would you like to drink?'."},{"id":"ta26","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.10: Can you swim? - No, I ........... .","lua_chon":["can't","don't","isn't"],"dap_an":0,"giai_thich":"Câu hỏi bắt đầu bằng 'Can you...?' trả lời phủ định là 'No, I can't.'."},{"id":"ta27","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.11: She can't cook, but she ........... sing.","lua_chon":["is","can","does"],"dap_an":1,"giai_thich":"Trước 'but' là 'can't cook' (không thể nấu ăn) nên vế sau tương phản là 'can sing' (có thể hát)."},{"id":"ta28","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.12: ........... a gym at your school? - Yes, there is.","lua_chon":["Is there","Are there","Do there"],"dap_an":0,"giai_thich":"'a gym' là danh từ số ít và câu trả lời là 'Yes, there is.' → Is there."},{"id":"ta29","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.13: How many classrooms ........... there?","lua_chon":["is","are","do"],"dap_an":1,"giai_thich":"'classrooms' là danh từ số nhiều nên dùng 'are': How many classrooms are there?"},{"id":"ta30","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.14: There ........... a playground in my school.","lua_chon":["are","is","have"],"dap_an":1,"giai_thich":"'a playground' là số ít nên dùng 'There is'."},{"id":"ta31","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.15: What subjects ........... you have today?","lua_chon":["are","do","does"],"dap_an":1,"giai_thich":"Động từ thường 'have' đi với chủ ngữ 'you' dùng trợ động từ 'do'."},{"id":"ta32","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.16: When do you have PE? - I have it ........... Tuesdays and Fridays.","lua_chon":["in","at","on"],"dap_an":2,"giai_thich":"Trước các thứ trong tuần dùng giới từ 'on' → on Tuesdays and Fridays."},{"id":"ta33","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.17: ........... do you like English? - Because I want to be an English teacher.","lua_chon":["What","Why","Where"],"dap_an":1,"giai_thich":"Câu trả lời bắt đầu bằng 'Because...' (bởi vì) nên câu hỏi dùng 'Why' (tại sao)."},{"id":"ta34","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.18: My brother likes Art. ........... favourite subject is Art.","lua_chon":["His","He","Her"],"dap_an":0,"giai_thich":"'My brother' (anh/em trai) → tính từ sở hữu trước 'favourite subject' là 'His' (của cậu ấy)."},{"id":"ta35","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.19: ........... you in the mountains last summer? - No, I wasn't.","lua_chon":["Was","Were","Are"],"dap_an":1,"giai_thich":"'last summer' là quá khứ, chủ ngữ 'you' đi với 'Were' → Were you...?"},{"id":"ta36","nhom":"III. Grammar","loai":"mcq","de":"Exercise 4.20: She ........... on the beach last Sunday.","lua_chon":["were","was","is"],"dap_an":1,"giai_thich":"'last Sunday' là quá khứ, chủ ngữ 'She' (số ít) đi với 'was'."},{"id":"ta37","nhom":"IV. Reading","loai":"tf","de":"Exercise 5: Read the passage about Minh and choose True (T) or False (F):","doan_van":"My name is Minh. I'm from Da Nang, Viet Nam. My school is in the city. There are two buildings, a library and a big playground. I get up at six fifteen every day. On Mondays, I have Maths, English and Art. English is my favourite subject because I want to be an English teacher. I can play the guitar, but I can't swim. My sports day is in March.","nhan_tf":["True (T)","False (F)"],"cac_y":[{"noi_dung":"1. Minh is from Japan.","dap_an":false},{"noi_dung":"2. His school is in the city.","dap_an":true},{"noi_dung":"3. There is a gym at his school.","dap_an":false},{"noi_dung":"4. He has Art on Mondays.","dap_an":true},{"noi_dung":"5. He can swim.","dap_an":false}],"giai_thich":"1-F (Minh đến từ Đà Nẵng, Việt Nam); 2-T (My school is in the city); 3-F (Đoạn văn không nhắc đến gym); 4-T (On Mondays, I have Maths, English and Art); 5-F (I can't swim)."},{"id":"ta38","nhom":"IV. Reading","loai":"mcq","de":"Exercise 6.1: Where is Emma from?","doan_van":"Hello. I'm Emma. I'm from Britain. Last summer, I was in the mountains with my family. We were at a campsite. My brother Tom was very happy because he can ride a horse. My favourite subject is Science. We have it on Wednesdays.","lua_chon":["Viet Nam","Britain","Japan"],"dap_an":1,"giai_thich":"Trong đoạn văn: 'I'm from Britain.'"},{"id":"ta39","nhom":"IV. Reading","loai":"mcq","de":"Exercise 6.2: Where was Emma last summer?","doan_van":"Hello. I'm Emma. I'm from Britain. Last summer, I was in the mountains with my family. We were at a campsite. My brother Tom was very happy because he can ride a horse. My favourite subject is Science. We have it on Wednesdays.","lua_chon":["In the mountains","On the beach","In the city"],"dap_an":0,"giai_thich":"Trong đoạn văn: 'Last summer, I was in the mountains with my family.'"},{"id":"ta40","nhom":"IV. Reading","loai":"mcq","de":"Exercise 6.3: Who can ride a horse?","doan_van":"Hello. I'm Emma. I'm from Britain. Last summer, I was in the mountains with my family. We were at a campsite. My brother Tom was very happy because he can ride a horse. My favourite subject is Science. We have it on Wednesdays.","lua_chon":["Emma","Tom","Emma's mother"],"dap_an":1,"giai_thich":"Trong đoạn văn: 'My brother Tom was very happy because he can ride a horse.'"},{"id":"ta41","nhom":"IV. Reading","loai":"mcq","de":"Exercise 6.4: What is Emma's favourite subject?","doan_van":"Hello. I'm Emma. I'm from Britain. Last summer, I was in the mountains with my family. We were at a campsite. My brother Tom was very happy because he can ride a horse. My favourite subject is Science. We have it on Wednesdays.","lua_chon":["Art","Maths","Science"],"dap_an":2,"giai_thich":"Trong đoạn văn: 'My favourite subject is Science.'"},{"id":"ta42","nhom":"IV. Reading","loai":"mcq","de":"Exercise 6.5: When does Emma have Science?","doan_van":"Hello. I'm Emma. I'm from Britain. Last summer, I was in the mountains with my family. We were at a campsite. My brother Tom was very happy because he can ride a horse. My favourite subject is Science. We have it on Wednesdays.","lua_chon":["On Wednesdays","On Fridays","On Sundays"],"dap_an":0,"giai_thich":"Trong đoạn văn: 'We have it on Wednesdays.'"},{"id":"ta43","nhom":"IV. Reading","loai":"fill_select","de":"Exercise 7: Choose the words and fill in the blanks (nine · library · Thursdays · because · sports day):","tu_goi_y":["nine","library","Thursdays","because","sports day"],"cac_doan":["Hi. My name is Nam. I go to bed at (1) "," o'clock. My school has a big (2) ",". I go there on (3) "," to read books. My favourite subject is Music (4) "," I love singing. Our (5) "," is in November."],"dap_an":["nine","library","Thursdays","because","sports day"],"giai_thich":"(1) nine o'clock · (2) big library · (3) on Thursdays · (4) because I love singing · (5) Our sports day."},{"id":"ta44","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.1: Reorder the words to make a sentence (bấm từng từ theo đúng thứ tự):","tu":["from","is","She","Japan."],"dap_an":"She is from Japan.","giai_thich":"Câu đúng: She is from Japan. (Cô ấy đến từ Nhật Bản.)"},{"id":"ta45","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.2: Reorder the words to make a sentence:","tu":["do","What","do","you","Fridays?","on"],"dap_an":"What do you do on Fridays?","giai_thich":"Câu đúng: What do you do on Fridays? (Bạn làm gì vào các ngày thứ Sáu?)"},{"id":"ta46","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.3: Reorder the words to make a sentence:","tu":["have","I","on","Mondays.","English"],"dap_an":"I have English on Mondays.","giai_thich":"Câu đúng: I have English on Mondays. (Mình có môn Tiếng Anh vào các ngày thứ Hai.)"},{"id":"ta47","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.4: Reorder the words to make a sentence:","tu":["your","When's","birthday?"],"dap_an":"When's your birthday?","giai_thich":"Câu đúng: When's your birthday? (Sinh nhật bạn khi nào?)"},{"id":"ta48","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.5: Reorder the words to make a sentence:","tu":["he","ride","Can","a bike?"],"dap_an":"Can he ride a bike?","giai_thich":"Câu đúng: Can he ride a bike? (Cậu ấy có biết đi xe đạp không?)"},{"id":"ta49","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.6: Reorder the words to make a sentence:","tu":["a","is","There","library","at","my school."],"dap_an":"There is a library at my school.","giai_thich":"Câu đúng: There is a library at my school. (Có một thư viện ở trường mình.)"},{"id":"ta50","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.7: Reorder the words to make a sentence:","tu":["subject?","your","favourite","What's"],"dap_an":"What's your favourite subject?","giai_thich":"Câu đúng: What's your favourite subject? (Môn học yêu thích của bạn là gì?)"},{"id":"ta51","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.8: Reorder the words to make a sentence:","tu":["like","Art","I","I","because","want","to","be","a","painter."],"dap_an":"I like Art because I want to be a painter.","giai_thich":"Câu đúng: I like Art because I want to be a painter. (Mình thích Mỹ thuật vì mình muốn trở thành họa sĩ.)"},{"id":"ta52","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.9: Reorder the words to make a sentence:","tu":["in","sports day","is","April.","Our"],"dap_an":"Our sports day is in April.","giai_thich":"Câu đúng: Our sports day is in April. (Ngày hội thể thao của chúng mình vào tháng Tư.)"},{"id":"ta53","nhom":"V. Writing","loai":"reorder","de":"Exercise 8.10: Reorder the words to make a sentence:","tu":["Was","on","she","the beach","last summer?"],"dap_an":"Was she on the beach last summer?","giai_thich":"Câu đúng: Was she on the beach last summer? (Mùa hè năm ngoái cô ấy có ở bãi biển không?)"}],"luyen_viet":[{"id":"w1","tieu_de":"Topic a. Your favourite subjects (~40 words)","goi_y":"What day is it today? What subjects do you have at school? What are your favourite subjects? When do you have them? Why do you like them?","bai_mau":"Today is Monday. At school, I have Vietnamese, Maths, English and Art. My favourite subjects are English and Art. I have English on Mondays, Wednesdays and Thursdays. I have Art on Tuesdays. I like English because I want to be an English teacher."},{"id":"w2","tieu_de":"Topic b. Your sports day (~40 words)","goi_y":"When is it? Where is it? What sports do you play? Who is with you? What sports do your friends play?","bai_mau":"Our sports day is in March. It is in the big playground at my school. I play football with my classmates. My friends Minh and Nam play badminton. Mai and Linh play volleyball. We are very happy on our sports day."},{"id":"w3","tieu_de":"Topic c. Your school (~40 words)","goi_y":"What's the name of your school? Where is it? What is there at your school? Do you like it? Why?","bai_mau":"My school is Thanh Vinh 1 Primary School. It is in the city. There are three buildings, a big library, a computer room and a large playground at my school. I love my school very much because it is beautiful and my teachers are very kind."}],"luyen_noi":[{"phan":"Part 1. Interview – Get to know each other (Units 1, 2, 7)","cau":"Question 1. Where are you from?","luyen_them":"Practice: Where is Mai / Akira / Tom / Nok from?","tra_loi_mau":"I'm from Viet Nam. Mai is from Viet Nam. Akira is from Japan. Tom is from Britain. Nok is from Thailand.","hinh":"flags"},{"phan":"Part 1. Interview – Get to know each other (Units 1, 2, 7)","cau":"Question 2. What time do you get up?","luyen_them":"Practice: What time do you have breakfast / go to bed?","tra_loi_mau":"I get up at six o'clock. I have breakfast at six thirty. I go to bed at nine o'clock.","hinh":"none"},{"phan":"Part 1. Interview – Get to know each other (Units 1, 2, 7)","cau":"Question 3. Look at the timetable. When do you have Art?","luyen_them":"Practice: What subjects do you have on Mondays? How many lessons do you have on Fridays?","tra_loi_mau":"I have Art on Tuesdays. On Mondays, I have Vietnamese, Maths, English and Music. I have four lessons on Fridays.","hinh":"timetable"},{"phan":"Part 2. Point, ask and answer (Units 2, 5, 10)","cau":"Question 4. Point to card C. What time do you go to school?","luyen_them":"Practice: point to cards A (6:00 get up), B (6:30 have breakfast), C (7:00 go to school), D (9:00 go to bed).","tra_loi_mau":"I go to school at seven o'clock.","hinh":"clocks"},{"phan":"Part 2. Point, ask and answer (Units 2, 5, 10)","cau":"Question 5. Point to card C. Can you ride a bike?","luyen_them":"Practice: Can you swim / cook / play the piano / sing / roller skate?","tra_loi_mau":"Yes, I can. / No, I can't, but I can swim.","hinh":"abilities"},{"phan":"Part 2. Point, ask and answer (Units 2, 5, 10)","cau":"Question 6. Point to card A. Where were you last summer?","luyen_them":"Practice: Were you in the mountains / in the countryside / at a campsite?","tra_loi_mau":"I was on the beach last summer.","hinh":"places"},{"phan":"Part 3. Talk about familiar topics (Units 6, 8)","cau":"Question 7. Talk about your school.","luyen_them":"Where is your school? What is in your school? Is there a library / a gym / a computer room? What do you do there?","tra_loi_mau":"My school is in the city. There is a library, a computer room, a gym and a big playground. I read books in the library and play football in the playground.","hinh":"school"},{"phan":"Part 3. Talk about familiar topics (Units 6, 8)","cau":"Question 8. Talk about your favourite subject.","luyen_them":"What's your favourite subject? When do you have it? Why do you like it?","tra_loi_mau":"My favourite subject is English. I have it on Mondays, Wednesdays and Thursdays. I like it because I want to be an English teacher.","hinh":"subjects"}]}];
 
+const EXAM_PRESETS = {
+  khoahoc: { def: 20, opts: [15, 20, 30] },
+  congnghe: { def: 20, opts: [15, 20, 30] },
+  tienganh: { def: 35, opts: [25, 35, 45] }
+};
+
+/* ==================== PLAYFUL WEB AUDIO SOUND ENGINE ==================== */
+const SFX = (() => {
+  let ctx = null;
+  let enabled = true;
+  try {
+    const saved = localStorage.getItem("ontap_l4_sound");
+    if (saved === "0") enabled = false;
+  } catch (e) {}
+
+  function getCtx() {
+    if (!enabled) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function tone(freq, dur, type = "sine", vol = 0.14, delay = 0, slideTo = null) {
+    const c = getCtx();
+    if (!c) return;
+    const now = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.02);
+  }
+
+  return {
+    isEnabled: () => enabled,
+    toggle() {
+      enabled = !enabled;
+      try { localStorage.setItem("ontap_l4_sound", enabled ? "1" : "0"); } catch (e) {}
+      if (enabled) this.select();
+      return enabled;
+    },
+    click() { tone(520, 0.06, "sine", 0.11, 0, 620); },
+    select() { tone(587.33, 0.08, "sine", 0.13, 0, 783.99); },
+    remove() { tone(440, 0.08, "triangle", 0.10, 0, 329.63); },
+    nav() { tone(493.88, 0.055, "sine", 0.08, 0, 587.33); },
+    start() {
+      tone(523.25, 0.10, "sine", 0.13, 0.00);
+      tone(659.25, 0.10, "sine", 0.13, 0.09);
+      tone(783.99, 0.16, "sine", 0.14, 0.18);
+    },
+    correct() {
+      tone(523.25, 0.10, "sine", 0.14, 0.00);
+      tone(659.25, 0.11, "sine", 0.14, 0.08);
+      tone(783.99, 0.18, "triangle", 0.15, 0.16);
+      tone(1046.5, 0.22, "sine", 0.12, 0.25);
+    },
+    wrong() {
+      tone(311.13, 0.14, "triangle", 0.12, 0.00, 277.18);
+      tone(246.94, 0.22, "triangle", 0.11, 0.14, 220.0);
+    },
+    warn() {
+      tone(659.25, 0.14, "sine", 0.13, 0.00);
+      tone(659.25, 0.18, "sine", 0.13, 0.20);
+    },
+    fanfare(score10) {
+      if (score10 >= 8) {
+        // Joyful victory melody
+        [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+          const delays = [0, 0.10, 0.20, 0.32, 0.46, 0.56];
+          const durs = [0.11, 0.11, 0.13, 0.15, 0.10, 0.35];
+          tone(f, durs[i], "triangle", 0.15, delays[i]);
+        });
+      } else if (score10 >= 5) {
+        tone(523.25, 0.12, "sine", 0.14, 0.00);
+        tone(659.25, 0.12, "sine", 0.14, 0.12);
+        tone(783.99, 0.28, "sine", 0.14, 0.24);
+      } else {
+        tone(440.0, 0.14, "sine", 0.12, 0.00);
+        tone(493.88, 0.14, "sine", 0.12, 0.14);
+        tone(523.25, 0.26, "sine", 0.12, 0.28);
+      }
+    }
+  };
+})();
+
 const state = {
   subjIdx: 0,
+  examMode: "practice", // "practice" | "exam"
+  examMinutes: 20,
   studentName: "",
   studentClass: "4",
   curIdx: 0,
   groupFilter: "ALL",
-  answers: {},      // { qId: value }
-  shuffled: {},     // { qId: shuffled array }
+  answers: {},
+  checkedPractice: {}, // { qId: true } when checked in practice mode
+  shuffled: {},
   reviewOnlyWrong: false,
-  activeTab: "quiz"
+  activeTab: "quiz",
+  timerId: null,
+  startedAt: 0,
+  remainingSec: 0,
+  warned1Min: false
 };
 
 const $ = (id) => document.getElementById(id);
@@ -1074,6 +1401,81 @@ function applyTheme(subj) {
   r.setProperty("--accent-border", subj.mau_vien);
 }
 
+function syncSoundButtons() {
+  const on = SFX.isEnabled();
+  $("btnSoundStart").textContent = on ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+  $("btnSoundQuiz").textContent = on ? "🔊" : "🔇";
+}
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function formatDurationVi(sec) {
+  const s = Math.max(1, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  if (m === 0) return `${r} giây`;
+  return `${m} phút ${r} giây`;
+}
+
+function stopTimer() {
+  if (state.timerId) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+  }
+}
+
+function updateTimerUI() {
+  const badge = $("timerBadge");
+  badge.textContent = `⏱️ ${formatClock(state.remainingSec)}`;
+  badge.classList.remove("timer-warn", "timer-urgent");
+  if (state.remainingSec <= 60) {
+    badge.classList.add("timer-urgent");
+  } else if (state.remainingSec <= 180) {
+    badge.classList.add("timer-warn");
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  state.remainingSec = state.examMinutes * 60;
+  state.warned1Min = false;
+  $("timerBadge").classList.remove("hide");
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.remainingSec -= 1;
+    updateTimerUI();
+    if (state.remainingSec === 60 && !state.warned1Min) {
+      state.warned1Min = true;
+      SFX.warn();
+    }
+    if (state.remainingSec <= 0) {
+      stopTimer();
+      showResults(true);
+    }
+  }, 1000);
+}
+
+function launchConfetti() {
+  const wrap = $("confettiWrap");
+  wrap.innerHTML = "";
+  const colors = ["#10B981", "#3B82F6", "#F59E0B", "#EC4899", "#8B5CF6", "#14B8A6"];
+  for (let i = 0; i < 48; i++) {
+    const el = document.createElement("div");
+    el.className = "conf-piece";
+    el.style.left = `${Math.random() * 100}vw`;
+    el.style.background = colors[i % colors.length];
+    el.style.animationDuration = `${1.8 + Math.random() * 1.6}s`;
+    el.style.animationDelay = `${Math.random() * 0.45}s`;
+    wrap.appendChild(el);
+  }
+  setTimeout(() => { wrap.innerHTML = ""; }, 4000);
+}
+
 function deterministicShuffle(arr, seedStr) {
   const out = arr.map((v, i) => ({ v, origIdx: i }));
   let seed = 0;
@@ -1083,7 +1485,6 @@ function deterministicShuffle(arr, seedStr) {
     const j = seed % (i + 1);
     const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
   }
-  // Ensure order questions don't accidentally start already solved
   const isSame = out.every((x, idx) => x.origIdx === idx);
   if (isSame && out.length > 1) {
     const tmp = out[0]; out[0] = out[1]; out[1] = tmp;
@@ -1098,6 +1499,31 @@ function loadSavedProfile() {
     if (n) $("inpName").value = n;
     if (c) $("inpClass").value = c;
   } catch (e) {}
+}
+
+function renderTimePills() {
+  const subj = getSubj();
+  const preset = EXAM_PRESETS[subj.id] || { def: 20, opts: [15, 20, 30] };
+  if (!preset.opts.includes(state.examMinutes)) state.examMinutes = preset.def;
+  $("timePills").innerHTML = preset.opts.map(m => `
+    <button type="button" class="time-pill ${state.examMinutes === m ? "active" : ""}" data-min="${m}">${m} phút</button>
+  `).join("");
+  $("timePills").querySelectorAll(".time-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      SFX.click();
+      state.examMinutes = Number(btn.dataset.min);
+      renderTimePills();
+    });
+  });
+}
+
+function syncModeUI() {
+  $("modePractice").classList.toggle("active", state.examMode === "practice");
+  $("modeExam").classList.toggle("active", state.examMode === "exam");
+  $("timePicker").classList.toggle("hide", state.examMode !== "exam");
+  $("btnStart").textContent = state.examMode === "exam"
+    ? `⏱️ Bắt đầu thi thử (${state.examMinutes} phút)`
+    : "🚀 Bắt đầu ôn tập";
 }
 
 function renderSubjectCards() {
@@ -1122,9 +1548,14 @@ function renderSubjectCards() {
 
   box.querySelectorAll(".subj-card").forEach(btn => {
     btn.addEventListener("click", () => {
+      SFX.click();
       state.subjIdx = Number(btn.dataset.idx);
-      applyTheme(getSubj());
+      const subj = getSubj();
+      applyTheme(subj);
+      state.examMinutes = (EXAM_PRESETS[subj.id] || { def: 20 }).def;
       renderSubjectCards();
+      renderTimePills();
+      syncModeUI();
     });
   });
 }
@@ -1188,6 +1619,7 @@ function getVisibleIndices() {
 }
 
 function startQuiz() {
+  SFX.start();
   const name = $("inpName").value.trim() || "Bạn nhỏ Lớp 4";
   const cls = $("inpClass").value.trim() || "4";
   state.studentName = name;
@@ -1202,8 +1634,10 @@ function startQuiz() {
   state.curIdx = 0;
   state.groupFilter = "ALL";
   state.answers = {};
+  state.checkedPractice = {};
   state.shuffled = {};
   state.activeTab = "quiz";
+  state.startedAt = Date.now();
 
   subj.cau_hoi.forEach(q => {
     if (q.loai === "order") {
@@ -1217,10 +1651,21 @@ function startQuiz() {
   $("s2").classList.remove("hide");
   $("confirmBox").classList.add("hide");
 
-  $("topInfo").innerHTML = `${subj.icon} ${esc(subj.ten)} · ${esc(state.studentName)} (Lớp ${esc(state.studentClass)})`;
+  const modeTag = state.examMode === "exam" ? " · Thi thử" : "";
+  $("topInfo").innerHTML = `${subj.icon} ${esc(subj.ten)}${modeTag} · ${esc(state.studentName)} (Lớp ${esc(state.studentClass)})`;
 
-  // Show extra tabs for English
-  if (subj.id === "tienganh") {
+  // In exam mode: show countdown timer, hide Ôn nhanh to encourage real test practice
+  if (state.examMode === "exam") {
+    $("btnReviewNotes").classList.add("hide");
+    startTimer();
+  } else {
+    stopTimer();
+    $("timerBadge").classList.add("hide");
+    $("btnReviewNotes").classList.remove("hide");
+  }
+
+  // Show extra tabs for English (hide in exam mode to focus on the timed test, or keep in practice)
+  if (subj.id === "tienganh" && state.examMode === "practice") {
     $("enModeTabs").classList.remove("hide");
     setupEnglishExtraTabs(subj);
     setActiveTab("quiz");
@@ -1254,6 +1699,7 @@ function renderGroupFilters() {
 
   box.querySelectorAll(".filter-pill").forEach(btn => {
     btn.addEventListener("click", () => {
+      SFX.click();
       state.groupFilter = btn.dataset.g;
       const vis = getVisibleIndices();
       if (vis.length && !vis.includes(state.curIdx)) state.curIdx = vis[0];
@@ -1281,6 +1727,7 @@ function renderQuiz() {
   }).join("");
   $("dots").querySelectorAll(".dot").forEach(d => {
     d.addEventListener("click", () => {
+      SFX.nav();
       state.curIdx = Number(d.dataset.i);
       $("confirmBox").classList.add("hide");
       renderQuiz();
@@ -1381,68 +1828,109 @@ function renderQuiz() {
     }
   }
 
+  // Instant check button & feedback in Practice Mode
+  if (state.examMode === "practice" && isAnswered(q)) {
+    html += `<div class="instant-row">
+      <button type="button" class="btn btn-outline btn-sm" id="btnCheckNow">✨ Kiểm tra câu này ngay</button>
+    </div>`;
+    if (state.checkedPractice[q.id]) {
+      const g = gradeQuestion(q);
+      if (g.status === "ok") {
+        html += `<div class="instant-fb ok"><strong>🎉 Chính xác! Giỏi lắm con ơi!</strong><br>💡 ${esc(q.giai_thich)}</div>`;
+      } else {
+        const subMsg = g.subTotal ? ` (đúng ${g.rightCount}/${g.subTotal} ý)` : "";
+        html += `<div class="instant-fb bad"><strong>🤔 Chưa đúng hẳn${subMsg}, con xem lại nhé!</strong><br>💡 ${esc(q.giai_thich)}</div>`;
+      }
+    }
+  }
+
   card.innerHTML = html;
 
   // Bind question interactions
   if (q.loai === "mcq") {
     card.querySelectorAll(".opt-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        SFX.select();
         state.answers[q.id] = Number(btn.dataset.opt);
+        delete state.checkedPractice[q.id];
         renderQuiz();
       });
     });
   } else if (q.loai === "match") {
     card.querySelectorAll(".match-select").forEach(sel => {
       sel.addEventListener("change", () => {
+        SFX.select();
         const arr = state.answers[q.id] ? [...state.answers[q.id]] : Array(q.cac_muc.length).fill("");
         arr[Number(sel.dataset.midx)] = sel.value;
         state.answers[q.id] = arr;
+        delete state.checkedPractice[q.id];
         renderQuiz();
       });
     });
   } else if (q.loai === "tf") {
     card.querySelectorAll(".tf-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        SFX.select();
         const arr = state.answers[q.id] ? [...state.answers[q.id]] : Array(q.cac_y.length).fill(null);
         arr[Number(btn.dataset.tidx)] = (btn.dataset.val === "true");
         state.answers[q.id] = arr;
+        delete state.checkedPractice[q.id];
         renderQuiz();
       });
     });
   } else if (q.loai === "fill_select") {
     card.querySelectorAll(".inline-select").forEach(sel => {
       sel.addEventListener("change", () => {
+        SFX.select();
         const arr = state.answers[q.id] ? [...state.answers[q.id]] : Array(q.dap_an.length).fill("");
         arr[Number(sel.dataset.fidx)] = sel.value;
         state.answers[q.id] = arr;
+        delete state.checkedPractice[q.id];
         renderQuiz();
       });
     });
   } else if (q.loai === "order" || q.loai === "reorder") {
     card.querySelectorAll("[data-add]").forEach(btn => {
       btn.addEventListener("click", () => {
+        SFX.select();
         const arr = state.answers[q.id] ? [...state.answers[q.id]] : [];
         const idx = Number(btn.dataset.add);
         if (!arr.includes(idx)) arr.push(idx);
         state.answers[q.id] = arr;
+        delete state.checkedPractice[q.id];
         renderQuiz();
       });
     });
     card.querySelectorAll("[data-rem]").forEach(btn => {
       btn.addEventListener("click", () => {
+        SFX.remove();
         const arr = state.answers[q.id] ? [...state.answers[q.id]] : [];
         arr.splice(Number(btn.dataset.rem), 1);
         state.answers[q.id] = arr;
+        delete state.checkedPractice[q.id];
         renderQuiz();
       });
     });
     const resetBtn = $("btnResetTiles");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
+        SFX.remove();
         state.answers[q.id] = [];
+        delete state.checkedPractice[q.id];
         renderQuiz();
       });
     }
+  }
+
+  const btnCheck = $("btnCheckNow");
+  if (btnCheck) {
+    btnCheck.addEventListener("click", () => {
+      const g = gradeQuestion(q);
+      state.checkedPractice[q.id] = true;
+      if (g.status === "ok") SFX.correct();
+      else SFX.wrong();
+      renderQuiz();
+    });
   }
 
   // Update Prev/Next button states
@@ -1535,7 +2023,6 @@ function renderSpeakingVisual(kind) {
 }
 
 function setupEnglishExtraTabs(subj) {
-  // Writing tab
   $("tabWriting").innerHTML = `
     <div class="card" style="margin-bottom:14px;background:#EFF6FF;border-color:#BFDBFE;">
       <strong>✍️ Exercise 9 – Luyện viết đoạn văn ngắn (khoảng 40 từ)</strong><br>
@@ -1565,13 +2052,13 @@ function setupEnglishExtraTabs(subj) {
   });
   $("tabWriting").querySelectorAll("[data-sample]").forEach(btn => {
     btn.addEventListener("click", () => {
+      SFX.click();
       const box = $(`wsam_${btn.dataset.sample}`);
       box.classList.toggle("hide");
       btn.textContent = box.classList.contains("hide") ? "👀 Xem bài mẫu gợi ý" : "🙈 Ẩn bài mẫu";
     });
   });
 
-  // Speaking tab
   $("tabSpeaking").innerHTML = `
     <div class="card" style="margin-bottom:14px;background:#EFF6FF;border-color:#BFDBFE;">
       <strong>🗣️ VI. Speaking – Luyện nói (8 câu hỏi thi nói · 2,0 điểm)</strong><br>
@@ -1608,6 +2095,7 @@ function setupEnglishExtraTabs(subj) {
   });
   $("tabSpeaking").querySelectorAll("[data-show-sp]").forEach(btn => {
     btn.addEventListener("click", () => {
+      SFX.click();
       const box = $(`spans_${btn.dataset.showSp}`);
       box.classList.toggle("hide");
     });
@@ -1660,7 +2148,9 @@ function formatCorrectAnswer(q) {
   return "";
 }
 
-function showResults() {
+function showResults(byTimeout = false) {
+  stopTimer();
+  const elapsedSec = Math.round((Date.now() - state.startedAt) / 1000);
   const subj = getSubj();
   const qs = subj.cau_hoi;
   let totalEarned = 0;
@@ -1687,16 +2177,23 @@ function showResults() {
     ? "Con đã cố gắng tốt! Xem kỹ phần Giải thích rồi làm lại một lượt nữa nhé!"
     : "Không sao cả! Con mở phần Ôn nhanh kiến thức đọc lại rồi thử sức lần nữa nhé!";
 
+  $("timeoutBanner").classList.toggle("hide", !byTimeout);
+
+  const modeLabel = state.examMode === "exam" ? `Thi thử (${state.examMinutes} phút)` : "Tự ôn tập";
   $("scoreCard").innerHTML = `
-    <div style="font-weight:800;color:#475569;font-size:16px;">${subj.icon} ${esc(subj.ten)} · ${esc(state.studentName)} (Lớp ${esc(state.studentClass)})</div>
+    <div style="font-weight:800;color:#475569;font-size:15.5px;">${subj.icon} ${esc(subj.ten)} · ${modeLabel} · ${esc(state.studentName)} (Lớp ${esc(state.studentClass)})</div>
     <div class="stars">${starStr}</div>
     <div class="big-score">${scoreStr} / 10</div>
     <div class="stat-badges">
       <span class="stat-badge stat-ok">🎉 Đúng trọn vẹn: ${fullRight}/${qs.length}</span>
       <span class="stat-badge stat-bad">📌 Cần xem lại: ${wrongOrSkip}/${qs.length}</span>
+      <span class="stat-badge stat-time">⏱️ Thời gian: ${formatDurationVi(elapsedSec)}</span>
     </div>
     <p style="margin:6px 0 0;font-weight:700;color:#334155;">${praise}</p>
   `;
+
+  SFX.fanfare(score10);
+  if (score10 >= 8) launchConfetti();
 
   state.reviewOnlyWrong = false;
   renderReviewList(graded);
@@ -1740,11 +2237,12 @@ function renderReviewList(graded) {
     `;
   }).join("");
 
-  $("btnFilterAll").onclick = () => { state.reviewOnlyWrong = false; renderReviewList(graded); };
-  $("btnFilterWrong").onclick = () => { state.reviewOnlyWrong = true; renderReviewList(graded); };
+  $("btnFilterAll").onclick = () => { SFX.click(); state.reviewOnlyWrong = false; renderReviewList(graded); };
+  $("btnFilterWrong").onclick = () => { SFX.click(); state.reviewOnlyWrong = true; renderReviewList(graded); };
 }
 
 function openNotesModal() {
+  SFX.click();
   const subj = getSubj();
   $("modalTitle").textContent = `📖 Ôn nhanh kiến thức – ${subj.ten} Lớp 4`;
   $("modalBody").innerHTML = subj.on_nhanh.map(sec => `
@@ -1757,12 +2255,28 @@ function openNotesModal() {
 }
 
 // --- EVENT WIRING ---
+$("btnSoundStart").addEventListener("click", () => { SFX.toggle(); syncSoundButtons(); });
+$("btnSoundQuiz").addEventListener("click", () => { SFX.toggle(); syncSoundButtons(); });
+
+$("modePractice").addEventListener("click", () => {
+  SFX.click();
+  state.examMode = "practice";
+  syncModeUI();
+});
+$("modeExam").addEventListener("click", () => {
+  SFX.click();
+  state.examMode = "exam";
+  renderTimePills();
+  syncModeUI();
+});
+
 $("btnStart").addEventListener("click", startQuiz);
 
 $("btnPrev").addEventListener("click", () => {
   const vis = getVisibleIndices();
   const pos = vis.indexOf(state.curIdx);
   if (pos > 0) {
+    SFX.nav();
     state.curIdx = vis[pos - 1];
     $("confirmBox").classList.add("hide");
     renderQuiz();
@@ -1773,6 +2287,7 @@ $("btnNext").addEventListener("click", () => {
   const vis = getVisibleIndices();
   const pos = vis.indexOf(state.curIdx);
   if (pos < vis.length - 1) {
+    SFX.nav();
     state.curIdx = vis[pos + 1];
     $("confirmBox").classList.add("hide");
     renderQuiz();
@@ -1783,14 +2298,16 @@ $("btnSubmit").addEventListener("click", () => {
   const qs = getSubj().cau_hoi;
   const missing = qs.length - qs.filter(isAnswered).length;
   if (missing > 0) {
+    SFX.click();
     $("confirmMsg").textContent = `Con còn ${missing} câu chưa làm. Con muốn làm tiếp hay nộp bài luôn?`;
     $("confirmBox").classList.remove("hide");
   } else {
-    showResults();
+    showResults(false);
   }
 });
 
 $("btnKeepDoing").addEventListener("click", () => {
+  SFX.click();
   $("confirmBox").classList.add("hide");
   const qs = getSubj().cau_hoi;
   const firstMiss = qs.findIndex(q => !isAnswered(q));
@@ -1802,14 +2319,18 @@ $("btnKeepDoing").addEventListener("click", () => {
   }
 });
 
-$("btnForceSubmit").addEventListener("click", showResults);
+$("btnForceSubmit").addEventListener("click", () => showResults(false));
 
 $("btnGoHome").addEventListener("click", () => {
+  SFX.click();
+  stopTimer();
   $("s2").classList.add("hide");
   $("s1").classList.remove("hide");
 });
 
 $("btnHomeEnd").addEventListener("click", () => {
+  SFX.click();
+  stopTimer();
   $("s3").classList.add("hide");
   $("s1").classList.remove("hide");
 });
@@ -1817,19 +2338,22 @@ $("btnHomeEnd").addEventListener("click", () => {
 $("btnRetry").addEventListener("click", startQuiz);
 
 $("btnReviewNotes").addEventListener("click", openNotesModal);
-$("btnCloseModal").addEventListener("click", () => $("modalNotes").classList.add("hide"));
+$("btnCloseModal").addEventListener("click", () => { SFX.click(); $("modalNotes").classList.add("hide"); });
 $("modalNotes").addEventListener("click", (e) => {
-  if (e.target === $("modalNotes")) $("modalNotes").classList.add("hide");
+  if (e.target === $("modalNotes")) { SFX.click(); $("modalNotes").classList.add("hide"); }
 });
 
 $("enModeTabs").querySelectorAll(".mode-tab").forEach(btn => {
-  btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+  btn.addEventListener("click", () => { SFX.click(); setActiveTab(btn.dataset.tab); });
 });
 
 // Init
 loadSavedProfile();
+syncSoundButtons();
 applyTheme(getSubj());
 renderSubjectCards();
+renderTimePills();
+syncModeUI();
 </script>
 </body>
 </html>
