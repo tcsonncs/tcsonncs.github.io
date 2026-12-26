@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Góc gia đình</title>
+<link rel="icon" type="image/svg+xml" href="../anh/logo-tcs.svg">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .gd { max-width: 640px; margin: 0 auto; padding: 32px 16px 40px; text-align: center; }
+  .gd h1 { font-family: var(--font-serif); color: var(--chu); margin: 0 0 6px; }
+  .gd p { color: var(--chu-phu); margin: 0 0 24px; }
+  .gd-luoi { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .gd-o { display: flex; flex-direction: column; justify-content: center; min-height: 150px; padding: 20px;
+          background: var(--the); border: 1px solid var(--vien-dam); border-radius: var(--radius);
+          box-shadow: var(--bong); text-decoration: none; }
+  .gd-o:hover, .gd-o:focus-visible { box-shadow: var(--bong-noi); }
+  .gd-o strong { font-family: var(--font-serif); font-size: 2rem; color: var(--nhan); }
+  .gd-o span { color: var(--chu-phu); }
+  .gd-ve { display: inline-block; margin-top: 28px; padding: 10px; color: var(--nhan); }
+</style>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('tcs-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="top-stripe" aria-hidden="true"></div>
+<main class="gd">
+  <h1>Góc gia đình</h1>
+  <p>Chọn lớp để vào kho ôn tập.</p>
+  <div class="gd-luoi">
+    <a class="gd-o" href="/ontap-lop4/"><strong>Lớp 4</strong><span>Ôn tập các môn</span></a>
+    <a class="gd-o" href="/ontap-lop7/"><strong>Lớp 7</strong><span>Ôn tập và thi thử</span></a>
+  </div>
+  <a class="gd-ve" href="/">← Về trang chủ</a>
+</main>
+</body>
+</html>
