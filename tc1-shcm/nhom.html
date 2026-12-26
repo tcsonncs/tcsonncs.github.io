@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Bài về nhà – TC1 Sinh hoạt chuyên môn</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1 id="tieude">Bài tập về nhà theo nhóm</h1><p>Tổ chức sinh hoạt chuyên môn · Buổi 1 · TS. Trịnh Công Sơn</p></header>
+<main>
+  <div class="card" id="chonNhom" hidden><p class="q">Chọn nhóm của anh/chị</p><div class="row">
+    <a href="?n=1"><button>Nhóm 1</button></a><a href="?n=2"><button>Nhóm 2</button></a><a href="?n=3"><button>Nhóm 3</button></a><a href="?n=4"><button>Nhóm 4</button></a></div></div>
+  <div class="card" id="de" hidden></div>
+  <div class="card" id="bai" hidden>
+    <p class="q">Thành viên nhóm (họ tên)</p><textarea id="tv" maxlength="500"></textarea>
+    <div id="cacY"></div>
+    <p><button class="red" id="nop">Nộp bài của nhóm</button></p>
+    <p>Mỗi nhóm cử một người nộp. Nộp lại được, giảng viên lấy bài nộp sau cùng.</p>
+  </div>
+  <p class="msg" id="loi"></p>
+  <div class="card gt"><img src="../anh/logo-tcs.svg" alt="" width="40" height="40"><p>Trang của <b>TS. Trịnh Công Sơn</b> – Khoa Tiểu học, Trường Đại học Nghệ An. <a href="../index.html">Ghé xem học liệu và nghiên cứu khác</a>.</p></div>
+</main>
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+var n = Number(new URLSearchParams(location.search).get('n'));
+function luu() {
+  store('nha_' + n, JSON.stringify([$('tv').value].concat([...document.querySelectorAll('#cacY textarea')].map(function (t) { return t.value; }))));
+}
+(async function () {
+  if (!(n >= 1 && n <= 4)) { $('chonNhom').hidden = false; return; }
+  var r = await api({action: 'hwGet', group: n});
+  if (r.loi) { $('loi').textContent = r.loi; return; }
+  $('tieude').textContent = 'Nhóm ' + n + ': ' + r.ten;
+  $('de').append(el('p', {'class': 'q', text: 'Tình huống'}), el('p', {text: r.de})); $('de').hidden = false;
+  r.y.forEach(function (y, i) { $('cacY').append(el('p', {'class': 'q', text: (i + 1) + '. ' + y}), el('textarea', {maxlength: 4000, oninput: luu})); });
+  var cu; try { cu = JSON.parse(store('nha_' + n)); } catch (e) {}
+  if (cu) { $('tv').value = cu[0] || ''; document.querySelectorAll('#cacY textarea').forEach(function (t, i) { t.value = cu[i + 1] || ''; }); }
+  $('tv').oninput = luu; $('bai').hidden = false;
+})();
+$('nop').onclick = async function () {
+  this.disabled = true; $('loi').textContent = 'Đang gửi…';
+  var r = await api({action: 'hwSubmit', group: n, members: $('tv').value,
+    fields: [...document.querySelectorAll('#cacY textarea')].map(function (t) { return t.value; })});
+  this.disabled = false;
+  $('loi').textContent = r.ok ? 'Đã nộp bài lúc ' + new Date().toLocaleTimeString('vi-VN') + '.' : r.loi;
+};
+</script>
+</body></html>

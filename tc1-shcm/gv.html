@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Bảng điều khiển giảng viên – TC1</title><link rel="stylesheet" href="style.css">
+<style>main{max-width:1100px}</style></head>
+<body>
+<header><h1>Kết quả lớp – Buổi 1</h1><p>Trang của giảng viên: mở, đóng từng phần và xem tỉ lệ đúng (không hiện tên)</p></header>
+<main>
+  <div class="card" id="vao"><p class="q">Mật khẩu giảng viên</p><input type="password" id="mk"><p><button id="nutVao">Vào</button></p></div>
+  <div id="bang" hidden>
+    <div class="row" id="tab"></div>
+    <div id="noidung"></div>
+  </div>
+  <p class="msg" id="loi"></p>
+</main>
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+var mk = '', p = Number(location.hash.slice(1)) || 1, hetLuc = 0, lanHoi = 0, veCu = '';
+var TEN = {1: 'Phần 1. Nhiều lựa chọn', 2: 'Phần 2. Đúng – Sai', 3: 'Phần 3. Ghép phương án', 4: 'Bài về nhà'};
+function gv(d) { d.pass = mk; return api(d); }
+$('nutVao').onclick = async function () {
+  mk = $('mk').value;
+  var r = await gv({action: 'gvCheck'});
+  $('loi').textContent = r.loi || '';
+  if (r.ok) { $('vao').hidden = true; $('bang').hidden = false; chon(p); }
+};
+function chon(k) {
+  p = k; location.hash = k; veCu = '';
+  $('tab').textContent = '';
+  [1, 2, 3, 4].forEach(function (i) { $('tab').append(el('button', {'class': i === p ? '' : 'ghost', text: TEN[i], onclick: function () { chon(i); }})); });
+  $('noidung').textContent = '';
+  p === 4 ? baiNha() : hoi();
+}
+async function hoi() {
+  lanHoi = Date.now();
+  var k = p, r = await gv({action: 'gvStats', part: k});
+  if (k !== p) return;
+  $('loi').textContent = r.loi || '';
+  if (!r.phan) return;
+  var s = r.phan[p]; hetLuc = Date.now() + s.con * 1000;
+  var dau = JSON.stringify([k, s.tt, r.nop, r.cau]);
+  if (dau === veCu) return;
+  veCu = dau;
+  var box = $('noidung'); box.textContent = '';
+  var dk = el('div', {'class': 'card row'}, [el('div', {'class': 'big', id: 'gio', text: s.tt === 'mo' ? mmss(s.con) : (s.tt === 'cho' ? '10:00' : 'Đã đóng')}),
+    el('div', {'class': 'big', text: r.nop + ' bài'})]);
+  if (s.tt === 'cho') dk.append(el('button', {text: 'Mở phần này (10 phút)', onclick: function () { lenh('gvOpen'); }}));
+  if (s.tt === 'mo') dk.append(el('button', {'class': 'red', text: 'Đóng ngay', onclick: function () { if (confirm('Đóng phần này ngay?')) lenh('gvClose'); }}));
+  if (s.tt === 'dong') dk.append(el('button', {'class': 'ghost', text: 'Mở lại từ đầu', onclick: function () { if (confirm('Mở lại từ đầu? Bài đã nộp vẫn lưu trong Sheet nhưng không tính nữa.')) lenh('gvReset'); }}));
+  box.append(dk);
+  if (r.cau) {
+    box.append(el('p', {'class': 'q', text: 'Trung bình cả lớp: ' + String(r.tb).replace('.', ',') + '/' + r.tong + ' câu. Bấm vào một câu để hiện đáp án và chữa.'}));
+    r.cau.forEach(function (c, i) {
+      var dap = el('p', {'class': 'ok', text: 'Đáp án: ' + c.dung}); dap.hidden = true;
+      box.append(el('div', {'class': 'card', onclick: function () { dap.hidden = !dap.hidden; }}, [
+        el('p', {'class': 'q', text: (i + 1) + '. ' + c.q + '  —  ' + c.tile + '% đúng'}),
+        el('div', {'class': 'bar'}, [el('i', {'class': c.tile < 50 ? 'thap' : (c.tile < 75 ? 'vua' : ''), style: 'width:' + c.tile + '%'})]), dap]));
+    });
+  }
+}
+async function lenh(a) { var r = await gv({action: a, part: p}); $('loi').textContent = r.loi || ''; veCu = ''; hoi(); }
+async function baiNha() {
+  var r = await gv({action: 'gvHw'});
+  if (p !== 4) return;
+  if (r.loi) { $('loi').textContent = r.loi; return; }
+  var box = $('noidung'); box.textContent = '';
+  r.nhom.forEach(function (g) {
+    var c = el('div', {'class': 'card'}, [el('p', {'class': 'q', text: 'Nhóm ' + g.nhom + ': ' + g.ten})]);
+    if (!g.f) c.append(el('p', {'class': 'msg', text: 'Chưa nộp.'}));
+    else { c.append(el('p', {text: 'Thành viên: ' + g.tv})); r.y.forEach(function (y, i) { c.append(el('p', {}, [el('b', {text: y + ': '}), g.f[i]])); }); }
+    box.append(c);
+  });
+}
+setInterval(function () {
+  if ($('bang').hidden || p === 4) return;
+  var g = $('gio');
+  if (g && g.textContent.includes(':')) {
+    var con = Math.round((hetLuc - Date.now()) / 1000);
+    if (con >= 0) g.textContent = mmss(con);
+    if (con <= 0 && hetLuc > lanHoi) hoi();
+  }
+  if (Date.now() - lanHoi > 4000) hoi();
+}, 1000);
+</script>
+</body></html>

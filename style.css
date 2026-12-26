@@ -2730,3 +2730,15 @@ nav#main-nav a:hover {
   border-color: #4b3621;
 }
 :root[data-fx="off"] .gate-card:hover { transform: none !important; }
+
+/* Hai ô Đại học – Phổ thông trên trang chủ */
+.cong { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.cong-o { border: 1px solid rgba(128,128,128,.28); border-top: 6px solid #0b3c9e; border-radius: 18px; padding: 24px; }
+.cong-pt { border-top-color: #c8102e; }
+.cong-dau { display: flex; align-items: center; gap: 12px; }
+.cong-dau h2 { margin: 0; }
+.cong-nut { display: flex; flex-wrap: wrap; gap: 10px; }
+.cong-nut a { flex: 1 1 auto; text-align: center; padding: 12px 16px; border-radius: 12px; border: 2px solid #0b3c9e; font-weight: 700; text-decoration: none; color: inherit; }
+.cong-pt .cong-nut a { border-color: #c8102e; }
+.cong-nut a:hover, .cong-nut a:focus-visible { background: #0b3c9e; color: #fff; }
+.cong-pt .cong-nut a:hover, .cong-pt .cong-nut a:focus-visible { background: #c8102e; }
