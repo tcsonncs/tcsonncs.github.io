@@ -2742,3 +2742,10 @@ nav#main-nav a:hover {
 .cong-pt .cong-nut a { border-color: #c8102e; }
 .cong-nut a:hover, .cong-nut a:focus-visible { background: #0b3c9e; color: #fff; }
 .cong-pt .cong-nut a:hover, .cong-pt .cong-nut a:focus-visible { background: #c8102e; }
+
+/* Menu có thêm mục "Tài liệu": thu gọn ở màn hình 881–1100px để không tràn ngang */
+@media (min-width: 881px) and (max-width: 1100px) {
+  nav#main-nav a { padding-left: 6px; padding-right: 6px; font-size: .84rem; }
+  .nav-search-btn { width: 36px; padding: 0; justify-content: center; }
+  .nav-search-btn .nav-search-labels { display: none; }
+}
