@@ -28,7 +28,7 @@ $('nutVao').onclick = async function () {
 function chon(k) {
   p = k; location.hash = k; veCu = '';
   $('tab').textContent = '';
-  [1, 2, 3, 4].forEach(function (i) { $('tab').append(el('button', {'class': i === p ? '' : 'ghost', text: TEN[i], onclick: function () { chon(i); }})); });
+  (BUOI < 4 ? [1, 2, 3, 4] : [1, 2, 3]).forEach(function (i) { $('tab').append(el('button', {'class': i === p ? '' : 'ghost', text: TEN[i], onclick: function () { chon(i); }})); });
   $('noidung').textContent = '';
   p === 4 ? baiNha() : hoi();
 }
