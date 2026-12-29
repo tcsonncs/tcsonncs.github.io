@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Bài tập buổi 1 – TC1 Sinh hoạt chuyên môn</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><h1>Bài tập trên lớp – Buổi 1</h1><p>Tổ chức sinh hoạt chuyên môn · TS. Trịnh Công Sơn</p></header>
+<header><h1 id="tieude">Bài tập trên lớp – Buổi 1</h1><p>Tổ chức sinh hoạt chuyên môn · TS. Trịnh Công Sơn</p></header>
 <div id="clock" hidden></div>
 <main>
   <div class="card" id="vao">
@@ -20,6 +20,9 @@
 var ten = store('ten') || '', may = store('may') || ('m' + Math.random().toString(36).slice(2, 12));
 store('may', may);
 var TEN_PHAN = {1: 'Phần 1. Nhiều lựa chọn (20 câu)', 2: 'Phần 2. Đúng – Sai (10 câu)', 3: 'Phần 3. Ghép phương án (10 câu)'};
+document.title = 'Bài tập buổi ' + BUOI + ' – TC1 Sinh hoạt chuyên môn';
+$('tieude').textContent = 'Bài tập trên lớp – Buổi ' + BUOI;
+var phut = {1: 10, 2: 10, 3: 10};
 var st = null, dangLam = 0, traLoi = [], hetLuc = 0, dangGui = false, lanHoi = 0;
 $('ten').value = ten;
 
@@ -34,17 +37,17 @@ async function hoi() {
   var r = await api({action: 'state'});
   $('loi').textContent = r.loi || '';
   if (!r.phan) return;
-  st = r.phan;
+  st = r.phan; phut = r.phut || phut;
   if (dangLam) { if (st[dangLam].tt !== 'mo') gui(); else hetLuc = Date.now() + st[dangLam].con * 1000; }
   else veDs();
 }
 function khoaNop(p) { return 'nop_' + p; }
 function veDs() {
   var d = $('ds'); d.textContent = '';
-  d.append(el('p', {text: 'Xin chào ' + ten + '. Chờ giảng viên mở từng phần, mỗi phần làm trong 10 phút.'}));
+  d.append(el('p', {text: 'Xin chào ' + ten + '. Chờ giảng viên mở từng phần.'}));
   [1, 2, 3].forEach(function (p) {
     var s = st[p], nop = store(khoaNop(p)), nhan = {cho: 'Chưa mở', mo: 'Đang mở', dong: 'Đã đóng'}[s.tt];
-    var c = el('div', {'class': 'card'}, [el('div', {'class': 'row'}, [el('b', {text: TEN_PHAN[p]}), el('span', {'class': 'tag ' + s.tt, text: nhan})])]);
+    var c = el('div', {'class': 'card'}, [el('div', {'class': 'row'}, [el('b', {text: TEN_PHAN[p] + ' · ' + phut[p] + ' phút'}), el('span', {'class': 'tag ' + s.tt, text: nhan})])]);
     if (s.tt === 'mo' && !nop) c.append(el('p', {}, [el('button', {text: 'Làm phần này', onclick: function () { batDau(p); }})]));
     if (s.tt === 'mo' && nop) c.append(el('p', {'class': 'ok', text: 'Đã nộp. Chờ đóng phần để xem điểm.'}));
     if (s.tt === 'dong') c.append(el('p', {}, [el('button', {'class': 'ghost', text: 'Xem điểm của tôi', onclick: function () { xemDiem(p, c, this); }})]));

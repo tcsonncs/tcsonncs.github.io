@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex"><title>Bảng điều khiển giảng viên – TC1</title><link rel="stylesheet" href="style.css">
 <style>main{max-width:1100px}</style></head>
 <body>
-<header><h1>Kết quả lớp – Buổi 1</h1><p>Trang của giảng viên: mở, đóng từng phần và xem tỉ lệ đúng (không hiện tên)</p></header>
+<header><h1 id="tieude">Kết quả lớp – Buổi 1</h1><p>Trang của giảng viên: mở, đóng từng phần và xem tỉ lệ đúng (không hiện tên)</p></header>
 <main>
   <div class="card" id="vao"><p class="q">Mật khẩu giảng viên</p><input type="password" id="mk"><p><button id="nutVao">Vào</button></p></div>
   <div id="bang" hidden>
@@ -14,6 +14,8 @@
 </main>
 <script src="config.js"></script><script src="common.js"></script>
 <script>
+$('tieude').textContent = 'Kết quả lớp – Buổi ' + BUOI;
+var phut = {1: 10, 2: 10, 3: 10};
 var mk = '', p = Number(location.hash.slice(1)) || 1, hetLuc = 0, lanHoi = 0, veCu = '';
 var TEN = {1: 'Phần 1. Nhiều lựa chọn', 2: 'Phần 2. Đúng – Sai', 3: 'Phần 3. Ghép phương án', 4: 'Bài về nhà'};
 function gv(d) { d.pass = mk; return api(d); }
@@ -36,14 +38,15 @@ async function hoi() {
   if (k !== p) return;
   $('loi').textContent = r.loi || '';
   if (!r.phan) return;
+  phut = r.phut || phut;
   var s = r.phan[p]; hetLuc = Date.now() + s.con * 1000;
   var dau = JSON.stringify([k, s.tt, r.nop, r.cau]);
   if (dau === veCu) return;
   veCu = dau;
   var box = $('noidung'); box.textContent = '';
-  var dk = el('div', {'class': 'card row'}, [el('div', {'class': 'big', id: 'gio', text: s.tt === 'mo' ? mmss(s.con) : (s.tt === 'cho' ? '10:00' : 'Đã đóng')}),
+  var dk = el('div', {'class': 'card row'}, [el('div', {'class': 'big', id: 'gio', text: s.tt === 'mo' ? mmss(s.con) : (s.tt === 'cho' ? mmss(phut[p] * 60) : 'Đã đóng')}),
     el('div', {'class': 'big', text: r.nop + ' bài'})]);
-  if (s.tt === 'cho') dk.append(el('button', {text: 'Mở phần này (10 phút)', onclick: function () { lenh('gvOpen'); }}));
+  if (s.tt === 'cho') dk.append(el('button', {text: 'Mở phần này (' + phut[p] + ' phút)', onclick: function () { lenh('gvOpen'); }}));
   if (s.tt === 'mo') dk.append(el('button', {'class': 'red', text: 'Đóng ngay', onclick: function () { if (confirm('Đóng phần này ngay?')) lenh('gvClose'); }}));
   if (s.tt === 'dong') dk.append(el('button', {'class': 'ghost', text: 'Mở lại từ đầu', onclick: function () { if (confirm('Mở lại từ đầu? Bài đã nộp vẫn lưu trong Sheet nhưng không tính nữa.')) lenh('gvReset'); }}));
   box.append(dk);
