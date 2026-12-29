@@ -766,7 +766,7 @@
         </button>
       </div>
       <h1 class="app-title">Chủ đề 6: Weekends (Cuối tuần)</h1>
-      <p class="app-subtitle">Luyện nghe – nói đuổi theo từng câu hoặc cả bài (12 câu). Chạy hoàn toàn trên thiết bị.</p>
+      <p class="app-subtitle">Luyện nghe – nói đuổi theo từng câu hoặc cả bài (15 câu). Chạy hoàn toàn trên thiết bị.</p>
     </header>
 
     <div id="speechWarning" class="notice-box" role="alert">
@@ -878,7 +878,7 @@
     <!-- Danh sách câu -->
     <section aria-label="Nội dung bài luyện tập">
       <div class="progress-bar-wrap">
-        <span>Bài đọc gồm 12 câu (nguyên văn)</span>
+        <span>Bài đọc gồm 15 câu (nguyên văn)</span>
         <span id="progressText">Chưa phát</span>
       </div>
       <div id="sentenceList" class="sentence-list"></div>
@@ -916,54 +916,21 @@
 
       // Dữ liệu bài đọc: GIỮ NGUYÊN VĂN 100%, KHÔNG THÊM BỚT
       const SENTENCES = [
-        {
-          en: "Firstly, my favourite day at the weekend is Sunday.",
-          vi: "Đầu tiên, ngày yêu thích nhất của tôi vào cuối tuần là Chủ nhật."
-        },
-        {
-          en: "In particular, I like having breakfast and coffee with my family or my friends.",
-          vi: "Đặc biệt, tôi thích ăn sáng và uống cà phê cùng gia đình hoặc bạn bè."
-        },
-        {
-          en: "Usually, we sit together, drink coffee and talk happily.",
-          vi: "Thường thì chúng tôi ngồi cùng nhau, uống cà phê và trò chuyện vui vẻ."
-        },
-        {
-          en: "For example, we talk about life, work, family and friends.",
-          vi: "Ví dụ, chúng tôi nói về cuộc sống, công việc, gia đình và bạn bè."
-        },
-        {
-          en: "Therefore, I feel relaxed and happy at this time.",
-          vi: "Vì vậy, tôi cảm thấy thư giãn và vui vẻ vào lúc này."
-        },
-        {
-          en: "However, I am very busy with my job, so I cannot always do this.",
-          vi: "Tuy nhiên, tôi rất bận rộn với công việc nên không phải lúc nào cũng làm được điều này."
-        },
-        {
-          en: "Sometimes, I have to go to meetings at the weekend.",
-          vi: "Thỉnh thoảng, tôi phải đi họp vào cuối tuần."
-        },
-        {
-          en: "At other times, I have to work at home because I need to finish my work on time.",
-          vi: "Những lúc khác, tôi phải làm việc ở nhà vì cần hoàn thành công việc đúng hạn."
-        },
-        {
-          en: "As a result, I feel a little sad.",
-          vi: "Kết quả là tôi cảm thấy hơi buồn."
-        },
-        {
-          en: "Of course, I love my job.",
-          vi: "Tất nhiên, tôi yêu công việc của mình."
-        },
-        {
-          en: "But my family and friends are also very important to me.",
-          vi: "Nhưng gia đình và bạn bè cũng rất quan trọng đối với tôi."
-        },
-        {
-          en: "Finally, I hope that in my working life, I will have more weekends to have breakfast and coffee with them.",
-          vi: "Cuối cùng, tôi hy vọng rằng trong suốt quãng đời làm việc của mình, tôi sẽ có nhiều ngày cuối tuần hơn để ăn sáng và uống cà phê cùng họ."
-        }
+        { en: "Today, I would like to talk about weekends.", vi: "Hôm nay, tôi muốn nói về ngày cuối tuần." },
+        { en: "First, the weekend is a special time for everyone.", vi: "Trước hết, cuối tuần là thời gian đặc biệt đối với mọi người." },
+        { en: "After a busy week at work, people can relax and feel less stress.", vi: "Sau một tuần làm việc bận rộn, mọi người được thư giãn và bớt căng thẳng." },
+        { en: "Like many people, I want to spend my weekends with my family.", vi: "Cũng như nhiều người, tôi muốn dành cuối tuần cho gia đình." },
+        { en: "For example, we can have breakfast together and talk.", vi: "Chẳng hạn, chúng tôi cùng ăn sáng và trò chuyện." },
+        { en: "Also, we can talk about our week, our work or anything in life.", vi: "Chúng tôi cũng có thể nói về một tuần đã qua, về công việc hay bất cứ điều gì trong cuộc sống." },
+        { en: "Most importantly, I am with my family or my friends.", vi: "Quan trọng nhất là tôi được ở bên gia đình hoặc bạn bè." },
+        { en: "However, like many teachers at Nghe An University, I do not often have this time.", vi: "Tuy nhiên, giống nhiều giảng viên Trường Đại học Nghệ An, tôi ít khi có được thời gian ấy." },
+        { en: "For me, the weekend can be a time to go to meetings.", vi: "Với tôi, cuối tuần có thể là lúc đi họp." },
+        { en: "Sometimes, it is also a time to finish my work.", vi: "Có khi đó cũng là lúc làm cho xong công việc." },
+        { en: "So, I rarely spend the weekend with my family.", vi: "Vì vậy, tôi hiếm khi dành cuối tuần cho gia đình." },
+        { en: "Unfortunately, this is a pity for me.", vi: "Đó là điều đáng tiếc đối với tôi." },
+        { en: "In the future, I hope I can plan my work better.", vi: "Sau này, tôi hy vọng sắp xếp công việc hợp lý hơn." },
+        { en: "Then, I can spend weekends with my family and friends.", vi: "Khi đó, tôi có thể dành cuối tuần cho gia đình và bạn bè." },
+        { en: "Finally, we can relax, feel comfortable and get new energy for a new week.", vi: "Cuối cùng, chúng tôi được thư giãn, thoải mái và lấy lại năng lượng cho tuần mới." }
       ];
 
       const STEP_CONFIG = {
@@ -1255,7 +1222,7 @@
         });
       }
 
-      // Vẽ lại danh sách 12 câu
+      // Vẽ lại danh sách 15 câu
       function renderSentences() {
         sentenceList.innerHTML = "";
         SENTENCES.forEach(function (item, idx) {
@@ -1418,7 +1385,7 @@
         if (!hasSpeech || sessionId !== state.sessionId) return;
         if (index < 0 || index >= SENTENCES.length) {
           stopPlayback();
-          setStatus("✅ Đã hoàn thành cả 12 câu!", "speaking", false);
+          setStatus("✅ Đã hoàn thành cả 15 câu!", "speaking", false);
           return;
         }
 
@@ -1499,7 +1466,7 @@
             state.isPlaying = false;
             state.isPaused = false;
             state.playMode = "idle";
-            setStatus("🎉 Đã hoàn thành cả bài (12/12 câu)!", "speaking", false);
+            setStatus("🎉 Đã hoàn thành cả bài (15/15 câu)!", "speaking", false);
             setSentenceTag(index, "Hoàn thành");
             updateControlUI();
             return;
