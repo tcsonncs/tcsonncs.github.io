@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Nộp bài – TC1 Sinh hoạt chuyên môn</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1 id="tieude">Nộp bài</h1><p>Tổ chức sinh hoạt chuyên môn · TS. Trịnh Công Sơn</p></header>
+<main>
+  <div class="card" id="vao">
+    <p class="q">Bài cần nộp</p>
+    <p id="can"></p>
+    <p class="q">Họ và tên của anh/chị</p>
+    <input type="text" id="ten" maxlength="60" autocomplete="name">
+    <p class="q" style="margin-top:14px">Chọn tệp (1–4 tệp Word, PDF hoặc ảnh; tổng không quá 20 MB)</p>
+    <input type="file" id="tep" multiple accept=".docx,.doc,.pdf,.jpg,.jpeg,.png">
+    <p><button id="nut">Nộp bài</button></p>
+    <p class="msg" id="loi"></p>
+  </div>
+  <div class="card" id="xong" hidden></div>
+  <div class="card gt"><img src="../anh/logo-tcs.svg" alt="" width="40" height="40"><p>Trang của <b>TS. Trịnh Công Sơn</b> – Khoa Tiểu học, Trường Đại học Nghệ An. <a href="../index.html">Ghé xem học liệu và nghiên cứu khác</a>.</p></div>
+</main>
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+var CAN = {
+  4: 'Phiếu 1A, 1B và Phiếu 1C nhận từ bạn cùng cặp.',
+  5: 'Phiếu 2A, 2B, 2C.',
+  6: 'Phiếu 3A, 3B và ba điều cần quan sát.',
+  8: 'Phiếu 5, Biên bản phân tích bài học, Phiếu vận dụng cá nhân và đoạn Mục 4 Phiếu 3A.',
+  9: 'Phiếu 6 và Đề cương tiểu luận.'
+};
+if (!CAN[BUOI]) { $('can').textContent = 'Đường dẫn chưa đúng buổi. Anh/chị mở lại đường dẫn hoặc quét lại mã QR của buổi học.'; $('nut').disabled = true; }
+else {
+  $('tieude').textContent = 'Nộp bài – Buổi ' + BUOI;
+  document.title = 'Nộp bài buổi ' + BUOI + ' – TC1 Sinh hoạt chuyên môn';
+  $('can').textContent = CAN[BUOI];
+}
+$('ten').value = store('ten') || '';
+
+function doc64(f) {
+  return new Promise(function (ok, hong) {
+    var r = new FileReader();
+    r.onload = function () { ok({ten: f.name, data: r.result.slice(r.result.indexOf(',') + 1)}); };
+    r.onerror = hong;
+    r.readAsDataURL(f);
+  });
+}
+$('nut').onclick = async function () {
+  var ten = $('ten').value.trim(), tep = Array.from($('tep').files), loi = $('loi');
+  if (ten.length < 2) { loi.textContent = 'Nhập họ tên đầy đủ.'; return; }
+  if (!tep.length || tep.length > 4) { loi.textContent = 'Chọn từ 1 đến 4 tệp.'; return; }
+  if (tep.some(function (f) { return !/\.(docx|doc|pdf|jpg|jpeg|png)$/i.test(f.name); })) { loi.textContent = 'Chỉ nhận tệp Word, PDF hoặc ảnh.'; return; }
+  if (tep.reduce(function (t, f) { return t + f.size; }, 0) > 20 * 1024 * 1024) { loi.textContent = 'Tổng dung lượng quá 20 MB.'; return; }
+  store('ten', ten); this.disabled = true; loi.textContent = 'Đang gửi, anh/chị đừng đóng trang…';
+  var r;
+  try { r = await api({action: 'nop', name: ten, files: await Promise.all(tep.map(doc64))}); }
+  catch (e) { r = {loi: 'Không đọc được tệp. Chọn lại tệp rồi thử lại.'}; }
+  this.disabled = false;
+  if (!r.ok) { loi.textContent = r.mang ? 'Chưa rõ đã gửi được hay chưa. Kiểm tra mạng rồi nộp lại (nộp trùng không sao).' : (r.loi || 'Chưa nộp được.'); return; }
+  loi.textContent = ''; $('vao').hidden = true;
+  var x = $('xong'); x.hidden = false;
+  x.append(el('p', {'class': 'ok q', text: 'Đã nhận bài lúc ' + new Date().toLocaleString('vi-VN') + '.'}));
+  r.tep.forEach(function (t) { x.append(el('p', {text: t})); });
+  x.append(el('p', {}, [el('button', {'class': 'ghost', text: 'Nộp lại hoặc nộp thêm', onclick: function () { location.reload(); }})]));
+};
+</script>
+</body></html>
