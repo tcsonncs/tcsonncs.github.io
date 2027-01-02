@@ -1,0 +1,10 @@
+{
+  "name": "GlowGrammar 7 · Ngữ Pháp Tiếng Anh Hằng Ngày",
+  "short_name": "GlowGrammar 7",
+  "description": "App luyện ngữ pháp tiếng Anh lớp 7 (Global Success) kèm 4 kỹ năng cùng bạn đồng hành Mira 3D",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FCF8F7",
+  "theme_color": "#7B61B8",
+  "lang": "vi"
+}
